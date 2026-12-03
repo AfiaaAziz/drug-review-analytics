@@ -39,6 +39,7 @@ STEPS = [
     ("03b",  "03b_lda_k_selection.py", [], "Choose LDA k by held-out perplexity (~15 min)", False),
     ("03",   "03_lda_topics.py",     [], "LDA topics per condition (k from 03b)", False),
     ("04",   "04_side_effects.py",   [], "Dictionary-based side-effect extraction", False),
+    ("05",   "05_drug_comparison.py", [], "Drug comparison per condition (95% CI) + yearly trends", False),
 ]
 
 

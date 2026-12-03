@@ -44,7 +44,7 @@ from side_effect_dictionary import (IMPROVEMENT_MASK, IMPROVEMENT_PATTERN,
 MIN_DRUG_REVIEWS = 30      # drugs with fewer reviews give unstable percentages
 TOP_CONDITIONS = 15
 SAMPLES_PER_CATEGORY = 12   # 23 x 12 = 276 rows to label by hand
-SIDE_EFFECTS_PATH = str(config.PROCESSED_DIR / "review_side_effects.parquet")
+SIDE_EFFECTS_PATH = config.SIDE_EFFECTS_PATH
 
 CATS = list(SIDE_EFFECTS)
 COLS = {c: slug(c) for c in CATS}

@@ -99,6 +99,7 @@ python run_all.py --only 04     # run one step
 | 03b | `src/03b_lda_k_selection.py` | Chooses the number of topics k per condition from held-out perplexity (k = 3, 5, 7, 10) |
 | 03 | `src/03_lda_topics.py` | LDA topics for the 8 largest conditions, using the k chosen in 03b |
 | 04 | `src/04_side_effects.py` | Side-effect extraction (23 categories) per review, condition and drug, plus co-occurrence |
+| 05 | `src/05_drug_comparison.py` | Compares drugs within each condition (≥ 30 reviews, 95% confidence intervals, brand/generic listings merged) and computes yearly trends for 2008–2017 |
 
 ### Dashboard
 

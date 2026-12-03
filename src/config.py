@@ -39,6 +39,8 @@ TEST_FILE = "drugsComTest_raw.csv"
 
 # Main cleaned dataset produced by step 01 and read by every later step
 CLEAN_REVIEWS_PATH = str(PROCESSED_DIR / "reviews_clean.parquet")
+# Per-review side-effect flags produced by step 04 and read by step 05
+SIDE_EFFECTS_PATH = str(PROCESSED_DIR / "review_side_effects.parquet")
 
 RANDOM_SEED = 42
 

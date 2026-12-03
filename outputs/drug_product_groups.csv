@@ -1,0 +1,515 @@
+condition,drug_a,drug_b,shared_reviews,n_a,n_b,shared_share_of_smaller
+ADHD,Lisdexamfetamine,Vyvanse,526,546,538,0.978
+ADHD,Atomoxetine,Strattera,274,285,277,0.989
+ADHD,Concerta,Methylphenidate,256,257,513,0.996
+ADHD,Adderall,Amphetamine / dextroamphetamine,216,227,456,0.952
+ADHD,Adderall XR,Amphetamine / dextroamphetamine,135,139,456,0.971
+ADHD,Guanfacine,Intuniv,106,156,107,0.991
+ADHD,Methylphenidate,Ritalin,73,513,76,0.961
+ADHD,Daytrana,Methylphenidate,61,61,513,1.0
+ADHD,Dexedrine,Dextroamphetamine,57,57,94,1.0
+ADHD,Dexmethylphenidate,Focalin XR,56,120,58,0.966
+ADHD,Dexmethylphenidate,Focalin,53,120,53,1.0
+ADHD,Metadate CD,Methylphenidate,34,34,513,1.0
+Abnormal Uterine Bleeding,Depo-Provera,Medroxyprogesterone,433,435,500,0.995
+Abnormal Uterine Bleeding,Levonorgestrel,Mirena,326,355,327,0.997
+Abnormal Uterine Bleeding,Ethinyl estradiol / norgestimate,Sprintec,53,199,53,1.0
+Abnormal Uterine Bleeding,Ethinyl estradiol / levonorgestrel,Seasonique,51,145,51,1.0
+Abnormal Uterine Bleeding,Medroxyprogesterone,Provera,48,500,48,1.0
+Abnormal Uterine Bleeding,Ethinyl estradiol / norethindrone,Loestrin 24 Fe,48,113,48,1.0
+Acne,Adapalene / benzoyl peroxide,Epiduo,482,547,483,0.998
+Acne,Accutane,Isotretinoin,427,431,682,0.991
+Acne,Aczone,Dapsone,167,168,173,0.994
+Acne,Benzoyl peroxide / clindamycin,Duac,159,355,159,1.0
+Acne,Adapalene,Differin,136,238,137,0.993
+Acne,Drospirenone / ethinyl estradiol,Yaz,102,266,102,1.0
+Acne,Claravis,Isotretinoin,94,94,682,1.0
+Acne,Drospirenone / ethinyl estradiol,Yasmin,87,266,87,1.0
+Acne,Minocycline,Solodyn,83,333,84,0.988
+Acne,Ethinyl estradiol / norgestimate,Tri-Sprintec,81,269,81,1.0
+Acne,Ethinyl estradiol / norethindrone,Loestrin 24 Fe,79,169,79,1.0
+Acne,Ethinyl estradiol / norgestimate,TriNessa,77,269,77,1.0
+Acne,Bactrim,Sulfamethoxazole / trimethoprim,66,66,125,1.0
+Acne,Clindamycin / tretinoin,Ziana,65,106,65,1.0
+Acne,Benzaclin,Benzoyl peroxide / clindamycin,64,64,355,1.0
+Acne,Acanya,Benzoyl peroxide / clindamycin,54,55,355,0.982
+Acne,Doryx,Doxycycline,52,52,500,1.0
+Acne,Ethinyl estradiol / norgestimate,Ortho Tri-Cyclen,47,269,47,1.0
+Acne,Retin-A,Tretinoin,39,40,302,0.975
+Acne,Atralin,Tretinoin,33,33,302,1.0
+Acne,Drospirenone / ethinyl estradiol,Gianvi,30,266,30,1.0
+Alcohol Dependence,Acamprosate,Campral,118,143,122,0.967
+Alcohol Dependence,Antabuse,Disulfiram,48,49,61,0.98
+Alcohol Withdrawal,Chlordiazepoxide,Librium,77,89,80,0.962
+Allergic Rhinitis,Azelastine / fluticasone,Dymista,63,65,65,0.969
+Allergic Rhinitis,Cetirizine,Zyrtec,59,95,64,0.922
+Allergic Rhinitis,Montelukast,Singulair,49,86,49,1.0
+Allergic Rhinitis,Allegra,Fexofenadine,40,40,60,1.0
+Allergic Rhinitis,Nasacort,Triamcinolone,39,40,55,0.975
+Allergic Rhinitis,Flonase,Fluticasone,32,35,54,0.914
+Allergic Rhinitis,Mometasone,Nasonex,28,34,30,0.933
+Allergies,Levocetirizine,Xyzal,85,97,86,0.988
+Amenorrhea,Medroxyprogesterone,Provera,40,58,40,1.0
+Angina,Ranexa,Ranolazine,35,36,43,0.972
+Ankylosing Spondylitis,Adalimumab,Humira,43,43,43,1.0
+Ankylosing Spondylitis,Enbrel,Etanercept,35,36,37,0.972
+Anxiety,Escitalopram,Lexapro,470,667,481,0.977
+Anxiety,Alprazolam,Xanax,351,558,374,0.939
+Anxiety,BuSpar,Buspirone,296,303,538,0.977
+Anxiety,Clonazepam,Klonopin,266,526,282,0.943
+Anxiety,Ativan,Lorazepam,212,227,417,0.934
+Anxiety,Paroxetine,Paxil,168,212,169,0.994
+Anxiety,Cymbalta,Duloxetine,161,161,174,1.0
+Anxiety,Effexor XR,Venlafaxine,131,133,191,0.985
+Anxiety,Hydroxyzine,Vistaril,123,422,123,1.0
+Anxiety,Diazepam,Valium,116,259,125,0.928
+Anxiety,Desvenlafaxine,Pristiq,92,117,92,1.0
+Anxiety,Atarax,Hydroxyzine,58,62,422,0.935
+Anxiety and Stress,Celexa,Citalopram,311,319,559,0.975
+Anxiety and Stress,Fluoxetine,Prozac,193,303,199,0.97
+Anxiety and Stress,Paroxetine,Paxil,72,94,73,0.986
+Anxiety and Stress,Sertraline,Zoloft,66,296,67,0.985
+Anxiety and Stress,Effexor,Venlafaxine,37,38,94,0.974
+Arrhythmia,Dofetilide,Tikosyn,37,40,37,1.0
+Asthma,Montelukast,Singulair,38,91,41,0.927
+Asthma,Breo Ellipta,Fluticasone / vilanterol,30,30,30,1.0
+"Asthma, Maintenance",Advair Diskus,Fluticasone / salmeterol,52,56,62,0.929
+"Asthma, Maintenance",Omalizumab,Xolair,40,42,41,0.976
+"Asthma, Maintenance",Montelukast,Singulair,36,61,36,1.0
+"Asthma, Maintenance",Beclomethasone,Qvar,32,32,32,1.0
+Atrophic Vaginitis,Estrace Vaginal Cream,Estradiol,37,37,115,1.0
+Back Pain,Acetaminophen / hydrocodone,Norco,59,181,67,0.881
+Back Pain,Acetaminophen / hydrocodone,Lortab,31,181,36,0.861
+Bacterial Infection,Flagyl,Metronidazole,92,96,270,0.958
+Bacterial Infection,Amoxicillin / clavulanate,Augmentin,32,71,32,1.0
+Bacterial Skin Infection,Bactrim,Sulfamethoxazole / trimethoprim,45,45,106,1.0
+Benign Prostatic Hyperplasia,Rapaflo,Silodosin,77,78,89,0.987
+Benign Prostatic Hyperplasia,Flomax,Tamsulosin,77,81,136,0.951
+Benign Prostatic Hyperplasia,Cialis,Tadalafil,46,47,52,0.979
+Binge Eating Disorde,Lisdexamfetamine,Vyvanse,49,49,49,1.0
+Bipolar Disorder,Lamictal,Lamotrigine,382,387,548,0.987
+Bipolar Disorder,Latuda,Lurasidone,347,349,376,0.994
+Bipolar Disorder,Quetiapine,Seroquel,239,395,244,0.98
+Bipolar Disorder,Abilify,Aripiprazole,192,199,220,0.965
+Bipolar Disorder,Asenapine,Saphris,168,179,168,1.0
+Bipolar Disorder,Geodon,Ziprasidone,143,148,163,0.966
+Bipolar Disorder,Depakote,Divalproex sodium,114,114,162,1.0
+Bipolar Disorder,Olanzapine,Zyprexa,92,136,95,0.968
+Bipolar Disorder,Quetiapine,Seroquel XR,80,395,80,1.0
+Bipolar Disorder,Cariprazine,Vraylar,62,67,63,0.984
+Bipolar Disorder,Risperdal,Risperidone,53,56,98,0.946
+Bipolar Disorder,Topamax,Topiramate,46,47,88,0.979
+Bipolar Disorder,Clonazepam,Klonopin,46,77,52,0.885
+Bipolar Disorder,Carbamazepine,Tegretol,36,81,38,0.947
+Birth Control,Etonogestrel,Nexplanon,2879,4393,2882,0.999
+Birth Control,Etonogestrel,Implanon,1493,4393,1496,0.998
+Birth Control,Levonorgestrel,Mirena,1318,2884,1320,0.998
+Birth Control,Levonorgestrel,Skyla,1070,2884,1074,0.996
+Birth Control,Ethinyl estradiol / norethindrone,Lo Loestrin Fe,893,3080,896,0.997
+Birth Control,Ethinyl estradiol / etonogestrel,NuvaRing,824,827,824,1.0
+Birth Control,Depo-Provera,Medroxyprogesterone,632,633,656,0.998
+Birth Control,Ethinyl estradiol / norgestimate,Sprintec,597,2096,598,0.998
+Birth Control,Copper,ParaGard,506,800,508,0.996
+Birth Control,Ethinyl estradiol / norethindrone,Microgestin Fe 1 / 20,429,3080,430,0.998
+Birth Control,Ethinyl estradiol / norethindrone,Loestrin 24 Fe,372,3080,372,1.0
+Birth Control,Ethinyl estradiol / norgestimate,Tri-Sprintec,336,2096,336,1.0
+Birth Control,Aviane,Ethinyl estradiol / levonorgestrel,303,303,2105,1.0
+Birth Control,Ethinyl estradiol / norelgestromin,Ortho Evra,290,508,291,0.997
+Birth Control,Apri,Desogestrel / ethinyl estradiol,273,273,655,1.0
+Birth Control,Levonorgestrel,Liletta,272,2884,272,1.0
+Birth Control,Ethinyl estradiol / levonorgestrel,Lutera,267,2105,268,0.996
+Birth Control,Drospirenone / ethinyl estradiol,Yaz,266,685,268,0.993
+Birth Control,Ethinyl estradiol / norgestimate,TriNessa,257,2096,257,1.0
+Birth Control,Ethinyl estradiol / norgestimate,Ortho Tri-Cyclen Lo,236,2096,236,1.0
+Birth Control,Ethinyl estradiol / norethindrone,Junel Fe 1 / 20,228,3080,228,1.0
+Birth Control,Kyleena,Levonorgestrel,205,205,2884,1.0
+Birth Control,Ethinyl estradiol / norelgestromin,Xulane,203,508,204,0.995
+Birth Control,Ethinyl estradiol / norethindrone,Minastrin 24 Fe,202,3080,202,1.0
+Birth Control,Ethinyl estradiol / norethindrone,Gildess Fe 1 / 20,199,3080,200,0.995
+Birth Control,Ethinyl estradiol / levonorgestrel,Orsythia,185,2105,185,1.0
+Birth Control,Ethinyl estradiol / levonorgestrel,Seasonique,170,2105,172,0.988
+Birth Control,Ethinyl estradiol / norgestimate,Mononessa,144,2096,144,1.0
+Birth Control,Chateal,Ethinyl estradiol / levonorgestrel,138,139,2105,0.993
+Birth Control,Ethinyl estradiol / levonorgestrel,Levora,136,2105,136,1.0
+Birth Control,Desogestrel / ethinyl estradiol,Reclipsen,135,655,135,1.0
+Birth Control,Ethinyl estradiol / norethindrone,Generess Fe,127,3080,128,0.992
+Birth Control,Alesse,Ethinyl estradiol / levonorgestrel,121,123,2105,0.984
+Birth Control,Blisovi 24 Fe,Ethinyl estradiol / norethindrone,118,118,3080,1.0
+Birth Control,Ethinyl estradiol / norgestimate,Ortho Tri-Cyclen,115,2096,116,0.991
+Birth Control,Drospirenone / ethinyl estradiol,Yasmin,114,685,114,1.0
+Birth Control,Ethinyl estradiol / norgestimate,Tri-Previfem,111,2096,112,0.991
+Birth Control,Aubra,Ethinyl estradiol / levonorgestrel,109,110,2105,0.991
+Birth Control,Ethinyl estradiol / levonorgestrel,Sronyx,106,2105,106,1.0
+Birth Control,Drospirenone / ethinyl estradiol,Gianvi,100,685,100,1.0
+Birth Control,Cryselle,Ethinyl estradiol / norgestrel,99,99,159,1.0
+Birth Control,Estarylla,Ethinyl estradiol / norgestimate,92,92,2096,1.0
+Birth Control,Drospirenone / ethinyl estradiol,Ocella,89,685,90,0.989
+Birth Control,Camrese,Ethinyl estradiol / levonorgestrel,84,84,2105,1.0
+Birth Control,Beyaz,Drospirenone / ethinyl estradiol / levomefolate calcium,83,83,141,1.0
+Birth Control,Ethinyl estradiol / levonorgestrel,Jolessa,81,2105,82,0.988
+Birth Control,Ethinyl estradiol / levonorgestrel,Portia,78,2105,78,1.0
+Birth Control,Jolivette,Norethindrone,75,75,437,1.0
+Birth Control,Desogestrel / ethinyl estradiol,Kariva,73,655,73,1.0
+Birth Control,Norethindrone,Ortho Micronor,71,437,71,1.0
+Birth Control,Drospirenone / ethinyl estradiol,Zarah,69,685,70,0.986
+Birth Control,Nora-Be,Norethindrone,69,69,437,1.0
+Birth Control,Ethinyl estradiol / norethindrone,Taytulla,65,3080,65,1.0
+Birth Control,Blisovi Fe 1 / 20,Ethinyl estradiol / norethindrone,63,63,3080,1.0
+Birth Control,Ethinyl estradiol / norgestimate,Tri-Lo-Sprintec,61,2096,61,1.0
+Birth Control,Ethinyl estradiol / levonorgestrel,LoSeasonique,59,2105,60,0.983
+Birth Control,Ethinyl estradiol / norethindrone,Microgestin Fe 1.5 / 30,57,3080,57,1.0
+Birth Control,Lyza,Norethindrone,55,55,437,1.0
+Birth Control,Drospirenone / ethinyl estradiol / levomefolate calcium,Safyral,54,141,54,1.0
+Birth Control,Ethinyl estradiol / norethindrone,Microgestin 1 / 20,46,3080,46,1.0
+Birth Control,Ethinyl estradiol / norgestimate,Ortho Cyclen,42,2096,43,0.977
+Birth Control,Ethinyl estradiol / ethynodiol,Zovia,41,51,41,1.0
+Birth Control,Ethinyl estradiol / norethindrone,Junel Fe 1.5 / 30,36,3080,36,1.0
+Birth Control,Dienogest / estradiol,Natazia,35,37,35,1.0
+Birth Control,Desogestrel / ethinyl estradiol,Viorele,34,655,34,1.0
+Birth Control,Errin,Norethindrone,32,32,437,1.0
+Birth Control,Ethinyl estradiol / levonorgestrel,Falmina,32,2105,32,1.0
+Birth Control,Ethinyl estradiol / levonorgestrel,Quasense,30,2105,30,1.0
+Birth Control,Camila,Norethindrone,30,30,437,1.0
+Bladder Infection,Macrobid,Nitrofurantoin,103,108,193,0.954
+Bowel Preparation,Magnesium sulfate / potassium sulfate / sodium sulfate,Suprep Bowel Prep Kit,806,821,806,1.0
+Bowel Preparation,MoviPrep,Polyethylene glycol 3350 with electrolytes,190,191,273,0.995
+Bowel Preparation,Citric acid / magnesium oxide / sodium picosulfate,Prepopik,110,111,111,0.991
+Bowel Preparation,Bisacodyl,Dulcolax,32,50,32,1.0
+Breast Cance,Anastrozole,Arimidex,43,106,44,0.977
+Bronchitis,Levaquin,Levofloxacin,53,54,77,0.981
+Bronchitis,Azithromycin,Zithromax,31,130,32,0.969
+"COPD, Maintenance",Spiriva,Tiotropium,56,59,65,0.949
+Chronic Idiopathic Constipation,Plecanatide,Trulance,34,41,41,0.829
+Chronic Pain,Buprenorphine,Butrans,83,170,84,0.988
+Chronic Pain,Cymbalta,Duloxetine,81,86,95,0.942
+Chronic Pain,OxyContin,Oxycodone,62,67,245,0.925
+Chronic Pain,Dilaudid,Hydromorphone,47,48,87,0.979
+Chronic Pain,Belbuca,Buprenorphine,46,47,170,0.979
+Chronic Pain,Fentanyl,Fentanyl Transdermal System,43,123,43,1.0
+Chronic Pain,MS Contin,Morphine,36,38,121,0.947
+Cold Sores,Valacyclovir,Valtrex,123,178,124,0.992
+Cold Sores,Denavir,Penciclovir,33,33,36,1.0
+Constipation,Bisacodyl,Dulcolax,468,648,471,0.994
+Constipation,Magnesium hydroxide,Phillips' Milk of Magnesia,93,108,95,0.979
+Constipation,MiraLax,Polyethylene glycol 3350,92,93,126,0.989
+Constipation,Linaclotide,Linzess,48,49,49,0.98
+"Constipation, Chronic",Linaclotide,Linzess,238,245,240,0.992
+"Constipation, Chronic",Amitiza,Lubiprostone,103,104,107,0.99
+"Constipation, Drug Induced",Movantik,Naloxegol,110,110,111,1.0
+Cough,Delsym,Dextromethorphan,101,104,171,0.971
+Cough,Chlorpheniramine / hydrocodone,Tussionex Pennkinetic,67,87,71,0.944
+Cough,Benzonatate,Tessalon Perles,60,274,61,0.984
+Cough and Nasal Congestion,Guaifenesin / pseudoephedrine,Mucinex D,156,178,157,0.994
+"Crohn's Disease, Maintenance",Adalimumab,Humira,37,37,37,1.0
+"Crohn's Disease, Maintenance",Mesalamine,Pentasa,32,44,34,0.941
+Deep Vein Thrombosis,Rivaroxaban,Xarelto,32,36,33,0.97
+Depression,Desvenlafaxine,Pristiq,545,573,554,0.984
+Depression,Cymbalta,Duloxetine,406,411,437,0.988
+Depression,Escitalopram,Lexapro,403,515,408,0.988
+Depression,Viibryd,Vilazodone,396,397,407,0.997
+Depression,Sertraline,Zoloft,384,663,386,0.995
+Depression,Bupropion,Wellbutrin,321,747,322,0.997
+Depression,Trintellix,Vortioxetine,303,304,458,0.997
+Depression,Celexa,Citalopram,289,299,513,0.967
+Depression,Fluoxetine,Prozac,264,390,271,0.974
+Depression,Effexor,Venlafaxine,252,259,574,0.973
+Depression,Abilify,Aripiprazole,189,194,202,0.974
+Depression,Effexor XR,Venlafaxine,185,189,574,0.979
+Depression,Bupropion,Wellbutrin XL,180,747,184,0.978
+Depression,Paroxetine,Paxil,134,186,136,0.985
+Depression,Mirtazapine,Remeron,92,280,95,0.968
+Depression,Bupropion,Wellbutrin SR,70,747,71,0.986
+Depression,Deplin,L-methylfolate,61,61,80,1.0
+Depression,Alprazolam,Xanax,56,82,64,0.875
+Depression,Fetzima,Levomilnacipran,55,57,65,0.965
+Depression,Parnate,Tranylcypromine,45,46,54,0.978
+Depression,Quetiapine,Seroquel XR,42,109,43,0.977
+Depression,Olanzapine,Zyprexa,36,64,36,1.0
+Depression,Nardil,Phenelzine,33,33,36,1.0
+"Diabetes, Type 1",Afrezza,"Insulin inhalation, rapid acting",25,31,32,0.806
+"Diabetes, Type 2",Liraglutide,Victoza,348,359,352,0.989
+"Diabetes, Type 2",Dulaglutide,Trulicity,285,299,289,0.986
+"Diabetes, Type 2",Canagliflozin,Invokana,189,196,191,0.99
+"Diabetes, Type 2",Bydureon,Exenatide,169,172,245,0.983
+"Diabetes, Type 2",Byetta,Exenatide,69,69,245,1.0
+"Diabetes, Type 2",Januvia,Sitagliptin,58,60,67,0.967
+"Diabetes, Type 2",Dapagliflozin,Farxiga,54,65,55,0.982
+"Diabetes, Type 2",Empagliflozin,Jardiance,51,54,51,1.0
+Diabetic Peripheral Neuropathy,Lyrica,Pregabalin,42,45,47,0.933
+Diverticulitis,Flagyl,Metronidazole,46,46,111,1.0
+Dry Eye Disease,Lifitegrast,Xiidra,82,86,82,1.0
+Emergency Contraception,Levonorgestrel,Plan B,780,1646,787,0.991
+Emergency Contraception,Levonorgestrel,Plan B One-Step,549,1646,551,0.996
+Emergency Contraception,Aftera,Levonorgestrel,72,74,1646,0.973
+Emergency Contraception,Ulipristal,ella,71,74,71,1.0
+Emergency Contraception,Levonorgestrel,Next Choice,44,1646,44,1.0
+Endometriosis,Leuprolide,Lupron Depot,76,102,76,1.0
+Endometriosis,Depo-Provera,Medroxyprogesterone,46,46,53,1.0
+Epilepsy,Keppra,Levetiracetam,43,43,71,1.0
+Epilepsy,Depakote,Divalproex sodium,33,35,53,0.943
+Epilepsy,Carbamazepine,Tegretol,28,57,30,0.933
+Erectile Dysfunction,Cialis,Tadalafil,307,315,355,0.975
+Erectile Dysfunction,Sildenafil,Viagra,124,199,138,0.899
+Erectile Dysfunction,Levitra,Vardenafil,94,98,125,0.959
+Erectile Dysfunction,Avanafil,Stendra,36,38,36,1.0
+GERD,Dexilant,Dexlansoprazole,87,89,113,0.978
+GERD,Esomeprazole,Nexium,69,81,73,0.945
+GERD,Lansoprazole,Prevacid,38,50,39,0.974
+GERD,Pantoprazole,Protonix,31,73,31,1.0
+Generalized Anxiety Disorde,Escitalopram,Lexapro,266,392,268,0.993
+Generalized Anxiety Disorde,Cymbalta,Duloxetine,79,81,87,0.975
+Generalized Anxiety Disorde,Effexor XR,Venlafaxine,42,42,94,1.0
+Generalized Anxiety Disorde,Paroxetine,Paxil,40,59,40,1.0
+Gout,Febuxostat,Uloric,32,36,32,1.0
+HIV Infection,Atripla,Efavirenz / emtricitabine / tenofovir,86,88,91,0.977
+HIV Infection,Cobicistat / elvitegravir / emtricitabine / tenofovir,Stribild,75,76,76,0.987
+HIV Infection,Abacavir / dolutegravir / lamivudine,Triumeq,69,70,69,1.0
+HIV Infection,Cobicistat / elvitegravir / emtricitabine / tenofovir alafenamide,Genvoya,53,55,55,0.964
+HIV Infection,Complera,Emtricitabine / rilpivirine / tenofovir,49,49,49,1.0
+Hashimoto's disease,Armour Thyroid,Thyroid desiccated,41,41,65,1.0
+Head Lice,Ivermectin,Sklice,34,36,35,0.971
+Headache,Acetaminophen / butalbital / caffeine,Fioricet,118,176,121,0.975
+Helicobacter Pylori Infection,Bismuth subcitrate potassium / metronidazole / tetracycline,Pylera,81,84,81,1.0
+Helicobacter Pylori Infection,Amoxicillin / clarithromycin / lansoprazole,Prevpac,44,61,45,0.978
+Hepatitis C,Harvoni,Ledipasvir / sofosbuvir,266,268,272,0.993
+Hepatitis C,Epclusa,Sofosbuvir / velpatasvir,58,58,63,1.0
+Hepatitis C,Sofosbuvir,Sovaldi,39,42,39,1.0
+Herpes Simplex,Abreva,Docosanol,203,205,215,0.99
+"Herpes Simplex, Suppression",Valacyclovir,Valtrex,59,89,60,0.983
+High Blood Pressure,Bystolic,Nebivolol,132,134,139,0.985
+High Blood Pressure,Benicar,Olmesartan,78,80,94,0.975
+High Blood Pressure,Amlodipine,Norvasc,55,216,56,0.982
+High Blood Pressure,Amlodipine / olmesartan,Azor,51,53,53,0.962
+High Blood Pressure,Diovan,Valsartan,49,52,80,0.942
+High Blood Pressure,Cozaar,Losartan,44,46,220,0.957
+High Cholesterol,Crestor,Rosuvastatin,65,67,73,0.97
+High Cholesterol,Livalo,Pitavastatin,41,41,41,1.0
+High Cholesterol,Atorvastatin,Lipitor,39,100,41,0.951
+Hirsutism,Eflornithine,Vaniqa,51,53,51,1.0
+Hyperhidrosis,Aluminum chloride hexahydrate,Drysol,206,433,209,0.986
+Hyperhidrosis,Aluminum chloride hexahydrate,Hypercare,202,433,203,0.995
+"Hypogonadism, Male",Axiron,Testosterone,86,87,375,0.989
+"Hypogonadism, Male",Testim,Testosterone,82,84,375,0.976
+"Hypogonadism, Male",AndroGel,Testosterone,77,78,375,0.987
+"Hypothyroidism, After Thyroid Removal",Levothyroxine,Synthroid,35,72,39,0.897
+Influenza,Oseltamivir,Tamiflu,225,233,227,0.991
+Insomnia,Ambien,Zolpidem,370,380,622,0.974
+Insomnia,Belsomra,Suvorexant,259,265,273,0.977
+Insomnia,Eszopiclone,Lunesta,166,210,172,0.965
+Insomnia,Doxepin,Silenor,92,170,95,0.968
+Insomnia,Quetiapine,Seroquel,60,243,61,0.984
+Insomnia,Ambien CR,Zolpidem,59,59,622,1.0
+Insomnia,Restoril,Temazepam,54,58,232,0.931
+Insomnia,Ramelteon,Rozerem,51,61,53,0.962
+Insomnia,Sonata,Zaleplon,39,42,74,0.929
+Insomnia,Doxylamine,Unisom SleepTabs,33,102,34,0.971
+Interstitial Cystitis,Elmiron,Pentosan polysulfate sodium,55,57,60,0.965
+Irritable Bowel Syndrome,Eluxadoline,Viberzi,123,125,124,0.992
+Irritable Bowel Syndrome,Linaclotide,Linzess,123,133,124,0.992
+Irritable Bowel Syndrome,Bentyl,Dicyclomine,64,66,134,0.97
+Irritable Bowel Syndrome,Amitiza,Lubiprostone,41,46,46,0.891
+Irritable Bowel Syndrome,Chlordiazepoxide / clidinium,Librax,34,43,36,0.944
+Keratoconjunctivitis Sicca,Cyclosporine,Restasis,36,43,37,0.973
+Keratosis,Imiquimod,Zyclara,33,43,33,1.0
+Major Depressive Disorde,Trintellix,Vortioxetine,179,180,222,0.994
+Major Depressive Disorde,Viibryd,Vilazodone,97,98,105,0.99
+Major Depressive Disorde,Brexpiprazole,Rexulti,75,82,75,1.0
+Major Depressive Disorde,Fetzima,Levomilnacipran,65,65,68,1.0
+Major Depressive Disorde,Sertraline,Zoloft,58,78,60,0.967
+Major Depressive Disorde,Bupropion,Wellbutrin XL,51,142,51,1.0
+Major Depressive Disorde,Abilify,Aripiprazole,50,53,57,0.943
+Major Depressive Disorde,Effexor XR,Venlafaxine,47,48,103,0.979
+Major Depressive Disorde,Bupropion,Wellbutrin,46,142,46,1.0
+Major Depressive Disorde,Cymbalta,Duloxetine,41,43,47,0.953
+Major Depressive Disorde,Desvenlafaxine,Pristiq,35,38,35,1.0
+Major Depressive Disorde,Escitalopram,Lexapro,35,51,35,1.0
+Major Depressive Disorde,Fluoxetine,Prozac,33,46,34,0.971
+Melasma,Fluocinolone / hydroquinone / tretinoin,Tri-Luma,46,49,48,0.958
+Menorrhagia,Lysteda,Tranexamic acid,30,30,50,1.0
+Menstrual Disorders,Ethinyl estradiol / norethindrone,Loestrin 24 Fe,40,124,40,1.0
+Menstrual Disorders,Drospirenone / ethinyl estradiol,Yaz,39,93,39,1.0
+Migraine,Imitrex,Sumatriptan,127,128,272,0.992
+Migraine,Eletriptan,Relpax,113,116,114,0.991
+Migraine,Maxalt,Rizatriptan,91,93,204,0.978
+Migraine,Naproxen / sumatriptan,Treximet,82,89,82,1.0
+Migraine,Zolmitriptan,Zomig,60,93,60,1.0
+Migraine,Maxalt-MLT,Rizatriptan,58,60,204,0.967
+Migraine,Metoclopramide,Reglan,56,87,56,1.0
+Migraine,Aspirin / butalbital / caffeine,Fiorinal,36,56,41,0.878
+Migraine,Frova,Frovatriptan,36,36,39,1.0
+Migraine,Sumatriptan,Sumavel DosePro,36,272,36,1.0
+Migraine Prevention,Topamax,Topiramate,278,282,437,0.986
+Migraine Prevention,Botox,OnabotulinumtoxinA,72,73,75,0.986
+Migraine Prevention,Amitriptyline,Elavil,37,244,37,1.0
+Migraine Prevention,Depakote,Divalproex sodium,29,30,59,0.967
+Motion Sickness,Scopolamine,Transderm-Scop,55,81,55,1.0
+Multiple Sclerosis,Copaxone,Glatiramer,97,99,103,0.98
+Multiple Sclerosis,Natalizumab,Tysabri,72,76,74,0.973
+Multiple Sclerosis,Fingolimod,Gilenya,67,70,68,0.985
+Multiple Sclerosis,Ampyra,Dalfampridine,52,52,52,1.0
+Muscle Spasm,Carisoprodol,Soma,126,172,133,0.947
+Muscle Spasm,Cyclobenzaprine,Flexeril,91,242,100,0.91
+Muscle Spasm,Tizanidine,Zanaflex,70,175,73,0.959
+Muscle Spasm,Metaxalone,Skelaxin,56,73,57,0.982
+Muscle Spasm,Methocarbamol,Robaxin,37,149,38,0.974
+Muscle Spasm,Diazepam,Valium,32,82,35,0.914
+Narcolepsy,Armodafinil,Nuvigil,74,87,76,0.974
+Narcolepsy,Modafinil,Provigil,71,92,75,0.947
+Narcolepsy,Sodium oxybate,Xyrem,59,62,61,0.967
+Narcolepsy,Adderall,Amphetamine / dextroamphetamine,33,34,49,0.971
+Nasal Congestion,Afrin,Oxymetazoline,39,40,79,0.975
+Nausea/Vomiting,Ondansetron,Zofran,121,232,128,0.945
+Nausea/Vomiting,Compazine,Prochlorperazine,46,47,73,0.979
+Nausea/Vomiting,Metoclopramide,Reglan,44,62,44,1.0
+Nausea/Vomiting,Phenergan,Promethazine,41,47,109,0.872
+Nausea/Vomiting,Ondansetron,Zofran ODT,31,232,33,0.939
+Nausea/Vomiting of Pregnancy,Diclegis,Doxylamine / pyridoxine,79,80,81,0.988
+Neuralgia,Lyrica,Pregabalin,39,40,41,0.975
+Neuropathic Pain,Lyrica,Pregabalin,113,118,131,0.958
+Non-Small Cell Lung Cance,Erlotinib,Tarceva,31,31,31,1.0
+Obesity,Bupropion / naltrexone,Contrave,858,888,864,0.993
+Obesity,Liraglutide,Saxenda,343,426,344,0.997
+Obesity,Belviq,Lorcaserin,242,245,251,0.988
+Obesity,Phentermine / topiramate,Qsymia,139,148,140,0.993
+Obesity,Adipex-P,Phentermine,89,90,396,0.989
+Obesity,Orlistat,Xenical,68,201,69,0.986
+Obesity,Alli,Orlistat,66,66,201,1.0
+Obesity,Diethylpropion,Tenuate,49,111,49,1.0
+Obesity,Topamax,Topiramate,37,38,127,0.974
+Obsessive Compulsive Disorde,Sertraline,Zoloft,80,105,80,1.0
+Obsessive Compulsive Disorde,Fluvoxamine,Luvox,51,83,51,1.0
+Obsessive Compulsive Disorde,Fluoxetine,Prozac,39,64,41,0.951
+Obsessive Compulsive Disorde,Anafranil,Clomipramine,38,38,75,1.0
+Obstructive Sleep Apnea/Hypopnea Syndrome,Armodafinil,Nuvigil,31,35,31,1.0
+"Onychomycosis, Toenail",Efinaconazole,Jublia,97,99,99,0.98
+"Onychomycosis, Toenail",Lamisil,Terbinafine,67,68,182,0.985
+Opiate Dependence,Buprenorphine / naloxone,Suboxone,455,588,467,0.974
+Opiate Dependence,Naltrexone,Vivitrol,69,89,69,1.0
+Opiate Dependence,Buprenorphine,Subutex,62,99,66,0.939
+Opiate Dependence,Buprenorphine / naloxone,Zubsolv,51,588,53,0.962
+Opiate Dependence,Bunavail,Buprenorphine / naloxone,44,44,588,1.0
+Osteoarthritis,Euflexxa,Sodium hyaluronate,126,129,160,0.977
+Osteoarthritis,Hyaluronan,Orthovisc,98,112,101,0.97
+Osteoarthritis,Hylan g-f 20,Synvisc-One,78,116,79,0.987
+Osteoarthritis,Celebrex,Celecoxib,55,57,61,0.965
+Osteoarthritis,Diclofenac,Voltaren Gel,49,139,49,1.0
+Osteoarthritis,Meloxicam,Mobic,38,116,41,0.927
+Osteoarthritis,Hylan g-f 20,Synvisc,33,116,33,1.0
+Osteoporosis,Denosumab,Prolia,64,68,65,0.985
+Osteoporosis,Forteo,Teriparatide,52,53,55,0.981
+Osteoporosis,Reclast,Zoledronic acid,32,33,45,0.97
+Overactive Bladde,Botox,OnabotulinumtoxinA,86,86,86,1.0
+Overactive Bladde,Mirabegron,Myrbetriq,77,103,80,0.962
+Overactive Bladde,Solifenacin,VESIcare,66,75,69,0.957
+Overactive Bladde,Oxybutynin,Oxytrol,42,118,43,0.977
+Overactive Bladde,Fesoterodine,Toviaz,33,34,34,0.971
+Pain,Dilaudid,Hydromorphone,205,212,253,0.967
+Pain,Nucynta,Tapentadol,201,206,285,0.976
+Pain,OxyContin,Oxycodone,174,183,379,0.951
+Pain,Acetaminophen / oxycodone,Percocet,160,363,167,0.958
+Pain,Acetaminophen / hydrocodone,Norco,130,452,135,0.963
+Pain,Ketorolac,Toradol,127,193,132,0.962
+Pain,Tramadol,Ultram,106,501,109,0.972
+Pain,Acetaminophen / hydrocodone,Vicodin,98,452,101,0.97
+Pain,Diclofenac,Voltaren Gel,93,271,95,0.979
+Pain,Acetaminophen / codeine,Tylenol with Codeine #3,82,118,86,0.953
+Pain,Acetaminophen / hydrocodone,Lortab,79,452,85,0.929
+Pain,Opana,Oxymorphone,78,82,188,0.951
+Pain,Opana ER,Oxymorphone,73,77,188,0.948
+Pain,Lyrica,Pregabalin,68,73,98,0.932
+Pain,Buprenorphine,Butrans,61,90,62,0.984
+Pain,Diclofenac,Flector Patch,55,271,56,0.982
+Pain,Hydrocodone,Hysingla ER,55,117,57,0.965
+Pain,Celebrex,Celecoxib,53,54,63,0.981
+Pain,Cymbalta,Duloxetine,52,54,59,0.963
+Pain,Demerol,Meperidine,50,52,61,0.962
+Pain,Nucynta ER,Tapentadol,46,47,285,0.979
+Pain,Lidocaine,Lidoderm,43,92,44,0.977
+Pain,MS Contin,Morphine,39,40,152,0.975
+Pain,Duragesic,Fentanyl,38,40,155,0.95
+Pain,Gabapentin,Neurontin,38,239,41,0.927
+Pain,Hydrocodone / ibuprofen,Vicoprofen,37,65,39,0.949
+Pain,Hydrocodone,Zohydro ER,37,117,38,0.974
+Pain,Diclofenac,Voltaren,35,271,38,0.921
+Pain,Acetaminophen / oxycodone,Endocet,29,363,31,0.935
+Panic Disorde,Sertraline,Zoloft,207,271,210,0.986
+Panic Disorde,Alprazolam,Xanax,145,228,152,0.954
+Panic Disorde,Clonazepam,Klonopin,141,253,145,0.972
+Panic Disorde,Paroxetine,Paxil,55,80,59,0.932
+Panic Disorde,Fluoxetine,Prozac,37,57,37,1.0
+Panic Disorde,BuSpar,Buspirone,35,36,65,0.972
+Plaque Psoriasis,Apremilast,Otezla,123,125,123,1.0
+Pneumonia,Levaquin,Levofloxacin,48,51,88,0.941
+Pneumonia,Avelox,Moxifloxacin,33,33,37,1.0
+Post Traumatic Stress Disorde,Sertraline,Zoloft,48,67,49,0.98
+Premature Lab,Hydroxyprogesterone,Makena,47,47,47,1.0
+Premenstrual Dysphoric Disorde,Drospirenone / ethinyl estradiol,Yaz,53,83,53,1.0
+Premenstrual Dysphoric Disorde,Sertraline,Zoloft,30,36,30,1.0
+Prevention of Thromboembolism in Atrial Fibrillation,Dabigatran,Pradaxa,57,62,60,0.95
+Prevention of Thromboembolism in Atrial Fibrillation,Apixaban,Eliquis,32,37,33,0.97
+Prostate Cance,Leuprolide,Lupron,30,47,30,1.0
+Psoriasis,Stelara,Ustekinumab,88,88,89,1.0
+Psoriasis,Adalimumab,Humira,78,81,80,0.975
+Psoriasis,Betamethasone / calcipotriene,Taclonex,31,40,32,0.969
+Psoriatic Arthritis,Apremilast,Otezla,64,69,65,0.985
+Psoriatic Arthritis,Adalimumab,Humira,50,51,51,0.98
+Psoriatic Arthritis,Enbrel,Etanercept,33,33,34,1.0
+Pulmonary Embolism,Rivaroxaban,Xarelto,32,36,33,0.97
+Renal Cell Carcinoma,Pazopanib,Votrient,33,39,33,1.0
+Restless Legs Syndrome,Mirapex,Pramipexole,77,80,122,0.962
+Restless Legs Syndrome,Requip,Ropinirole,76,78,179,0.974
+Rheumatoid Arthritis,Adalimumab,Humira,88,92,89,0.989
+Rheumatoid Arthritis,Enbrel,Etanercept,78,78,82,1.0
+Rheumatoid Arthritis,Hydroxychloroquine,Plaquenil,34,66,34,1.0
+Rheumatoid Arthritis,Tofacitinib,Xeljanz,33,37,33,1.0
+Rhinitis,Flonase,Fluticasone,32,35,58,0.914
+Rosacea,Brimonidine,Mirvaso,82,95,83,0.988
+Rosacea,Ivermectin,Soolantra,71,81,73,0.973
+Rosacea,Doxycycline,Oracea,36,71,37,0.973
+Rosacea,Azelaic acid,Finacea,33,47,34,0.971
+Schizoaffective Disorde,Geodon,Ziprasidone,35,35,37,1.0
+Schizoaffective Disorde,Abilify,Aripiprazole,35,36,40,0.972
+Schizoaffective Disorde,Invega,Paliperidone,29,32,46,0.906
+Schizophrenia,Latuda,Lurasidone,59,59,62,1.0
+Schizophrenia,Abilify,Aripiprazole,47,48,57,0.979
+Schizophrenia,Invega,Paliperidone,31,33,67,0.939
+Seizure Prevention,Lamictal,Lamotrigine,37,37,59,1.0
+Seizure Prevention,Topamax,Topiramate,31,32,51,0.969
+Seizures,Keppra,Levetiracetam,106,110,138,0.964
+Seizures,Lacosamide,Vimpat,80,85,82,0.976
+Sinusitis,Levaquin,Levofloxacin,89,90,123,0.989
+Sinusitis,Amoxicillin / clavulanate,Augmentin,77,159,80,0.962
+Sinusitis,Avelox,Moxifloxacin,55,56,57,0.982
+Smoking Cessation,Chantix,Varenicline,851,857,1079,0.993
+Smoking Cessation,Bupropion,Zyban,78,199,79,0.987
+Smoking Cessation,Nicoderm CQ,Nicotine,41,41,113,1.0
+Social Anxiety Disorde,Sertraline,Zoloft,161,195,163,0.988
+Social Anxiety Disorde,Paroxetine,Paxil,52,63,52,1.0
+Trigeminal Neuralgia,Carbamazepine,Tegretol,29,78,30,0.967
+"Ulcerative Colitis, Active",Lialda,Mesalamine,51,51,82,1.0
+Underactive Thyroid,Armour Thyroid,Thyroid desiccated,76,76,109,1.0
+Underactive Thyroid,Levothyroxine,Synthroid,55,226,57,0.965
+Urinary Tract Infection,Macrobid,Nitrofurantoin,193,195,428,0.99
+Urinary Tract Infection,Cipro,Ciprofloxacin,116,117,221,0.991
+Urinary Tract Infection,Bactrim,Sulfamethoxazole / trimethoprim,96,101,314,0.95
+Urinary Tract Infection,Bactrim DS,Sulfamethoxazole / trimethoprim,82,82,314,1.0
+Urinary Tract Stones,Flomax,Tamsulosin,61,61,78,1.0
+Urticaria,Omalizumab,Xolair,38,60,39,0.974
+Urticaria,Cetirizine,Zyrtec,35,49,35,1.0
+Urticaria,Levocetirizine,Xyzal,30,37,33,0.909
+Vaginal Yeast Infection,Miconazole,Monistat 3-Day Combination Pack,126,1338,127,0.992
+Vaginal Yeast Infection,Miconazole,Monistat 7-Day Combination Pack,101,1338,101,1.0
+Vaginal Yeast Infection,Miconazole,Monistat 7,87,1338,88,0.989
+Vaginal Yeast Infection,Diflucan,Fluconazole,68,70,232,0.971
+Weight Loss,Belviq,Lorcaserin,505,508,521,0.994
+Weight Loss,Bupropion / naltrexone,Contrave,341,352,342,0.997
+Weight Loss,Adipex-P,Phentermine,339,343,1650,0.988
+Weight Loss,Phentermine / topiramate,Qsymia,282,346,282,1.0
+Weight Loss,Liraglutide,Saxenda,124,228,124,1.0
+Weight Loss,Liraglutide,Victoza,78,228,78,1.0
+Weight Loss,Fastin,Phentermine,46,46,1650,1.0
+emale Infertility,Clomid,Clomiphene,32,33,42,0.97
+ibromyalgia,Milnacipran,Savella,268,278,273,0.982
+ibromyalgia,Lyrica,Pregabalin,246,252,269,0.976
+ibromyalgia,Cymbalta,Duloxetine,183,184,195,0.995
+ibromyalgia,Tramadol,Ultram,30,115,31,0.968

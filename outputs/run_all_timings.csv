@@ -1,2 +1,2 @@
 step,script,args,status,minutes,finished_at
-03,03_lda_topics.py,,ok,5.65,2026-12-04 00:21:27
+05,05_drug_comparison.py,,ok,0.53,2026-12-04 00:32:50
