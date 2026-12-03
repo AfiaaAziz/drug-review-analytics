@@ -1,0 +1,25 @@
+condition,topic_id,top_terms,prevalence_pct,weighted_avg_rating,dominant_reviews,dominant_share_pct
+Acne,0,"control, birth, period, weight, clear, yaz, noticed, cystic",19.1,6.0,821,18.1
+Acne,1,"stomach, horrible, dont, cleared, clear, hope, reviews, trinessa",3.5,6.62,114,2.5
+Acne,2,"dry, clear, accutane, dermatologist, pimples, epiduo, product, results",77.4,7.74,3601,79.4
+Anxiety,0,"panic, attacks, xanax, lexapro, depression, disorder, klonopin, buspar",54.6,7.64,2806,55.8
+Anxiety,1,"sleep, heart, xanax, attack, valium, panic, ativan, makes",17.5,7.67,821,16.3
+Anxiety,2,"depression, sleep, pain, normal, lexapro, severe, old, less",27.9,7.66,1405,27.9
+Bipolar Disorder,0,"lithium, tegretol, trileptal, quetiapine, brand, worst, depression, state",4.7,7.02,112,3.4
+Bipolar Disorder,1,"sleep, black, horrible, vraylar, seroquel, regular, changed, taste",4.9,6.8,129,4.0
+Bipolar Disorder,2,"depression, weight, mood, anxiety, lamictal, sleep, seroquel, latuda",90.3,7.19,3007,92.6
+Birth Control,0,"nexplanon, implant, patch, bleeding, removed, arm, blood, pregnant",14.8,5.07,2586,13.2
+Birth Control,1,"sex, mood, acne, swings, drive, gained, gain, periods",44.1,5.33,8999,46.1
+Birth Control,2,"periods, cramps, bleeding, spotting, pain, insertion, cramping, light",41.1,7.26,7932,40.6
+Depression,0,"sleep, nausea, pain, panic, symptoms, severe, attacks, stomach",21.1,5.57,1392,19.7
+Depression,1,"zoloft, wellbutrin, sleep, weight, lexapro, mood, prozac, pristiq",73.1,7.59,5374,76.1
+Depression,2,"weight, gain, pain, tramadol, gained, depressed, nardil, eat",5.7,7.03,299,4.2
+Insomnia,0,"ambien, asleep, wake, fall, bed, nights, sleeping, half",48.5,6.66,1668,49.5
+Insomnia,1,"wake, asleep, fall, pain, awake, sleeping, dreams, melatonin",27.2,6.63,909,26.9
+Insomnia,2,"anxiety, depression, seroquel, trazodone, sleeping, weight, due, gain",24.3,7.19,796,23.6
+Pain,0,"stomach, gel, feet, relief, caused, voltaren, shoulder, foot",15.4,7.14,732,14.4
+Pain,1,"migraine, minutes, toradol, gave, shot, within, tooth, migraines",10.7,7.37,492,9.7
+Pain,2,"relief, severe, chronic, surgery, sleep, percocet, tramadol, without",73.9,7.71,3869,76.0
+Weight Loss,0,"insurance, nausea, cost, pain, saxenda, belviq, cover, pay",10.6,6.35,262,8.5
+Weight Loss,1,"heart, hair, lose, chest, fastin, racing, body, phentermine",5.8,6.86,135,4.4
+Weight Loss,2,"eat, phentermine, mouth, dry, water, eating, lose, appetite",83.6,8.49,2701,87.2

@@ -1,0 +1,51 @@
+condition,reviews,drugs,avg_rating
+Birth Control,38436,181,6.08
+Depression,12164,115,7.1
+Pain,8245,219,7.62
+Anxiety,7812,81,7.69
+Acne,7435,127,7.37
+Bipolar Disorder,5604,82,7.12
+Insomnia,4904,85,6.69
+Weight Loss,4857,22,8.03
+Obesity,4757,43,7.73
+ADHD,4509,58,7.32
+"Diabetes, Type 2",3362,97,6.7
+Emergency Contraception,3290,12,8.45
+High Blood Pressure,3104,146,6.2
+Vaginal Yeast Infection,3085,26,4.08
+Abnormal Uterine Bleeding,2744,77,4.38
+Bowel Preparation,2498,29,7.13
+Smoking Cessation,2440,17,8.73
+ibromyalgia,2370,46,6.87
+Migraine,2277,60,8.07
+Anxiety and Stress,2236,19,7.48
+Major Depressive Disorde,2131,52,6.56
+Constipation,2120,44,6.86
+Chronic Pain,1940,53,7.29
+Panic Disorde,1932,40,8.3
+Migraine Prevention,1867,51,7.1
+Urinary Tract Infection,1747,53,5.37
+Muscle Spasm,1631,32,7.27
+Osteoarthritis,1626,84,7.2
+Generalized Anxiety Disorde,1542,18,7.87
+Opiate Dependence,1477,9,8.57
+Erectile Dysfunction,1467,16,8.37
+Irritable Bowel Syndrome,1339,52,7.58
+Allergic Rhinitis,1323,95,6.89
+Rheumatoid Arthritis,1315,107,7.23
+Bacterial Infection,1252,46,5.97
+Cough,1224,43,6.16
+Sinusitis,1124,42,5.9
+Nausea/Vomiting,1013,40,7.21
+GERD,968,45,7.44
+Overactive Bladde,917,29,5.94
+Hyperhidrosis,917,12,8.9
+Multiple Sclerosis,913,40,7.72
+Hepatitis C,901,29,8.41
+High Cholesterol,817,36,5.78
+HIV Infection,817,46,8.63
+Back Pain,808,43,7.56
+Restless Legs Syndrome,805,24,7.5
+Psoriasis,796,61,8.14
+Schizophrenia,789,39,6.74
+"Constipation, Chronic",770,18,7.28

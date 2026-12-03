@@ -1,1 +1,140 @@
 # Patient Drug Review Analytics: Sentiment, Topics and Side-Effect Mentions
+
+CS323 Big Data semester project: Afia Aziz (231561), Zumer Dhillun (231597).
+
+A PySpark pipeline over ~215,000 patient drug reviews from Drugs.com that:
+
+1. **predicts the rating / sentiment** from the review text (Spark MLlib),
+2. **finds the main topics for each condition** with LDA,
+3. **extracts side-effect mentions** with a dictionary plus negation rules,
+4. **compares drugs prescribed for the same condition**, and
+5. shows everything in a **Streamlit dashboard**.
+
+The report also covers the privacy and ethical limits of using patient text.
+
+---
+
+## Dataset
+
+**Drug Review Dataset (Drugs.com)**, Gräßer, Kallumadi, Malberg & Zaunseder (2018),
+*Aspect-Based Sentiment Analysis of Drug Reviews Applying Cross-Domain and
+Cross-Data Learning*, Proc. Digital Health (DH '18).
+
+- UCI Machine Learning Repository: https://archive.ics.uci.edu/dataset/462/drug+review+dataset+drugs+com
+- We used the Kaggle copy (`archive.zip`), which contains the same two files as CSV.
+  <!-- TODO (team): paste the exact Kaggle URL you downloaded from, and check the licence on the UCI page -->
+
+Put the two files here (this folder is not in git):
+
+```
+data/raw/drugsComTrain_raw.csv    161,297 reviews
+data/raw/drugsComTest_raw.csv      53,766 reviews
+```
+
+Columns: `uniqueID, drugName, condition, review, rating (1-10), date, usefulCount`.
+
+---
+
+## Environment (tested)
+
+| Component | Version used |
+|---|---|
+| OS | Ubuntu Linux (VMware VM, 4 cores, 8 GB RAM) |
+| Java | OpenJDK 17 |
+| Python | 3.10 |
+| Apache Spark (PySpark) | 3.5.10, local mode `local[4]`, 4 GB driver memory |
+| Hadoop / HDFS | 3.3.6, single node (optional, for the raw input) |
+
+Spark settings (memory, partitions, seed) are in [`src/config.py`](src/config.py).
+We have only tested on Linux. Running Spark on Windows also needs `HADOOP_HOME` and `winutils.exe`.
+
+### Setup
+
+```bash
+git clone <repo-url> Big-Data-Project
+cd Big-Data-Project
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+java -version          # must show 17 (Spark 3.5 supports Java 8/11/17)
+```
+
+### Optional: read the raw data from HDFS
+
+```bash
+start-dfs.sh
+hdfs dfs -mkdir -p /user/$USER/drug_reviews/raw
+hdfs dfs -put data/raw/drugsCom*_raw.csv /user/$USER/drug_reviews/raw/
+hdfs dfs -ls /user/$USER/drug_reviews/raw
+
+# tell the pipeline to read from HDFS (add to ~/.bashrc to make it permanent)
+export DRUG_RAW_DIR=hdfs://localhost:9000/user/$USER/drug_reviews/raw
+```
+
+Check the NameNode address with `hdfs getconf -confKey fs.defaultFS`.
+Without `DRUG_RAW_DIR` the pipeline reads `data/raw/` from local disk.
+
+---
+
+## Running the pipeline
+
+```bash
+python run_all.py --list        # show all steps
+python run_all.py               # run everything in order (about 1 hour: 02b ~30 min, 03b ~15 min)
+python run_all.py --skip-slow   # skip the 30-minute tuning step
+python run_all.py --from 03     # continue from a step
+python run_all.py --only 04     # run one step
+```
+
+`run_all.py` stops at the first failing step. Each step's output is saved in
+`outputs/logs/` and the timings in `outputs/run_all_timings.csv`.
+
+| Step | Script | What it does |
+|---|---|---|
+| 01 | `src/01_ingest_clean.py` | Reads the CSVs (multi-line, quoted), unescapes HTML, drops corrupt rows, adds sentiment labels, and writes Parquet plus `data_quality.csv` |
+| 01b | `src/check_leakage.py` | Finds review texts that appear in both train and test (59.8% of test texts) |
+| 02a | `src/02_train_models.py --keep-duplicates` | Baseline models on the original, leaky split (for comparison only) |
+| 02 | `src/02_train_models.py` | Baseline models on the de-duplicated split |
+| 02b | `src/02b_tune_models.py` | Feature and hyper-parameter tuning (TrainValidationSplit, macro F1), binary model, rating regression |
+| 03b | `src/03b_lda_k_selection.py` | Chooses the number of topics k per condition from held-out perplexity (k = 3, 5, 7, 10) |
+| 03 | `src/03_lda_topics.py` | LDA topics for the 8 largest conditions, using the k chosen in 03b |
+| 04 | `src/04_side_effects.py` | Side-effect extraction (23 categories) per review, condition and drug, plus co-occurrence |
+
+### Dashboard
+
+```bash
+streamlit run app/dashboard.py   # work in progress
+```
+
+---
+
+## Method notes (important for interpreting the results)
+
+- **Data leakage found and fixed.** Drugs.com lists the same review under the brand
+  name and the generic name, so 59.8% of test review texts also appear in train.
+  With duplicates, accuracy is 88%; after de-duplication and an anti-join of test
+  against train, it is about 73%. All reported results use the de-duplicated split.
+- **No test information in the features.** The CountVectorizer and IDF are fitted on the
+  training data only, inside a Spark ML Pipeline.
+- **Model selection uses validation data**, never the test set. Classes are imbalanced
+  (66% positive), so we select by macro F1 and always report the majority-class baseline.
+- **LDA** uses one model per condition, domain stop words, and the condition's own
+  name removed. The number of topics is checked on held-out data (step 03b).
+- **Side effects** are found with a dictionary of lay terms
+  ([`src/side_effect_dictionary.py`](src/side_effect_dictionary.py)) and two rules:
+  - a negation rule, so "no nausea" is not counted;
+  - an improvement rule, so "cleared my acne" is not counted.
+
+  A category is also not counted when it is the condition being treated (for
+  example "anxiety" in Anxiety reviews). Precision is checked by hand on random
+  samples (`outputs/side_effect_samples.csv`).
+
+## Repository layout
+
+```
+run_all.py               runs the pipeline in order
+src/                     pipeline steps and shared modules (config.py, ml_common.py, ...)
+app/                     Streamlit dashboard
+outputs/                 result tables (CSV) used by the report and the dashboard
+data/, models/           created by the pipeline (not in git)
+```

@@ -1,0 +1,6 @@
+model,metric,value
+Linear Regression (regParam=1.0),rmse,2.5599058010890157
+Linear Regression (regParam=1.0),mae,1.9788230225038808
+Linear Regression (regParam=1.0),r2,0.3987956584325497
+Baseline (mean rating),rmse,3.301524164598596
+Baseline (mean rating),mae,2.841993340095023

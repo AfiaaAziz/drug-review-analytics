@@ -1,0 +1,41 @@
+condition,topic_id,top_terms,prevalence_pct,weighted_avg_rating,dominant_reviews,dominant_share_pct
+Acne,0,"yasmin, minocycline, pain, severe, weight, clear, depression, blood",5.0,5.73,173,3.8
+Acne,1,"yaz, period, dont, anymore, completely, cleared, horrible, pretty",2.5,6.89,74,1.6
+Acne,2,"dry, clear, accutane, dermatologist, pimples, epiduo, results, product",73.7,7.79,3499,77.1
+Acne,3,"diet, epiduo, dairy, itching, hospital, redness, clear, treatment",1.9,7.19,56,1.2
+Acne,4,"control, birth, period, cystic, clear, weight, chin, periods",16.9,6.08,734,16.2
+Anxiety,0,"panic, insurance, tired, extremely, paxil, clonidine, effective, attacks",3.1,6.51,125,2.5
+Anxiety,1,"flight, heart, tight, fight, dad, presentation, symptoms, librium",1.8,7.51,55,1.1
+Anxiety,2,"pressure, pain, blood, tramadol, greatly, muscle, viibryd, nausea",3.5,7.05,103,2.0
+Anxiety,3,"panic, attacks, sleep, xanax, depression, lexapro, severe, without",87.4,7.75,4610,91.6
+Anxiety,4,"weight, gain, mouth, dry, wellbutrin, twice, pristiq, depression",4.1,7.06,139,2.8
+Bipolar Disorder,0,"without, state, ups, swallow, thoughts, downs, addiction, immediate",1.3,6.31,24,0.7
+Bipolar Disorder,1,"son, sleep, old, regular, tardive, best, dyskinesia, seroquel",2.2,6.65,52,1.6
+Bipolar Disorder,2,"depression, weight, mood, sleep, anxiety, lamictal, seroquel, latuda",90.1,7.25,3016,92.9
+Bipolar Disorder,3,"developed, angry, longer, wake, rash, eat, extremely, liver",2.5,6.22,63,1.9
+Bipolar Disorder,4,"lithium, dry, mouth, eyes, pain, gabapentin, eye, tremors",3.9,6.42,93,2.9
+Birth Control,0,"patch, yeast, infection, infections, nuvaring, nausea, evra, ring",3.8,5.63,506,2.6
+Birth Control,1,"yaz, switched, insurance, brand, generic, anxiety, sex, pharmacy",7.2,4.35,1043,5.3
+Birth Control,2,"periods, acne, mood, gain, sex, swings, bleeding, gained",65.2,6.02,13601,69.7
+Birth Control,3,"pain, insertion, cramps, inserted, mirena, bleeding, cramping, iud",23.0,6.93,4312,22.1
+Birth Control,4,"blood, clot, clots, hospital, lung, pulmonary, daughter, lungs",0.8,4.59,55,0.3
+Depression,0,"nausea, pain, symptoms, sleep, severe, viibryd, withdrawal, effexor",18.2,5.31,1223,17.3
+Depression,1,"weight, sleep, zoloft, wellbutrin, lexapro, mood, depressed, prozac",74.1,7.61,5514,78.0
+Depression,2,"brand, generic, name, liver, problems, serzone, cymbalta, nefazodone",2.4,7.14,105,1.5
+Depression,3,"hot, deplin, flashes, love, cold, turkey, sex, rexulti",2.3,7.15,100,1.4
+Depression,4,"asleep, blood, seroquel, pressure, sleep, fall, heart, bed",3.0,6.42,123,1.7
+Insomnia,0,"blood, pressure, effective, sugar, term, vision, memory, driving",3.3,5.9,81,2.4
+Insomnia,1,"lunesta, mouth, pain, taste, dry, insurance, ambien, restless",9.7,5.72,272,8.1
+Insomnia,2,"anxiety, depression, sleeping, seroquel, many, nights, trazodone, finally",17.7,7.3,592,17.6
+Insomnia,3,"asleep, ambien, wake, fall, bed, sleeping, nights, minutes",63.0,6.81,2268,67.2
+Insomnia,4,"weight, gain, eat, remeron, appetite, gained, pounds, ambien",6.2,7.17,160,4.7
+Pain,0,"patch, patches, mcg, fentanyl, brand, mylan, waste, lidocaine",7.0,6.86,290,5.7
+Pain,1,"gel, migraine, takes, completely, anti, minutes, love, voltaren",2.4,7.46,72,1.4
+Pain,2,"chronic, relief, severe, percocet, without, surgery, oxycodone, oxycontin",53.4,8.05,2870,56.4
+Pain,3,"relief, severe, sleep, gave, surgery, nausea, minutes, within",30.9,7.06,1599,31.4
+Pain,4,"stomach, dilaudid, feet, norco, upset, tramadol, neuropathy, sleep",6.3,7.1,262,5.1
+Weight Loss,0,"pain, severe, nausea, belviq, results, med, see, gained",8.9,5.88,240,7.7
+Weight Loss,1,"heart, chest, rate, topiramate, phentermine, fastin, lose, inches",3.6,7.55,74,2.4
+Weight Loss,2,"eat, phentermine, mouth, dry, water, eating, lose, appetite",83.3,8.49,2694,87.0
+Weight Loss,3,"eyes, diabetic, blood, heavy, appetite, pds, please, become",1.3,7.14,22,0.7
+Weight Loss,4,"pain, phentermine, stomach, diarrhea, topamax, lose, enough, gastric",2.9,7.3,68,2.2

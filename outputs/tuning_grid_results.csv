@@ -1,0 +1,15 @@
+model,params,val_macro_f1
+Logistic Regression,"regParam=0.01, elasticNetParam=0.0",0.5606869606799675
+Logistic Regression,"regParam=0.01, elasticNetParam=0.5",0.5785911657387629
+Logistic Regression,"regParam=0.03, elasticNetParam=0.0",0.5654240224929042
+Logistic Regression,"regParam=0.03, elasticNetParam=0.5",0.5187997136382992
+Logistic Regression,"regParam=0.1, elasticNetParam=0.0",0.5697238771606269
+Logistic Regression,"regParam=0.1, elasticNetParam=0.5",0.3619046995076561
+Logistic Regression,"regParam=0.3, elasticNetParam=0.0",0.5764066972714889
+Logistic Regression,"regParam=0.3, elasticNetParam=0.5",0.26453081712702636
+Linear SVM (OneVsRest),regParam=0.01,0.5586182867890325
+Linear SVM (OneVsRest),regParam=0.1,0.5615582902990878
+Linear SVM (OneVsRest),regParam=0.3,0.5620148829424202
+Naive Bayes,smoothing=0.3,0.5551931809546762
+Naive Bayes,smoothing=1.0,0.5632506912714675
+Naive Bayes,smoothing=3.0,0.5720515949965437

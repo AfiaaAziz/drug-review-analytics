@@ -29,10 +29,19 @@ Method (one separate LDA model per condition):
 Topic labels (e.g. "weight gain / mood") are written by us in the report after
 reading the top words; LDA itself only returns word lists.
 
+Number of topics k:
+    taken per condition from outputs/lda_k_choice.csv, written by
+    03b_lda_k_selection.py (held-out perplexity). If that file does not exist,
+    K_TOPICS is used. --fixed-k N forces the same k everywhere and writes the
+    files with a suffix (e.g. lda_topic_summary_k5.csv), for comparison.
+
 Run (from the project root, venv active):
+    python -u src/03b_lda_k_selection.py         # first: choose k
     python -u src/03_lda_topics.py
+    python -u src/03_lda_topics.py --fixed-k 5   # optional comparison run
 """
 
+import argparse
 import time
 
 import pandas as pd
@@ -45,7 +54,7 @@ from pyspark.sql import functions as F
 import config
 
 TOP_N_CONDITIONS = 8     # most-reviewed conditions
-K_TOPICS = 5             # topics per condition
+K_TOPICS = 5             # default topics per condition (if 03b has not been run)
 MAX_ITER = 60
 # Online LDA looks at a random mini-batch of reviews in every iteration.
 # Spark's default (0.05 = 5%) with 30 iterations saw the data only ~1.5 times:
@@ -87,7 +96,29 @@ def condition_stop_words(condition: str):
     return [w for w in condition.lower().replace("-", " ").split() if len(w) > 2]
 
 
+def topics_per_condition():
+    """{condition: k} chosen by 03b_lda_k_selection.py, or {} if not run yet."""
+    path = config.OUTPUTS_DIR / "lda_k_choice.csv"
+    if not path.exists():
+        return {}
+    choice = pd.read_csv(path)
+    return dict(zip(choice["condition"], choice["chosen_k"].astype(int)))
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--fixed-k", type=int, default=None,
+                        help="use this k for every condition (comparison run)")
+    args = parser.parse_args()
+    if args.fixed_k:
+        k_map, sfx = {}, f"_k{args.fixed_k}"
+        print(f"k = {args.fixed_k} for every condition (comparison run, suffix {sfx})")
+    else:
+        k_map, sfx = topics_per_condition(), ""
+        print("k per condition:", k_map if k_map else
+              f"lda_k_choice.csv not found -> k = {K_TOPICS} (run 03b first)")
+    default_k = args.fixed_k or K_TOPICS
+
     t_start = time.time()
     spark = config.get_spark("03_lda_topics")
     base_stop = StopWordsRemover.loadDefaultStopWords("english") + MEDICAL_FILLER
@@ -105,6 +136,7 @@ def main():
 
     for cond in top_conditions:
         t0 = time.time()
+        k = int(k_map.get(cond, default_k))
         # one row per distinct review text within this condition
         docs = (reviews.filter(F.col("condition") == cond)
                        .dropDuplicates(["review_clean"])
@@ -128,7 +160,7 @@ def main():
                                       lambda acc, x: acc + x) > 0)
                   .cache())
 
-        lda = LDA(k=K_TOPICS, maxIter=MAX_ITER, optimizer="online",
+        lda = LDA(k=k, maxIter=MAX_ITER, optimizer="online",
                   subsamplingRate=SUBSAMPLING_RATE,
                   featuresCol="tf", seed=config.RANDOM_SEED)
         lda_model = lda.fit(corpus)
@@ -173,7 +205,7 @@ def main():
         top_terms = (pd.DataFrame([r for r in term_rows if r["condition"] == cond])
                      .sort_values(["topic_id", "rank"])
                      .groupby("topic_id")["term"].apply(lambda s: ", ".join(s.head(8))))
-        for t in range(K_TOPICS):   # every topic, even one that is never dominant
+        for t in range(k):   # every topic, even one that is never dominant
             dom = int(dominant.get(t, 0))
             summary_rows.append({
                 "condition": cond, "topic_id": t,
@@ -187,11 +219,11 @@ def main():
 
         secs = time.time() - t0
         quality_rows.append({"condition": cond, "docs": n_docs, "docs_used": n_used,
-                             "vocab_size": len(vocab), "k": K_TOPICS,
+                             "vocab_size": len(vocab), "k": k,
                              "log_perplexity": log_perplexity,
                              "log_likelihood": log_likelihood,
                              "seconds": round(secs, 1)})
-        print(f"\n=== {cond}: {n_docs:,} reviews, vocab {len(vocab):,}, "
+        print(f"\n=== {cond}: k={k}, {n_docs:,} reviews, vocab {len(vocab):,}, "
               f"log-perplexity {log_perplexity:.3f} ({secs:.0f}s)")
         print("  topic  prevalence  w.rating  dominant  top terms")
         for _, r in (pd.DataFrame([s for s in summary_rows if s["condition"] == cond])
@@ -202,13 +234,13 @@ def main():
         corpus.unpersist()
         docs.unpersist()
 
-    pd.DataFrame(term_rows).to_csv(config.OUTPUTS_DIR / "lda_topics.csv", index=False)
+    pd.DataFrame(term_rows).to_csv(config.OUTPUTS_DIR / f"lda_topics{sfx}.csv", index=False)
     pd.DataFrame(summary_rows).sort_values(["condition", "topic_id"]) \
-      .to_csv(config.OUTPUTS_DIR / "lda_topic_summary.csv", index=False)
-    pd.DataFrame(quality_rows).to_csv(config.OUTPUTS_DIR / "lda_model_quality.csv", index=False)
+      .to_csv(config.OUTPUTS_DIR / f"lda_topic_summary{sfx}.csv", index=False)
+    pd.DataFrame(quality_rows).to_csv(config.OUTPUTS_DIR / f"lda_model_quality{sfx}.csv", index=False)
 
     spark.stop()
-    print(f"\nSaved lda_topics.csv, lda_topic_summary.csv, lda_model_quality.csv")
+    print(f"\nSaved lda_topics{sfx}.csv, lda_topic_summary{sfx}.csv, lda_model_quality{sfx}.csv")
     print(f"Total time: {(time.time() - t_start) / 60:.1f} min")
 
 

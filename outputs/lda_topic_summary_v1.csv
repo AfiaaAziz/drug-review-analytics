@@ -1,0 +1,41 @@
+condition,topic_id,top_terms,reviews,share_pct,avg_rating
+Acne,0,"face, minocycline, benzoyl, peroxide, pimples, cystic, accutane, effective",39,0.9,6.69
+Acne,1,"hives, face, tried, worse, horrible, spironolactone, bad, due",20,0.4,4.55
+Acne,2,"face, clear, bad, accutane, worse, dry, dermatologist, side",2550,56.1,7.65
+Acne,3,"using, face, use, product, epiduo, dry, gel, cream",1131,24.9,7.76
+Acne,4,"side, control, birth, effects, period, weight, clear, bad",809,17.8,5.99
+Anxiety,0,"hours, vistaril, panic, sleep, hour, asleep, fall, bed",158,3.1,7.05
+Anxiety,1,"anything, tramadol, pressure, blood, work, depressed, life, depression",86,1.7,5.9
+Anxiety,2,"valium, gabapentin, good, work, xanax, helps, help, used",294,5.8,6.82
+Anxiety,3,"weight, side, effects, gain, sleep, put, worse, energy",274,5.4,6.09
+Anxiety,4,"life, panic, side, effects, attacks, depression, sleep, xanax",4267,84.0,7.87
+Bipolar Disorder,0,"gabapentin, third, side, caused, june, lamictal, admitted, already",21,0.6,5.33
+Bipolar Disorder,1,"blood, clonazepam, mood, episode, tongue, caused, pressure, mixed",57,1.7,4.75
+Bipolar Disorder,2,"stomach, wake, upset, post, sedating, eye, help, need",19,0.6,5.37
+Bipolar Disorder,3,"side, effects, depression, life, weight, mood, anxiety, sleep",3082,94.2,7.28
+Bipolar Disorder,4,"panic, attacks, depression, effect, worked, cymbalta, cold, better",93,2.8,5.68
+Birth Control,0,"period, cryselle, weight, breast, side, effects, hair, nausea",69,0.4,2.96
+Birth Control,1,"weight, side, period, gain, gained, effects, acne, periods",4115,21.1,6.58
+Birth Control,2,"patch, evra, xulane, skin, rash, ortho, period, itchy",274,1.4,4.59
+Birth Control,3,"period, sex, mood, weight, periods, acne, side, swings",10512,53.8,5.59
+Birth Control,4,"period, insertion, pain, bleeding, cramps, inserted, mirena, cramping",4552,23.3,6.91
+Depression,0,"weight, side, effects, anxiety, pain, gain, symptoms, blood",479,6.7,6.33
+Depression,1,"side, effects, cymbalta, life, wellbutrin, paxil, pristiq, zoloft",800,11.3,7.88
+Depression,2,"mouth, dry, side, effects, nausea, parnate, eyes, teeth",125,1.8,4.59
+Depression,3,"sleep, anxiety, better, weight, side, life, effects, help",1889,26.6,7.18
+Depression,4,"anxiety, side, effects, life, better, bad, good, mood",3815,53.7,7.13
+Insomnia,0,"remember, work, ambien, asleep, doxepin, hours, found, next",54,1.6,6.35
+Insomnia,1,"taste, mouth, slept, generic, gabapentin, brand, dreams, nothing",117,3.4,4.56
+Insomnia,2,"pain, hours, ambien, awake, using, wake, chronic, helps",170,5.0,6.99
+Insomnia,3,"ambien, side, effects, tried, hours, work, good, worked",1788,52.4,6.92
+Insomnia,4,"asleep, hours, fall, wake, works, bed, next, great",1284,37.6,6.77
+Pain,0,"rash, aleve, developed, became, ear, lower, helped, itchy",34,0.7,7.0
+Pain,1,"opana, morphine, hours, oxycodone, worked, severe, used, vomiting",224,4.3,6.9
+Pain,2,"knee, patches, patch, shoulder, disc, relief, neck, side",637,12.3,7.2
+Pain,3,"relief, side, effects, given, severe, surgery, long, worked",1004,19.4,7.37
+Pain,4,"side, life, work, works, effects, hours, sleep, severe",3274,63.3,7.78
+Weight Loss,0,"lbs, pain, work, told, disease, great, diagnosed, anyone",42,1.4,7.14
+Weight Loss,1,"contrave, nausea, headaches, stomach, lbs, victoza, sick, severe",70,2.3,4.51
+Weight Loss,2,"lbs, pounds, side, eat, effects, phentermine, mouth, water",2981,95.8,8.29
+Weight Loss,3,"lbs, quit, reaction, order, phentermine, topamax, change, away",10,0.3,6.9
+Weight Loss,4,"cold, quick, thank, heart, little, phentermine, appetite, pay",8,0.3,7.0

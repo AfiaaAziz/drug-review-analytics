@@ -1,13 +1,24 @@
+# Python / environment
 .venv/
 __pycache__/
 *.pyc
+.ipynb_checkpoints/
+
+# Data and trained models: never pushed (raw dataset is downloaded separately,
+# everything else is rebuilt by run_all.py)
 data/
 models/
-outputs/
+*.zip
+*.tsv
+*.parquet
+
+# Spark leftovers
 spark-warehouse/
 metastore_db/
 derby.log
-*.zip
-*.tsv
+
+# Outputs: keep only the small result tables (the dashboard reads them),
+# not the run logs. Any other CSV in the repo is ignored.
 *.csv
-.ipynb_checkpoints/
+outputs/*
+!outputs/*.csv

@@ -1,0 +1,28 @@
+label,prediction,count,model
+1,2,865,Logistic Regression
+2,0,1765,Logistic Regression
+0,0,11567,Logistic Regression
+1,0,630,Logistic Regression
+0,1,775,Logistic Regression
+1,1,3267,Logistic Regression
+2,1,1305,Logistic Regression
+0,2,1013,Logistic Regression
+2,2,32013,Logistic Regression
+2,0,3177,Naive Bayes
+1,2,1303,Naive Bayes
+0,0,9726,Naive Bayes
+1,0,1057,Naive Bayes
+0,1,1690,Naive Bayes
+1,1,2402,Naive Bayes
+2,1,3483,Naive Bayes
+0,2,1939,Naive Bayes
+2,2,28423,Naive Bayes
+1,2,888,Linear SVM (OneVsRest)
+2,0,2387,Linear SVM (OneVsRest)
+0,0,11478,Linear SVM (OneVsRest)
+1,0,721,Linear SVM (OneVsRest)
+0,1,762,Linear SVM (OneVsRest)
+1,1,3153,Linear SVM (OneVsRest)
+2,1,1581,Linear SVM (OneVsRest)
+0,2,1115,Linear SVM (OneVsRest)
+2,2,31115,Linear SVM (OneVsRest)

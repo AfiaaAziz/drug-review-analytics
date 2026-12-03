@@ -1,0 +1,335 @@
+condition,category,n_reviews,mentions,rate_pct
+ADHD,Depression / mood swings,2412,523,21.68
+ADHD,Anxiety / nervousness,2412,439,18.2
+ADHD,Fatigue / drowsiness,2412,299,12.4
+ADHD,Insomnia / sleep problems,2412,175,7.26
+ADHD,Headache,2412,130,5.39
+ADHD,Dry mouth,2412,122,5.06
+ADHD,Weight loss,2412,108,4.48
+ADHD,Nausea / vomiting,2412,99,4.1
+ADHD,Digestive problems,2412,69,2.86
+ADHD,Dizziness,2412,51,2.11
+ADHD,Heart palpitations / chest pain,2412,42,1.74
+ADHD,Sweating / hot flashes,2412,41,1.7
+ADHD,Suicidal thoughts,2412,39,1.62
+ADHD,Sexual problems,2412,37,1.53
+ADHD,Weight gain,2412,33,1.37
+ADHD,Rash / itching,2412,32,1.33
+ADHD,Muscle / joint pain,2412,14,0.58
+ADHD,Allergic reaction / swelling,2412,10,0.41
+ADHD,Acne / breakouts,2412,9,0.37
+ADHD,Hair loss,2412,4,0.17
+ADHD,Irregular bleeding / spotting,2412,1,0.04
+ADHD,Blood clots,2412,0,0.0
+Acne,Depression / mood swings,4550,369,8.11
+Acne,Rash / itching,4550,227,4.99
+Acne,Nausea / vomiting,4550,217,4.77
+Acne,Headache,4550,144,3.16
+Acne,Fatigue / drowsiness,4550,132,2.9
+Acne,Anxiety / nervousness,4550,103,2.26
+Acne,Allergic reaction / swelling,4550,102,2.24
+Acne,Digestive problems,4550,101,2.22
+Acne,Irregular bleeding / spotting,4550,98,2.15
+Acne,Weight gain,4550,96,2.11
+Acne,Muscle / joint pain,4550,91,2.0
+Acne,Dizziness,4550,76,1.67
+Acne,Sexual problems,4550,49,1.08
+Acne,Weight loss,4550,37,0.81
+Acne,Insomnia / sleep problems,4550,33,0.73
+Acne,Hair loss,4550,30,0.66
+Acne,Memory / concentration problems,4550,28,0.62
+Acne,Dry mouth,4550,21,0.46
+Acne,Suicidal thoughts,4550,20,0.44
+Acne,Sweating / hot flashes,4550,20,0.44
+Acne,Heart palpitations / chest pain,4550,19,0.42
+Acne,Blood clots,4550,11,0.24
+Anxiety,Depression / mood swings,5085,1051,20.67
+Anxiety,Fatigue / drowsiness,5085,754,14.83
+Anxiety,Insomnia / sleep problems,5085,519,10.21
+Anxiety,Dizziness,5085,343,6.75
+Anxiety,Nausea / vomiting,5085,341,6.71
+Anxiety,Headache,5085,258,5.07
+Anxiety,Sexual problems,5085,194,3.82
+Anxiety,Weight gain,5085,192,3.78
+Anxiety,Sweating / hot flashes,5085,187,3.68
+Anxiety,Heart palpitations / chest pain,5085,156,3.07
+Anxiety,Digestive problems,5085,154,3.03
+Anxiety,Memory / concentration problems,5085,146,2.87
+Anxiety,Suicidal thoughts,5085,108,2.12
+Anxiety,Dry mouth,5085,100,1.97
+Anxiety,Weight loss,5085,97,1.91
+Anxiety,Muscle / joint pain,5085,69,1.36
+Anxiety,Rash / itching,5085,39,0.77
+Anxiety,Allergic reaction / swelling,5085,14,0.28
+Anxiety,Acne / breakouts,5085,13,0.26
+Anxiety,Hair loss,5085,13,0.26
+Anxiety,Irregular bleeding / spotting,5085,7,0.14
+Anxiety,Blood clots,5085,2,0.04
+Anxiety and Stress,Depression / mood swings,1477,477,32.3
+Anxiety and Stress,Fatigue / drowsiness,1477,252,17.06
+Anxiety and Stress,Insomnia / sleep problems,1477,199,13.47
+Anxiety and Stress,Nausea / vomiting,1477,167,11.31
+Anxiety and Stress,Sexual problems,1477,134,9.07
+Anxiety and Stress,Headache,1477,115,7.79
+Anxiety and Stress,Digestive problems,1477,97,6.57
+Anxiety and Stress,Dizziness,1477,93,6.3
+Anxiety and Stress,Sweating / hot flashes,1477,89,6.03
+Anxiety and Stress,Weight gain,1477,65,4.4
+Anxiety and Stress,Dry mouth,1477,65,4.4
+Anxiety and Stress,Heart palpitations / chest pain,1477,49,3.32
+Anxiety and Stress,Memory / concentration problems,1477,47,3.18
+Anxiety and Stress,Suicidal thoughts,1477,46,3.11
+Anxiety and Stress,Weight loss,1477,42,2.84
+Anxiety and Stress,Muscle / joint pain,1477,18,1.22
+Anxiety and Stress,Rash / itching,1477,13,0.88
+Anxiety and Stress,Allergic reaction / swelling,1477,6,0.41
+Anxiety and Stress,Irregular bleeding / spotting,1477,3,0.2
+Anxiety and Stress,Acne / breakouts,1477,1,0.07
+Anxiety and Stress,Hair loss,1477,1,0.07
+Anxiety and Stress,Blood clots,1477,0,0.0
+Bipolar Disorder,Anxiety / nervousness,3272,749,22.89
+Bipolar Disorder,Fatigue / drowsiness,3272,481,14.7
+Bipolar Disorder,Weight gain,3272,449,13.72
+Bipolar Disorder,Insomnia / sleep problems,3272,270,8.25
+Bipolar Disorder,Suicidal thoughts,3272,209,6.39
+Bipolar Disorder,Nausea / vomiting,3272,172,5.26
+Bipolar Disorder,Weight loss,3272,116,3.55
+Bipolar Disorder,Headache,3272,108,3.3
+Bipolar Disorder,Memory / concentration problems,3272,106,3.24
+Bipolar Disorder,Dizziness,3272,84,2.57
+Bipolar Disorder,Rash / itching,3272,81,2.48
+Bipolar Disorder,Digestive problems,3272,73,2.23
+Bipolar Disorder,Sexual problems,3272,68,2.08
+Bipolar Disorder,Dry mouth,3272,68,2.08
+Bipolar Disorder,Muscle / joint pain,3272,47,1.44
+Bipolar Disorder,Hair loss,3272,44,1.34
+Bipolar Disorder,Sweating / hot flashes,3272,36,1.1
+Bipolar Disorder,Acne / breakouts,3272,29,0.89
+Bipolar Disorder,Heart palpitations / chest pain,3272,29,0.89
+Bipolar Disorder,Allergic reaction / swelling,3272,29,0.89
+Bipolar Disorder,Irregular bleeding / spotting,3272,7,0.21
+Bipolar Disorder,Blood clots,3272,1,0.03
+Birth Control,Depression / mood swings,19524,6703,34.33
+Birth Control,Irregular bleeding / spotting,19524,6446,33.02
+Birth Control,Acne / breakouts,19524,4089,20.94
+Birth Control,Weight gain,19524,3918,20.07
+Birth Control,Sexual problems,19524,2939,15.05
+Birth Control,Headache,19524,2443,12.51
+Birth Control,Nausea / vomiting,19524,2400,12.29
+Birth Control,Anxiety / nervousness,19524,1913,9.8
+Birth Control,Fatigue / drowsiness,19524,1448,7.42
+Birth Control,Digestive problems,19524,1425,7.3
+Birth Control,Weight loss,19524,831,4.26
+Birth Control,Dizziness,19524,608,3.11
+Birth Control,Hair loss,19524,387,1.98
+Birth Control,Muscle / joint pain,19524,380,1.95
+Birth Control,Insomnia / sleep problems,19524,351,1.8
+Birth Control,Rash / itching,19524,328,1.68
+Birth Control,Allergic reaction / swelling,19524,255,1.31
+Birth Control,Sweating / hot flashes,19524,253,1.3
+Birth Control,Blood clots,19524,207,1.06
+Birth Control,Memory / concentration problems,19524,198,1.01
+Birth Control,Suicidal thoughts,19524,163,0.83
+Birth Control,Heart palpitations / chest pain,19524,136,0.7
+Birth Control,Dry mouth,19524,31,0.16
+Depression,Anxiety / nervousness,7111,2477,34.83
+Depression,Fatigue / drowsiness,7111,1082,15.22
+Depression,Insomnia / sleep problems,7111,937,13.18
+Depression,Nausea / vomiting,7111,779,10.95
+Depression,Sexual problems,7111,612,8.61
+Depression,Weight gain,7111,581,8.17
+Depression,Suicidal thoughts,7111,569,8.0
+Depression,Headache,7111,568,7.99
+Depression,Digestive problems,7111,462,6.5
+Depression,Dizziness,7111,378,5.32
+Depression,Sweating / hot flashes,7111,355,4.99
+Depression,Weight loss,7111,272,3.83
+Depression,Dry mouth,7111,251,3.53
+Depression,Memory / concentration problems,7111,206,2.9
+Depression,Muscle / joint pain,7111,125,1.76
+Depression,Rash / itching,7111,113,1.59
+Depression,Heart palpitations / chest pain,7111,101,1.42
+Depression,Allergic reaction / swelling,7111,44,0.62
+Depression,Acne / breakouts,7111,25,0.35
+Depression,Hair loss,7111,25,0.35
+Depression,Irregular bleeding / spotting,7111,7,0.1
+Depression,Blood clots,7111,3,0.04
+"Diabetes, Type 2",Weight loss,1854,485,26.16
+"Diabetes, Type 2",Nausea / vomiting,1854,439,23.68
+"Diabetes, Type 2",Digestive problems,1854,395,21.31
+"Diabetes, Type 2",Fatigue / drowsiness,1854,132,7.12
+"Diabetes, Type 2",Headache,1854,128,6.9
+"Diabetes, Type 2",Dry mouth,1854,79,4.26
+"Diabetes, Type 2",Weight gain,1854,75,4.05
+"Diabetes, Type 2",Muscle / joint pain,1854,74,3.99
+"Diabetes, Type 2",Rash / itching,1854,70,3.78
+"Diabetes, Type 2",Dizziness,1854,69,3.72
+"Diabetes, Type 2",Allergic reaction / swelling,1854,42,2.27
+"Diabetes, Type 2",Insomnia / sleep problems,1854,29,1.56
+"Diabetes, Type 2",Hair loss,1854,28,1.51
+"Diabetes, Type 2",Anxiety / nervousness,1854,27,1.46
+"Diabetes, Type 2",Sweating / hot flashes,1854,27,1.46
+"Diabetes, Type 2",Depression / mood swings,1854,25,1.35
+"Diabetes, Type 2",Memory / concentration problems,1854,18,0.97
+"Diabetes, Type 2",Heart palpitations / chest pain,1854,16,0.86
+"Diabetes, Type 2",Irregular bleeding / spotting,1854,11,0.59
+"Diabetes, Type 2",Acne / breakouts,1854,6,0.32
+"Diabetes, Type 2",Suicidal thoughts,1854,3,0.16
+"Diabetes, Type 2",Sexual problems,1854,3,0.16
+"Diabetes, Type 2",Blood clots,1854,0,0.0
+Emergency Contraception,Nausea / vomiting,1720,373,21.69
+Emergency Contraception,Irregular bleeding / spotting,1720,363,21.1
+Emergency Contraception,Fatigue / drowsiness,1720,263,15.29
+Emergency Contraception,Digestive problems,1720,199,11.57
+Emergency Contraception,Headache,1720,189,10.99
+Emergency Contraception,Anxiety / nervousness,1720,169,9.83
+Emergency Contraception,Depression / mood swings,1720,152,8.84
+Emergency Contraception,Dizziness,1720,122,7.09
+Emergency Contraception,Muscle / joint pain,1720,70,4.07
+Emergency Contraception,Acne / breakouts,1720,45,2.62
+Emergency Contraception,Insomnia / sleep problems,1720,22,1.28
+Emergency Contraception,Allergic reaction / swelling,1720,20,1.16
+Emergency Contraception,Sweating / hot flashes,1720,17,0.99
+Emergency Contraception,Weight gain,1720,14,0.81
+Emergency Contraception,Blood clots,1720,7,0.41
+Emergency Contraception,Memory / concentration problems,1720,6,0.35
+Emergency Contraception,Weight loss,1720,2,0.12
+Emergency Contraception,Sexual problems,1720,2,0.12
+Emergency Contraception,Rash / itching,1720,2,0.12
+Emergency Contraception,Heart palpitations / chest pain,1720,2,0.12
+Emergency Contraception,Suicidal thoughts,1720,1,0.06
+Emergency Contraception,Hair loss,1720,1,0.06
+Emergency Contraception,Dry mouth,1720,0,0.0
+High Blood Pressure,Fatigue / drowsiness,2278,358,15.72
+High Blood Pressure,Dizziness,2278,327,14.35
+High Blood Pressure,Headache,2278,209,9.17
+High Blood Pressure,Allergic reaction / swelling,2278,190,8.34
+High Blood Pressure,Muscle / joint pain,2278,190,8.34
+High Blood Pressure,Heart palpitations / chest pain,2278,150,6.58
+High Blood Pressure,Anxiety / nervousness,2278,126,5.53
+High Blood Pressure,Digestive problems,2278,124,5.44
+High Blood Pressure,Nausea / vomiting,2278,105,4.61
+High Blood Pressure,Insomnia / sleep problems,2278,102,4.48
+High Blood Pressure,Weight gain,2278,101,4.43
+High Blood Pressure,Rash / itching,2278,85,3.73
+High Blood Pressure,Dry mouth,2278,64,2.81
+High Blood Pressure,Depression / mood swings,2278,63,2.77
+High Blood Pressure,Sexual problems,2278,59,2.59
+High Blood Pressure,Weight loss,2278,56,2.46
+High Blood Pressure,Memory / concentration problems,2278,54,2.37
+High Blood Pressure,Hair loss,2278,49,2.15
+High Blood Pressure,Sweating / hot flashes,2278,43,1.89
+High Blood Pressure,Acne / breakouts,2278,10,0.44
+High Blood Pressure,Irregular bleeding / spotting,2278,5,0.22
+High Blood Pressure,Blood clots,2278,2,0.09
+High Blood Pressure,Suicidal thoughts,2278,1,0.04
+Insomnia,Anxiety / nervousness,3417,485,14.19
+Insomnia,Depression / mood swings,3417,331,9.69
+Insomnia,Headache,3417,163,4.77
+Insomnia,Weight gain,3417,111,3.25
+Insomnia,Dizziness,3417,102,2.99
+Insomnia,Memory / concentration problems,3417,83,2.43
+Insomnia,Dry mouth,3417,78,2.28
+Insomnia,Nausea / vomiting,3417,48,1.4
+Insomnia,Sweating / hot flashes,3417,40,1.17
+Insomnia,Muscle / joint pain,3417,38,1.11
+Insomnia,Digestive problems,3417,37,1.08
+Insomnia,Heart palpitations / chest pain,3417,36,1.05
+Insomnia,Weight loss,3417,15,0.44
+Insomnia,Suicidal thoughts,3417,12,0.35
+Insomnia,Sexual problems,3417,12,0.35
+Insomnia,Rash / itching,3417,12,0.35
+Insomnia,Allergic reaction / swelling,3417,12,0.35
+Insomnia,Acne / breakouts,3417,4,0.12
+Insomnia,Hair loss,3417,0,0.0
+Insomnia,Irregular bleeding / spotting,3417,0,0.0
+Insomnia,Blood clots,3417,0,0.0
+Obesity,Nausea / vomiting,2756,485,17.6
+Obesity,Headache,2756,331,12.01
+Obesity,Digestive problems,2756,331,12.01
+Obesity,Dry mouth,2756,296,10.74
+Obesity,Fatigue / drowsiness,2756,282,10.23
+Obesity,Anxiety / nervousness,2756,170,6.17
+Obesity,Depression / mood swings,2756,159,5.77
+Obesity,Dizziness,2756,148,5.37
+Obesity,Weight gain,2756,141,5.12
+Obesity,Insomnia / sleep problems,2756,137,4.97
+Obesity,Memory / concentration problems,2756,48,1.74
+Obesity,Sweating / hot flashes,2756,42,1.52
+Obesity,Heart palpitations / chest pain,2756,35,1.27
+Obesity,Muscle / joint pain,2756,33,1.2
+Obesity,Rash / itching,2756,18,0.65
+Obesity,Hair loss,2756,11,0.4
+Obesity,Suicidal thoughts,2756,9,0.33
+Obesity,Allergic reaction / swelling,2756,8,0.29
+Obesity,Acne / breakouts,2756,7,0.25
+Obesity,Irregular bleeding / spotting,2756,6,0.22
+Obesity,Sexual problems,2756,5,0.18
+Obesity,Blood clots,2756,0,0.0
+Pain,Headache,5182,500,9.65
+Pain,Fatigue / drowsiness,5182,385,7.43
+Pain,Nausea / vomiting,5182,347,6.7
+Pain,Digestive problems,5182,280,5.4
+Pain,Depression / mood swings,5182,192,3.71
+Pain,Dizziness,5182,183,3.53
+Pain,Insomnia / sleep problems,5182,178,3.43
+Pain,Anxiety / nervousness,5182,176,3.4
+Pain,Rash / itching,5182,140,2.7
+Pain,Sweating / hot flashes,5182,107,2.06
+Pain,Dry mouth,5182,82,1.58
+Pain,Allergic reaction / swelling,5182,76,1.47
+Pain,Memory / concentration problems,5182,68,1.31
+Pain,Weight gain,5182,55,1.06
+Pain,Suicidal thoughts,5182,35,0.68
+Pain,Heart palpitations / chest pain,5182,31,0.6
+Pain,Sexual problems,5182,21,0.41
+Pain,Acne / breakouts,5182,16,0.31
+Pain,Irregular bleeding / spotting,5182,12,0.23
+Pain,Weight loss,5182,11,0.21
+Pain,Blood clots,5182,9,0.17
+Pain,Hair loss,5182,6,0.12
+Vaginal Yeast Infection,Rash / itching,2645,1441,54.48
+Vaginal Yeast Infection,Allergic reaction / swelling,2645,270,10.21
+Vaginal Yeast Infection,Depression / mood swings,2645,117,4.42
+Vaginal Yeast Infection,Insomnia / sleep problems,2645,99,3.74
+Vaginal Yeast Infection,Nausea / vomiting,2645,44,1.66
+Vaginal Yeast Infection,Digestive problems,2645,27,1.02
+Vaginal Yeast Infection,Anxiety / nervousness,2645,23,0.87
+Vaginal Yeast Infection,Irregular bleeding / spotting,2645,22,0.83
+Vaginal Yeast Infection,Fatigue / drowsiness,2645,20,0.76
+Vaginal Yeast Infection,Dizziness,2645,19,0.72
+Vaginal Yeast Infection,Headache,2645,17,0.64
+Vaginal Yeast Infection,Suicidal thoughts,2645,11,0.42
+Vaginal Yeast Infection,Sweating / hot flashes,2645,9,0.34
+Vaginal Yeast Infection,Memory / concentration problems,2645,8,0.3
+Vaginal Yeast Infection,Muscle / joint pain,2645,8,0.3
+Vaginal Yeast Infection,Acne / breakouts,2645,4,0.15
+Vaginal Yeast Infection,Weight loss,2645,1,0.04
+Vaginal Yeast Infection,Sexual problems,2645,1,0.04
+Vaginal Yeast Infection,Weight gain,2645,0,0.0
+Vaginal Yeast Infection,Hair loss,2645,0,0.0
+Vaginal Yeast Infection,Dry mouth,2645,0,0.0
+Vaginal Yeast Infection,Heart palpitations / chest pain,2645,0,0.0
+Vaginal Yeast Infection,Blood clots,2645,0,0.0
+Weight Loss,Dry mouth,3111,681,21.89
+Weight Loss,Headache,3111,352,11.31
+Weight Loss,Nausea / vomiting,3111,292,9.39
+Weight Loss,Fatigue / drowsiness,3111,264,8.49
+Weight Loss,Digestive problems,3111,253,8.13
+Weight Loss,Insomnia / sleep problems,3111,229,7.36
+Weight Loss,Weight gain,3111,208,6.69
+Weight Loss,Anxiety / nervousness,3111,200,6.43
+Weight Loss,Dizziness,3111,168,5.4
+Weight Loss,Depression / mood swings,3111,157,5.05
+Weight Loss,Heart palpitations / chest pain,3111,60,1.93
+Weight Loss,Sweating / hot flashes,3111,52,1.67
+Weight Loss,Memory / concentration problems,3111,47,1.51
+Weight Loss,Muscle / joint pain,3111,42,1.35
+Weight Loss,Rash / itching,3111,18,0.58
+Weight Loss,Hair loss,3111,13,0.42
+Weight Loss,Sexual problems,3111,9,0.29
+Weight Loss,Acne / breakouts,3111,7,0.23
+Weight Loss,Suicidal thoughts,3111,5,0.16
+Weight Loss,Allergic reaction / swelling,3111,5,0.16
+Weight Loss,Irregular bleeding / spotting,3111,3,0.1
+Weight Loss,Blood clots,3111,1,0.03

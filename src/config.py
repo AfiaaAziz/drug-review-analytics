@@ -74,4 +74,20 @@ def get_spark(app_name: str = "DrugReviewAnalytics", driver_memory: str = "4g"):
         .getOrCreate()
     )
     spark.sparkContext.setLogLevel("WARN")
+
+    # Hide two harmless, very noisy warnings:
+    #   "Broadcasting large task binary with size X MiB"   (DAGScheduler)
+    #   "Stage N contains a task of very large size"       (TaskSetManager)
+    # They appear on every optimizer iteration because the model weights
+    # (vocabulary x classes) are > 1 MB. Real errors are still shown.
+    try:
+        jvm = spark.sparkContext._jvm
+        level = jvm.org.apache.logging.log4j.Level.ERROR
+        configurator = jvm.org.apache.logging.log4j.core.config.Configurator
+        for logger in ("org.apache.spark.scheduler.DAGScheduler",
+                       "org.apache.spark.scheduler.TaskSetManager"):
+            configurator.setLevel(logger, level)
+    except Exception:
+        pass  # logging tweak only; never stop the pipeline because of it
+
     return spark
