@@ -40,6 +40,7 @@ STEPS = [
     ("03",   "03_lda_topics.py",     [], "LDA topics per condition (k from 03b)", False),
     ("04",   "04_side_effects.py",   [], "Dictionary-based side-effect extraction", False),
     ("05",   "05_drug_comparison.py", [], "Drug comparison per condition (95% CI) + yearly trends", False),
+    ("06",   "06_export_live_model.py", [], "Binary model for the live analyzer, exported for the dashboard", False),
 ]
 
 

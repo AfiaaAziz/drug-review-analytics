@@ -22,3 +22,4 @@ derby.log
 *.csv
 outputs/*
 !outputs/*.csv
+!outputs/*.json

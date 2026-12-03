@@ -1,2 +1,2 @@
 step,script,args,status,minutes,finished_at
-05,05_drug_comparison.py,,ok,0.53,2026-12-04 00:32:50
+06,06_export_live_model.py,,ok,1.61,2026-12-04 00:40:06

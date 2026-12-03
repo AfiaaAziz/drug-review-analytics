@@ -100,6 +100,7 @@ python run_all.py --only 04     # run one step
 | 03 | `src/03_lda_topics.py` | LDA topics for the 8 largest conditions, using the k chosen in 03b |
 | 04 | `src/04_side_effects.py` | Side-effect extraction (23 categories) per review, condition and drug, plus co-occurrence |
 | 05 | `src/05_drug_comparison.py` | Compares drugs within each condition (≥ 30 reviews, 95% confidence intervals, brand/generic listings merged) and computes yearly trends for 2008–2017 |
+| 06 | `src/06_export_live_model.py` | Trains the binary sentiment model for the live analyzer, chooses the "mixed" probability band on validation data, exports the weights, and checks that the plain-Python scorer matches Spark |
 
 ### Dashboard
 
