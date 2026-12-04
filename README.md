@@ -20,9 +20,11 @@ The report also covers the privacy and ethical limits of using patient text.
 *Aspect-Based Sentiment Analysis of Drug Reviews Applying Cross-Domain and
 Cross-Data Learning*, Proc. Digital Health (DH '18).
 
-- UCI Machine Learning Repository: https://archive.ics.uci.edu/dataset/462/drug+review+dataset+drugs+com
-- We used the Kaggle copy (`archive.zip`), which contains the same two files as CSV.
-  <!-- TODO (team): paste the exact Kaggle URL you downloaded from, and check the licence on the UCI page -->
+- UCI Machine Learning Repository: <https://archive.ics.uci.edu/dataset/462/drug+review+dataset+drugs+com>
+- We used the Kaggle copy "UCI ML Drug Review dataset"
+  (<https://www.kaggle.com/datasets/jessicali9530/kuc-hackathon-winter-2018>, downloaded as
+  `archive.zip`), which contains the same two files as CSV.
+  <!-- TODO (team): check the licence on the UCI page and state it here -->
 
 Put the two files here (this folder is not in git):
 
@@ -105,12 +107,19 @@ python run_all.py --only 04     # run one step
 ### Dashboard
 
 ```bash
-streamlit run app/dashboard.py
+streamlit run app/dashboard.py   # run from the project root, so .streamlit/config.toml (theme) is used
 ```
 
 The dashboard reads only `outputs/` (result CSVs and the exported live model), so it
-starts without Spark or Java. It has eight tabs: Overview, Models, Topics, Side
-effects, Drug comparison, Trends, Live analyzer, and About & ethics.
+starts without Spark or Java. It has eight pages in the sidebar: Executive Overview,
+ML Model Benchmarks, Condition Topics (LDA), Side-Effect Intelligence, Drug Comparison
+& Risk, Temporal Trends (2008–17), Live Review Analyzer, and Methodology & Ethics.
+`app/ui_components.py` holds the styling (cards, KPI tiles, sidebar). Icons are Google
+Material Symbols, which ship with Streamlit, so they work offline; the Inter font is
+loaded from Google Fonts and falls back to the system font without internet.
+
+Screenshots of every page and a black-box test report (94 checks, all passed) are in
+[`dashboard_screenshots/`](dashboard_screenshots/README.md).
 
 ### Manual validation of the side-effect extraction
 
@@ -159,7 +168,9 @@ predictions as the Spark models on 500 test reviews.
 ```
 run_all.py               runs the pipeline in order
 src/                     pipeline steps and shared modules (config.py, ml_common.py, ...)
-app/                     Streamlit dashboard
+app/                     Streamlit dashboard (dashboard.py) and its UI components
+.streamlit/config.toml   dashboard theme
 outputs/                 result tables (CSV) used by the report and the dashboard
+dashboard_screenshots/   screenshots of every page + black-box test report
 data/, models/           created by the pipeline (not in git)
 ```

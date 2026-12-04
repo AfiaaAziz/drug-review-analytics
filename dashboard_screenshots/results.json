@@ -1,0 +1,848 @@
+[
+ {
+  "section": "General",
+  "test": "App loads",
+  "input": "http://192.168.182.129:8501",
+  "expected": "loads in < 15 s, title set",
+  "actual": "6.4s, title 'MedPulse Analytics · Drug Reviews'",
+  "result": "PASS",
+  "screenshot": null
+ },
+ {
+  "section": "General",
+  "test": "Sidebar: all 8 pages listed",
+  "input": "-",
+  "expected": "8 navigation items",
+  "actual": "8: ['Executive Overview', 'ML Model Benchmarks', 'Condition Topics (LDA)', 'Side-Effect Intelligence', 'Drug Comparison & Risk', 'Temporal Trends (2008–17)', 'Live Review Analyzer', 'Methodology & Ethics']",
+  "result": "PASS",
+  "screenshot": null
+ },
+ {
+  "section": "General",
+  "test": "Fonts loaded (Inter + Material Symbols icons)",
+  "input": "-",
+  "expected": "both loaded",
+  "actual": "Inter=True, icons=True",
+  "result": "PASS",
+  "screenshot": null
+ },
+ {
+  "section": "Navigation",
+  "test": "Open page from sidebar",
+  "input": "Executive Overview",
+  "expected": "page header shown + item highlighted",
+  "actual": "header '215k patient reviews at a glance', highlighted 'Executive Overview', errors=[]",
+  "result": "PASS",
+  "screenshot": null
+ },
+ {
+  "section": "Navigation",
+  "test": "Open page from sidebar",
+  "input": "ML Model Benchmarks",
+  "expected": "page header shown + item highlighted",
+  "actual": "header 'Predicting the rating from the review text', highlighted 'ML Model Benchmarks', errors=[]",
+  "result": "PASS",
+  "screenshot": null
+ },
+ {
+  "section": "Navigation",
+  "test": "Open page from sidebar",
+  "input": "Condition Topics (LDA)",
+  "expected": "page header shown + item highlighted",
+  "actual": "header 'What patients write about, per condition', highlighted 'Condition Topics (LDA)', errors=[]",
+  "result": "PASS",
+  "screenshot": null
+ },
+ {
+  "section": "Navigation",
+  "test": "Open page from sidebar",
+  "input": "Side-Effect Intelligence",
+  "expected": "page header shown + item highlighted",
+  "actual": "header 'Side-effect mentions in 128k distinct reviews', highlighted 'Side-Effect Intelligence', errors=[]",
+  "result": "PASS",
+  "screenshot": null
+ },
+ {
+  "section": "Navigation",
+  "test": "Open page from sidebar",
+  "input": "Drug Comparison & Risk",
+  "expected": "page header shown + item highlighted",
+  "actual": "header 'Comparing drugs for the same condition', highlighted 'Drug Comparison & Risk', errors=[]",
+  "result": "PASS",
+  "screenshot": null
+ },
+ {
+  "section": "Navigation",
+  "test": "Open page from sidebar",
+  "input": "Temporal Trends (2008–17)",
+  "expected": "page header shown + item highlighted",
+  "actual": "header 'How reviews changed over ten years', highlighted 'Temporal Trends (2008–17)', errors=[]",
+  "result": "PASS",
+  "screenshot": null
+ },
+ {
+  "section": "Navigation",
+  "test": "Open page from sidebar",
+  "input": "Live Review Analyzer",
+  "expected": "page header shown + item highlighted",
+  "actual": "header 'Score a review in real time', highlighted 'Live Review Analyzer', errors=[]",
+  "result": "PASS",
+  "screenshot": null
+ },
+ {
+  "section": "Navigation",
+  "test": "Open page from sidebar",
+  "input": "Methodology & Ethics",
+  "expected": "page header shown + item highlighted",
+  "actual": "header 'How the results were made, and their limits', highlighted 'Methodology & Ethics', errors=[]",
+  "result": "PASS",
+  "screenshot": null
+ },
+ {
+  "section": "Overview",
+  "test": "Executive Overview page",
+  "input": "-",
+  "expected": "renders without errors, >= 4 charts",
+  "actual": "4 charts, 0 errors",
+  "result": "PASS",
+  "screenshot": "01_overview/01_overview_full.png"
+ },
+ {
+  "section": "Overview",
+  "test": "Executive Overview page - axis labels readable",
+  "input": "-",
+  "expected": "no tick/axis label cut off",
+  "actual": "0 of 60 labels cut off",
+  "result": "PASS",
+  "screenshot": "01_overview/01_overview_full.png"
+ },
+ {
+  "section": "Overview",
+  "test": "KPI cards fully visible",
+  "input": "-",
+  "expected": "5 cards, nothing cut off",
+  "actual": "{'RAW REVIEWS': '215,063', 'AFTER CLEANING': '212,698', 'TRAIN SET': '111,167', 'TEST SET': '16,065', 'YEARS COVERED': '10'}, cut off=[]",
+  "result": "PASS",
+  "screenshot": "01_overview/01_overview_full.png"
+ },
+ {
+  "section": "Overview",
+  "test": "'Show data' tables open",
+  "input": "click every expander",
+  "expected": "a table under each chart",
+  "actual": "4 tables",
+  "result": "PASS",
+  "screenshot": "01_overview/02_overview_data_tables.png"
+ },
+ {
+  "section": "Models",
+  "test": "Sub-tab 1: Data leakage impact",
+  "input": "-",
+  "expected": "renders without errors, >= 1 charts",
+  "actual": "1 charts, 0 errors",
+  "result": "PASS",
+  "screenshot": "02_models/01_leakage.png"
+ },
+ {
+  "section": "Models",
+  "test": "Sub-tab 1: Data leakage impact - axis labels readable",
+  "input": "-",
+  "expected": "no tick/axis label cut off",
+  "actual": "0 of 9 labels cut off",
+  "result": "PASS",
+  "screenshot": "02_models/01_leakage.png"
+ },
+ {
+  "section": "Models",
+  "test": "Leakage chart: switch metric",
+  "input": "Macro F1",
+  "expected": "chart redraws, no error",
+  "actual": "errors=[]",
+  "result": "PASS",
+  "screenshot": "02_models/02_leakage_macro_f1.png"
+ },
+ {
+  "section": "Models",
+  "test": "Sub-tab 2: Tuned 3-class models",
+  "input": "-",
+  "expected": "renders without errors, >= 2 charts",
+  "actual": "3 charts, 0 errors",
+  "result": "PASS",
+  "screenshot": "02_models/03_tuned_models.png"
+ },
+ {
+  "section": "Models",
+  "test": "Sub-tab 2: Tuned 3-class models - axis labels readable",
+  "input": "-",
+  "expected": "no tick/axis label cut off",
+  "actual": "0 of 26 labels cut off",
+  "result": "PASS",
+  "screenshot": "02_models/03_tuned_models.png"
+ },
+ {
+  "section": "Models",
+  "test": "Sub-tab 3: Binary & regression",
+  "input": "open expanders",
+  "expected": "KPI cards + tables, no error",
+  "actual": "{'BINARY ACCURACY (TEST)': '0.860', 'BINARY ROC-AUC (TEST)': '0.919', 'RATING REGRESSION RMSE (1–10)': '2.45', 'RATING REGRESSION R²': '0.447'}, cut off=[], 3 tables",
+  "result": "PASS",
+  "screenshot": "02_models/05_binary_regression.png"
+ },
+ {
+  "section": "Models",
+  "test": "Sub-tab 4: Top predictive words",
+  "input": "-",
+  "expected": "renders without errors, >= 2 charts",
+  "actual": "3 charts, 0 errors",
+  "result": "PASS",
+  "screenshot": "02_models/06_top_words.png"
+ },
+ {
+  "section": "Models",
+  "test": "Sub-tab 4: Top predictive words - axis labels readable",
+  "input": "-",
+  "expected": "no tick/axis label cut off",
+  "actual": "0 of 47 labels cut off",
+  "result": "PASS",
+  "screenshot": "02_models/06_top_words.png"
+ },
+ {
+  "section": "Topics",
+  "test": "Condition list",
+  "input": "-",
+  "expected": "8 conditions",
+  "actual": "8: ['Birth Control', 'Depression', 'Pain', 'Anxiety', 'Acne', 'Insomnia', 'Bipolar Disorder', 'Weight Loss']",
+  "result": "PASS",
+  "screenshot": null
+ },
+ {
+  "section": "Topics",
+  "test": "Topics per condition",
+  "input": "Birth Control",
+  "expected": "topic charts, no error",
+  "actual": "3 charts, errors=[]",
+  "result": "PASS",
+  "screenshot": "03_topics/01_birth_control.png"
+ },
+ {
+  "section": "Topics",
+  "test": "Topics per condition",
+  "input": "Depression",
+  "expected": "topic charts, no error",
+  "actual": "3 charts, errors=[]",
+  "result": "PASS",
+  "screenshot": "03_topics/02_depression.png"
+ },
+ {
+  "section": "Topics",
+  "test": "Topics per condition",
+  "input": "Pain",
+  "expected": "topic charts, no error",
+  "actual": "3 charts, errors=[]",
+  "result": "PASS",
+  "screenshot": "03_topics/03_pain.png"
+ },
+ {
+  "section": "Topics",
+  "test": "Topics per condition",
+  "input": "Anxiety",
+  "expected": "topic charts, no error",
+  "actual": "3 charts, errors=[]",
+  "result": "PASS",
+  "screenshot": "03_topics/04_anxiety.png"
+ },
+ {
+  "section": "Topics",
+  "test": "Topics per condition",
+  "input": "Acne",
+  "expected": "topic charts, no error",
+  "actual": "3 charts, errors=[]",
+  "result": "PASS",
+  "screenshot": "03_topics/05_acne.png"
+ },
+ {
+  "section": "Topics",
+  "test": "Topics per condition",
+  "input": "Insomnia",
+  "expected": "topic charts, no error",
+  "actual": "3 charts, errors=[]",
+  "result": "PASS",
+  "screenshot": "03_topics/06_insomnia.png"
+ },
+ {
+  "section": "Topics",
+  "test": "Topics per condition",
+  "input": "Bipolar Disorder",
+  "expected": "topic charts, no error",
+  "actual": "3 charts, errors=[]",
+  "result": "PASS",
+  "screenshot": "03_topics/07_bipolar_disorder.png"
+ },
+ {
+  "section": "Topics",
+  "test": "Topics per condition",
+  "input": "Weight Loss",
+  "expected": "topic charts, no error",
+  "actual": "3 charts, errors=[]",
+  "result": "PASS",
+  "screenshot": "03_topics/08_weight_loss.png"
+ },
+ {
+  "section": "Topics",
+  "test": "k = 5 comparison view",
+  "input": "k = 5",
+  "expected": "5 topic charts",
+  "actual": "5 charts, errors=[]",
+  "result": "PASS",
+  "screenshot": "03_topics/09_k5_comparison.png"
+ },
+ {
+  "section": "Topics",
+  "test": "Sub-tab: How k was chosen",
+  "input": "-",
+  "expected": "renders without errors, >= 1 charts",
+  "actual": "1 charts, 0 errors",
+  "result": "PASS",
+  "screenshot": "03_topics/10_how_k_was_chosen.png"
+ },
+ {
+  "section": "Topics",
+  "test": "Sub-tab: How k was chosen - axis labels readable",
+  "input": "-",
+  "expected": "no tick/axis label cut off",
+  "actual": "0 of 10 labels cut off",
+  "result": "PASS",
+  "screenshot": "03_topics/10_how_k_was_chosen.png"
+ },
+ {
+  "section": "Side effects",
+  "test": "Sub-tab: Frequency & rating impact",
+  "input": "-",
+  "expected": "renders without errors, >= 2 charts",
+  "actual": "2 charts, 0 errors",
+  "result": "PASS",
+  "screenshot": "04_side_effects/01_frequency.png"
+ },
+ {
+  "section": "Side effects",
+  "test": "Sub-tab: Frequency & rating impact - axis labels readable",
+  "input": "-",
+  "expected": "no tick/axis label cut off",
+  "actual": "0 of 53 labels cut off",
+  "result": "PASS",
+  "screenshot": "04_side_effects/01_frequency.png"
+ },
+ {
+  "section": "Side effects",
+  "test": "Sub-tab: By condition (heatmap)",
+  "input": "-",
+  "expected": "renders without errors, >= 1 charts",
+  "actual": "1 charts, 0 errors",
+  "result": "PASS",
+  "screenshot": "04_side_effects/02_by_condition.png"
+ },
+ {
+  "section": "Side effects",
+  "test": "Sub-tab: By condition (heatmap) - axis labels readable",
+  "input": "-",
+  "expected": "no tick/axis label cut off",
+  "actual": "0 of 38 labels cut off",
+  "result": "PASS",
+  "screenshot": "04_side_effects/02_by_condition.png"
+ },
+ {
+  "section": "Side effects",
+  "test": "Sub-tab: Co-occurrence",
+  "input": "-",
+  "expected": "renders without errors, >= 1 charts",
+  "actual": "1 charts, 0 errors",
+  "result": "PASS",
+  "screenshot": "04_side_effects/03_cooccurrence.png"
+ },
+ {
+  "section": "Side effects",
+  "test": "Sub-tab: Co-occurrence - axis labels readable",
+  "input": "-",
+  "expected": "no tick/axis label cut off",
+  "actual": "0 of 46 labels cut off",
+  "result": "PASS",
+  "screenshot": "04_side_effects/03_cooccurrence.png"
+ },
+ {
+  "section": "Side effects",
+  "test": "Sub-tab: Dictionary & validation",
+  "input": "open expanders",
+  "expected": "tables shown",
+  "actual": "2 tables, errors=[]",
+  "result": "PASS",
+  "screenshot": "04_side_effects/04_dictionary_validation.png"
+ },
+ {
+  "section": "Drug comparison",
+  "test": "Default (CI forest plot)",
+  "input": "-",
+  "expected": "renders without errors, >= 1 charts",
+  "actual": "1 charts, 0 errors",
+  "result": "PASS",
+  "screenshot": "05_drug_comparison/01_default.png"
+ },
+ {
+  "section": "Drug comparison",
+  "test": "Default (CI forest plot) - axis labels readable",
+  "input": "-",
+  "expected": "no tick/axis label cut off",
+  "actual": "0 of 22 labels cut off",
+  "result": "PASS",
+  "screenshot": "05_drug_comparison/01_default.png"
+ },
+ {
+  "section": "Drug comparison",
+  "test": "KPI cards",
+  "input": "-",
+  "expected": "4 cards, nothing cut off",
+  "actual": "{'DRUGS COMPARED': '16', 'REVIEWS (CONDITION)': '19,524', 'AVERAGE RATING (CONDITION)': '6.08', 'REVIEWS MENTIONING A SIDE EFFECT': '84.3%'}, cut off=[]",
+  "result": "PASS",
+  "screenshot": null
+ },
+ {
+  "section": "Drug comparison",
+  "test": "Change condition",
+  "input": "Depression",
+  "expected": "CI chart for that condition",
+  "actual": "1 charts, errors=[]",
+  "result": "PASS",
+  "screenshot": "05_drug_comparison/02_depression.png"
+ },
+ {
+  "section": "Drug comparison",
+  "test": "Change condition",
+  "input": "Pain",
+  "expected": "CI chart for that condition",
+  "actual": "1 charts, errors=[]",
+  "result": "PASS",
+  "screenshot": "05_drug_comparison/03_pain.png"
+ },
+ {
+  "section": "Drug comparison",
+  "test": "Change condition",
+  "input": "Insomnia",
+  "expected": "CI chart for that condition",
+  "actual": "1 charts, errors=[]",
+  "result": "PASS",
+  "screenshot": "05_drug_comparison/04_insomnia.png"
+ },
+ {
+  "section": "Drug comparison",
+  "test": "Change condition",
+  "input": "Rosacea",
+  "expected": "CI chart for that condition",
+  "actual": "1 charts, errors=[]",
+  "result": "PASS",
+  "screenshot": "05_drug_comparison/05_rosacea.png"
+ },
+ {
+  "section": "Drug comparison",
+  "test": "Toggle brand/generic listings",
+  "input": "Birth Control, toggle ON",
+  "expected": "more listings shown, no error",
+  "actual": "KPIs before {'DRUGS COMPARED': '16', 'REVIEWS (CONDITION)': '19,524', 'AVERAGE RATING (CONDITION)': '6.08', 'REVIEWS MENTIONING A SIDE EFFECT': '84.3%'} -> after {'DRUGS COMPARED': '85', 'REVIEWS (CONDITION)': '19,524', 'AVERAGE RATING (CONDITION)': '6.08', 'REVIEWS MENTIONING A SIDE EFFECT': '84.3%'}, errors=[]",
+  "result": "PASS",
+  "screenshot": "05_drug_comparison/06_listings_separately.png"
+ },
+ {
+  "section": "Drug comparison",
+  "test": "Slider to maximum (edge case)",
+  "input": "min reviews = 500",
+  "expected": "few/no drugs, a message instead of an error",
+  "actual": "1 charts, errors=[]",
+  "result": "PASS",
+  "screenshot": "05_drug_comparison/07_slider_max.png"
+ },
+ {
+  "section": "Drug comparison",
+  "test": "Sub-tab: Effectiveness vs risk (quadrant)",
+  "input": "-",
+  "expected": "renders without errors, >= 1 charts",
+  "actual": "1 charts, 0 errors",
+  "result": "PASS",
+  "screenshot": "05_drug_comparison/08_quadrant.png"
+ },
+ {
+  "section": "Drug comparison",
+  "test": "Sub-tab: Effectiveness vs risk (quadrant) - axis labels readable",
+  "input": "-",
+  "expected": "no tick/axis label cut off",
+  "actual": "0 of 13 labels cut off",
+  "result": "PASS",
+  "screenshot": "05_drug_comparison/08_quadrant.png"
+ },
+ {
+  "section": "Drug comparison",
+  "test": "Sub-tab: Side-effect profile",
+  "input": "-",
+  "expected": "renders without errors, >= 1 charts",
+  "actual": "1 charts, 0 errors",
+  "result": "PASS",
+  "screenshot": "05_drug_comparison/09_side_effect_profile.png"
+ },
+ {
+  "section": "Drug comparison",
+  "test": "Sub-tab: Side-effect profile - axis labels readable",
+  "input": "-",
+  "expected": "no tick/axis label cut off",
+  "actual": "0 of 39 labels cut off",
+  "result": "PASS",
+  "screenshot": "05_drug_comparison/09_side_effect_profile.png"
+ },
+ {
+  "section": "Drug comparison",
+  "test": "Download CSV button",
+  "input": "click",
+  "expected": "a CSV file with rows",
+  "actual": "'drug_comparison_Birth_Control.csv', header 'condition,drugName,product_group,is_representative,n_reviews...', 16 rows",
+  "result": "PASS",
+  "screenshot": "05_drug_comparison/10_data_table.png"
+ },
+ {
+  "section": "Trends",
+  "test": "Default (By condition)",
+  "input": "-",
+  "expected": "renders without errors, >= 4 charts",
+  "actual": "4 charts, 0 errors",
+  "result": "PASS",
+  "screenshot": "06_trends/01_default.png"
+ },
+ {
+  "section": "Trends",
+  "test": "Default (By condition) - axis labels readable",
+  "input": "-",
+  "expected": "no tick/axis label cut off",
+  "actual": "0 of 46 labels cut off",
+  "result": "PASS",
+  "screenshot": "06_trends/01_default.png"
+ },
+ {
+  "section": "Trends",
+  "test": "Change measure",
+  "input": "Average rating",
+  "expected": "line chart redraws",
+  "actual": "errors=[]",
+  "result": "PASS",
+  "screenshot": null
+ },
+ {
+  "section": "Trends",
+  "test": "Change measure",
+  "input": "% positive",
+  "expected": "line chart redraws",
+  "actual": "errors=[]",
+  "result": "PASS",
+  "screenshot": "06_trends/02_measure_2.png"
+ },
+ {
+  "section": "Trends",
+  "test": "Change measure",
+  "input": "% mentioning a side effect",
+  "expected": "line chart redraws",
+  "actual": "errors=[]",
+  "result": "PASS",
+  "screenshot": "06_trends/02_measure_3.png"
+ },
+ {
+  "section": "Trends",
+  "test": "Change measure",
+  "input": "Words per review",
+  "expected": "line chart redraws",
+  "actual": "errors=[]",
+  "result": "PASS",
+  "screenshot": null
+ },
+ {
+  "section": "Trends",
+  "test": "Change measure",
+  "input": "Reviews",
+  "expected": "line chart redraws",
+  "actual": "errors=[]",
+  "result": "PASS",
+  "screenshot": null
+ },
+ {
+  "section": "Trends",
+  "test": "Remove ALL conditions (edge case)",
+  "input": "empty selection",
+  "expected": "a clear message instead of an empty chart, no error",
+  "actual": "0 selected, message shown=True, errors=[]",
+  "result": "PASS",
+  "screenshot": "06_trends/04_no_conditions.png"
+ },
+ {
+  "section": "Trends",
+  "test": "Add 5 conditions one by one (limit is 4)",
+  "input": "['Birth Control', 'Depression', 'Pain', 'Anxiety', 'Acne']",
+  "expected": "at most 4 accepted",
+  "actual": "4 selected, errors=[]",
+  "result": "PASS",
+  "screenshot": "06_trends/05_four_conditions.png"
+ },
+ {
+  "section": "Trends",
+  "test": "Sub-tab: By drug",
+  "input": "-",
+  "expected": "renders without errors, >= 4 charts",
+  "actual": "4 charts, 0 errors",
+  "result": "PASS",
+  "screenshot": "06_trends/06_by_drug.png"
+ },
+ {
+  "section": "Trends",
+  "test": "Sub-tab: By drug - axis labels readable",
+  "input": "-",
+  "expected": "no tick/axis label cut off",
+  "actual": "0 of 43 labels cut off",
+  "result": "PASS",
+  "screenshot": "06_trends/06_by_drug.png"
+ },
+ {
+  "section": "Trends",
+  "test": "By drug: change condition",
+  "input": "Depression",
+  "expected": "drug lines for Depression",
+  "actual": "4 charts, errors=[]",
+  "result": "PASS",
+  "screenshot": "06_trends/07_by_drug_depression.png"
+ },
+ {
+  "section": "Live analyzer",
+  "test": "Default state",
+  "input": "-",
+  "expected": "empty-state hint, no prediction",
+  "actual": "empty-state shown=True, prediction={}",
+  "result": "PASS",
+  "screenshot": "07_live_analyzer/01_default.png"
+ },
+ {
+  "section": "Live analyzer",
+  "test": "Preset",
+  "input": "Mixed example",
+  "expected": "diagnosis shown",
+  "actual": "NEGATIVE, P=0.34, rating=5.2, side-effect pills=2",
+  "result": "PASS",
+  "screenshot": "07_live_analyzer/02_preset_1_mixed.png"
+ },
+ {
+  "section": "Live analyzer",
+  "test": "Preset",
+  "input": "Positive example",
+  "expected": "diagnosis shown",
+  "actual": "POSITIVE, P=0.67, rating=8.7, side-effect pills=0",
+  "result": "PASS",
+  "screenshot": "07_live_analyzer/02_preset_2_positive.png"
+ },
+ {
+  "section": "Live analyzer",
+  "test": "Preset",
+  "input": "Negative example",
+  "expected": "diagnosis shown",
+  "actual": "NEGATIVE, P=0.24, rating=3.2, side-effect pills=2",
+  "result": "PASS",
+  "screenshot": "07_live_analyzer/02_preset_3_negative.png"
+ },
+ {
+  "section": "Live analyzer",
+  "test": "Clear positive",
+  "input": "[(not specified)] This medicine worked great, no side effects at all. I feel amazing and my pain is gone.",
+  "expected": "label Positive, no side effects, no crash",
+  "actual": "POSITIVE, P=0.76, rating=9.7, side effects=none, warning=False, 2.5s",
+  "result": "PASS",
+  "screenshot": "07_live_analyzer/05_clear_positive.png"
+ },
+ {
+  "section": "Live analyzer",
+  "test": "Clear negative + side effects",
+  "input": "[(not specified)] Terrible, gave me headaches and nausea, stopped after a week. Worst drug ever.",
+  "expected": "label Negative, side effects found, no crash",
+  "actual": "NEGATIVE, P=0.27, rating=3.9, side effects=['Nausea / vomiting · nausea', 'Headache · headaches'], warning=False, 2.5s",
+  "result": "PASS",
+  "screenshot": "07_live_analyzer/06_clear_negative_side_effects.png"
+ },
+ {
+  "section": "Live analyzer",
+  "test": "Negation: 'no nausea, no headache'",
+  "input": "[(not specified)] I had no nausea and no headache with this medicine.",
+  "expected": "any label, no side effects, no crash",
+  "actual": "UNCERTAIN, P=0.55, rating=7.6, side effects=none, warning=False, 2.5s",
+  "result": "PASS",
+  "screenshot": "07_live_analyzer/07_negation_no_nausea_no_headache.png"
+ },
+ {
+  "section": "Live analyzer",
+  "test": "Mixed review",
+  "input": "[Anxiety] It helps a bit with my anxiety but I feel tired and dizzy. Not sure if I will continue, it...",
+  "expected": "any label, side effects found, no crash",
+  "actual": "NEGATIVE, P=0.41, rating=5.9, side effects=['Fatigue / drowsiness · tired', 'Dizziness · dizzy'], warning=False, 5.5s",
+  "result": "PASS",
+  "screenshot": "07_live_analyzer/08_mixed_review.png"
+ },
+ {
+  "section": "Live analyzer",
+  "test": "Condition-aware rule (depression not a side effect here)",
+  "input": "[Depression] My depression is much better now but I get headaches sometimes.",
+  "expected": "any label, side effects found, no crash",
+  "actual": "UNCERTAIN, P=0.52, rating=6.9, side effects=['Headache · headaches'], warning=False, 5.9s",
+  "result": "PASS",
+  "screenshot": "07_live_analyzer/09_condition-aware_rule.png"
+ },
+ {
+  "section": "Live analyzer",
+  "test": "Birth control bleeding",
+  "input": "[Birth Control] Constant spotting and bleeding for two months, also gained 10 pounds and moody.",
+  "expected": "label Negative, side effects found, no crash",
+  "actual": "NEGATIVE, P=0.30, rating=5.1, side effects=['Weight gain · gained 10 pounds', 'Depression / mood swings · moody', 'Irregular bleeding / spotting · spotting'], warning=False, 5.7s",
+  "result": "PASS",
+  "screenshot": "07_live_analyzer/10_birth_control_bleeding.png"
+ },
+ {
+  "section": "Live analyzer",
+  "test": "Single word",
+  "input": "[(not specified)] good",
+  "expected": "any label, 'unreliable' warning, no crash",
+  "actual": "UNCERTAIN, P=0.48, rating=6.8, side effects=none, warning=True, 5.6s",
+  "result": "PASS",
+  "screenshot": "07_live_analyzer/11_single_word.png"
+ },
+ {
+  "section": "Live analyzer",
+  "test": "Gibberish",
+  "input": "[(not specified)] asdkjh qwezxc zzzzz",
+  "expected": "any label, no side effects, 'unreliable' warning, no crash",
+  "actual": "UNCERTAIN, P=0.47, rating=6.7, side effects=none, warning=True, 2.5s",
+  "result": "PASS",
+  "screenshot": "07_live_analyzer/12_gibberish.png"
+ },
+ {
+  "section": "Live analyzer",
+  "test": "Numbers / symbols only",
+  "input": "[(not specified)] !!!! 12345 ??? $$$ %%%",
+  "expected": "any label, no side effects, 'unreliable' warning, no crash",
+  "actual": "UNCERTAIN, P=0.47, rating=6.7, side effects=none, warning=True, 14.3s",
+  "result": "PASS",
+  "screenshot": "07_live_analyzer/13_numbers_symbols_only.png"
+ },
+ {
+  "section": "Live analyzer",
+  "test": "Urdu text (non-English)",
+  "input": "[(not specified)] یہ دوائی بہت اچھی ہے، مجھے کوئی مسئلہ نہیں ہوا",
+  "expected": "any label, no side effects, 'unreliable' warning, no crash",
+  "actual": "UNCERTAIN, P=0.47, rating=6.7, side effects=none, warning=True, 14.3s",
+  "result": "PASS",
+  "screenshot": "07_live_analyzer/14_urdu_text.png"
+ },
+ {
+  "section": "Live analyzer",
+  "test": "Emoji + text",
+  "input": "[(not specified)] 😀👍 great medicine 💊 works well",
+  "expected": "label Positive, no crash",
+  "actual": "POSITIVE, P=0.63, rating=8.0, side effects=none, warning=False, 2.5s",
+  "result": "PASS",
+  "screenshot": "07_live_analyzer/15_emoji_text.png"
+ },
+ {
+  "section": "Live analyzer",
+  "test": "HTML / script injection",
+  "input": "[(not specified)] <script>alert('hacked')</script> <b>bold</b> this drug is bad, gave me nausea",
+  "expected": "any label, no crash",
+  "actual": "NEGATIVE, P=0.43, rating=6.5, side effects=['Nausea / vomiting · nausea'], warning=False, 2.6s",
+  "result": "PASS",
+  "screenshot": "07_live_analyzer/16_html_script_injection.png"
+ },
+ {
+  "section": "Live analyzer",
+  "test": "UPPERCASE text",
+  "input": "[(not specified)] THIS DRUG IS AMAZING, BEST MEDICINE EVER, NO SIDE EFFECTS",
+  "expected": "label Positive, no side effects, no crash",
+  "actual": "POSITIVE, P=0.73, rating=9.6, side effects=none, warning=False, 2.6s",
+  "result": "PASS",
+  "screenshot": "07_live_analyzer/17_uppercase_text.png"
+ },
+ {
+  "section": "Live analyzer",
+  "test": "Sarcasm (known limitation)",
+  "input": "[(not specified)] Oh great, another pill that does absolutely nothing. Just wonderful.",
+  "expected": "any label, no crash",
+  "actual": "UNCERTAIN, P=0.45, rating=5.8, side effects=none, warning=False, 2.6s",
+  "result": "PASS",
+  "screenshot": "07_live_analyzer/18_sarcasm.png"
+ },
+ {
+  "section": "Live analyzer",
+  "test": "Very long review (~6,000 words)",
+  "input": "[(not specified)] I started this medication for my back pain and it helped a lot but I had some nausea. I st...",
+  "expected": "any label, side effects found, no crash",
+  "actual": "POSITIVE, P=1.00, rating=10.0, side effects=['Nausea / vomiting · nausea', 'Muscle / joint pain · back pain'], warning=False, 2.6s",
+  "result": "PASS",
+  "screenshot": "07_live_analyzer/19_very_long_review.png"
+ },
+ {
+  "section": "Live analyzer",
+  "test": "Empty input",
+  "input": "''",
+  "expected": "nothing predicted, hint shown, no error",
+  "actual": "prediction={}, hint shown=True, errors=[]",
+  "result": "PASS",
+  "screenshot": "07_live_analyzer/03_empty_input.png"
+ },
+ {
+  "section": "Live analyzer",
+  "test": "Spaces only",
+  "input": "'     '",
+  "expected": "nothing predicted, hint shown, no error",
+  "actual": "prediction={}, hint shown=True, errors=[]",
+  "result": "PASS",
+  "screenshot": "07_live_analyzer/03_spaces_only.png"
+ },
+ {
+  "section": "Methodology & ethics",
+  "test": "Privacy + ethics text",
+  "input": "-",
+  "expected": "Privacy, limits, not-medical-advice shown",
+  "actual": "all present",
+  "result": "PASS",
+  "screenshot": "08_methodology_ethics/01_methodology_ethics.png"
+ },
+ {
+  "section": "Layout",
+  "test": "Desktop first view (1440x900)",
+  "input": "-",
+  "expected": "sidebar + header + KPI cards",
+  "actual": "see screenshot",
+  "result": "PASS",
+  "screenshot": "09_mobile_and_layout/01_desktop_first_view.png"
+ },
+ {
+  "section": "Layout",
+  "test": "Mobile (390x844): sidebar starts closed",
+  "input": "-",
+  "expected": "content visible, menu button shown",
+  "actual": "menu button visible=True",
+  "result": "PASS",
+  "screenshot": "09_mobile_and_layout/02_mobile_overview.png"
+ },
+ {
+  "section": "Layout",
+  "test": "Mobile: open menu -> Live analyzer -> preset",
+  "input": "-",
+  "expected": "diagnosis shown, no error",
+  "actual": "diagnosis shown=True, errors=[]",
+  "result": "PASS",
+  "screenshot": "09_mobile_and_layout/04_mobile_live_analyzer.png"
+ },
+ {
+  "section": "General",
+  "test": "Browser console errors",
+  "input": "whole session",
+  "expected": "none",
+  "actual": "0: []",
+  "result": "PASS",
+  "screenshot": null
+ }
+]
