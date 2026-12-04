@@ -37,7 +37,7 @@ import pandas as pd
 from pyspark.sql import functions as F
 
 import config
-from side_effect_dictionary import (IMPROVEMENT_MASK, IMPROVEMENT_PATTERN,
+from side_effect_dictionary import (IMPROVEMENT_AFTER_PATTERN, IMPROVEMENT_MASK, IMPROVEMENT_PATTERN,
                                     NEGATION_MASK, NEGATION_PATTERN, SIDE_EFFECTS,
                                     exclusion_pattern, is_excluded, slug, term_pattern)
 
@@ -66,10 +66,11 @@ def main():
     # 1) Flags per review --------------------------------------------------------
     df = (reviews
           .withColumn("cond_lower", F.lower("condition"))
-          .withColumn("text_masked",
-                      F.regexp_replace(
-                          F.regexp_replace("review_clean", NEGATION_PATTERN, NEGATION_MASK),
-                          IMPROVEMENT_PATTERN, IMPROVEMENT_MASK)))
+          # same order as side_effect_dictionary.mask_negations()
+          .withColumn("text_masked", F.regexp_replace("review_clean", NEGATION_PATTERN, NEGATION_MASK))
+          .withColumn("text_masked", F.regexp_replace("text_masked", IMPROVEMENT_AFTER_PATTERN,
+                                                      IMPROVEMENT_MASK))
+          .withColumn("text_masked", F.regexp_replace("text_masked", IMPROVEMENT_PATTERN, IMPROVEMENT_MASK)))
     for cat in CATS:
         df = df.withColumn(COLS[cat], F.col("text_masked").rlike(term_pattern(cat)) & eligible(cat))
     df = (df.withColumn("side_effects",
@@ -91,7 +92,7 @@ def main():
       .to_csv(config.OUTPUTS_DIR / "side_effect_dictionary.csv", index=False)
 
     # one row per distinct text within a condition
-    rev = df.dropDuplicates(["condition", "review_clean"]).cache()
+    rev = config.dedup(df, ["condition", "review_clean"]).cache()
     n_rev = rev.count()
     print(f"Distinct (condition, review) pairs: {n_rev:,}")
 
@@ -145,7 +146,7 @@ def main():
       .to_csv(config.OUTPUTS_DIR / "side_effect_by_condition.csv", index=False)
 
     # 4) Per drug within a condition (wide table, % of the drug's reviews) -------
-    by_drug = (df.dropDuplicates(["condition", "drugName", "review_clean"])
+    by_drug = (config.dedup(df, ["condition", "drugName", "review_clean"])
                .groupBy("condition", "drugName")
                .agg(F.count("*").alias("n_reviews"),
                     F.round(F.avg("rating"), 2).alias("avg_rating"),

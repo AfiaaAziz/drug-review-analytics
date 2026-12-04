@@ -140,22 +140,25 @@ def main():
     # ------------------------------------------------------------------
     print("\n[B] Hyper-parameter search (TrainValidationSplit, 80/20 of train)")
     evaluator = MacroF1Evaluator()
+    # Grids were widened after a run where the best value was the largest one tried
+    # (LR 0.3, NB 3.0, regression 1.0): a best value on the edge of the grid means
+    # the true optimum may lie outside it. Check the results stay inside the grid.
 
     lr = LogisticRegression(featuresCol="features", labelCol="label",
                             weightCol="class_weight", family="multinomial", maxIter=50)
     lr_grid = (ParamGridBuilder()
-               .addGrid(lr.regParam, [0.01, 0.03, 0.1, 0.3])
+               .addGrid(lr.regParam, [0.03, 0.1, 0.3, 1.0, 3.0, 10.0])
                .addGrid(lr.elasticNetParam, [0.0, 0.5])
                .build())
 
     svc = LinearSVC(maxIter=50)
     ovr = OneVsRest(classifier=svc, featuresCol="features", labelCol="label",
                     weightCol="class_weight", parallelism=1)
-    svm_grid = ParamGridBuilder().addGrid(svc.regParam, [0.01, 0.1, 0.3]).build()
+    svm_grid = ParamGridBuilder().addGrid(svc.regParam, [0.01, 0.1, 0.3, 1.0, 3.0]).build()
 
     nb = NaiveBayes(featuresCol="features", labelCol="label",
                     weightCol="class_weight", modelType="multinomial")
-    nb_grid = ParamGridBuilder().addGrid(nb.smoothing, [0.3, 1.0, 3.0]).build()
+    nb_grid = ParamGridBuilder().addGrid(nb.smoothing, [1.0, 3.0, 10.0, 30.0, 100.0]).build()
 
     searches = {
         "Logistic Regression": (lr, lr_grid),
@@ -263,7 +266,7 @@ def main():
     print("\n[F] Rating regression tuning")
     lin = LinearRegression(featuresCol="features", labelCol="rating", maxIter=50,
                            elasticNetParam=0.0)
-    lin_grid = ParamGridBuilder().addGrid(lin.regParam, [0.03, 0.1, 0.3, 1.0]).build()
+    lin_grid = ParamGridBuilder().addGrid(lin.regParam, [0.1, 0.3, 1.0, 3.0, 10.0]).build()
     rmse_eval = RegressionEvaluator(labelCol="rating", predictionCol="prediction", metricName="rmse")
     lin_tvs = TrainValidationSplit(estimator=lin, estimatorParamMaps=lin_grid,
                                    evaluator=rmse_eval, trainRatio=0.8,

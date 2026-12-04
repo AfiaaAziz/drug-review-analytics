@@ -24,6 +24,7 @@ Negation rule:
 Improvement rule:
   "cleared my acne", "helped with my anxiety", "relieved my headaches" mean
   the drug worked; the words after such verbs are hidden in the same way.
+  The reverse order is handled too: "my acne cleared up", "headaches went away".
 
 Limits (also discussed in the report):
   * a dictionary cannot tell "this drug gave me acne" from "this drug cleared
@@ -124,7 +125,8 @@ SIDE_EFFECTS = {
         "terms": [r"hair loss",
                   r"(?:losing|lost|lose) (?:my |so much |a lot of )?hair",
                   r"hair (?:is |was |started )?(?:falling|fell) out",
-                  r"thinning (?:of my )?hair", r"hair (?:is |was )?thinning", r"bald(?:ing)?"],
+                  r"thinning (?:of my )?hair", r"hair (?:is |was )?thinning", r"hair (?:is|was) gone",
+                  r"bald(?:ing)?"],
         "exclude_conditions": ["alopecia", "hair"],
     },
     "Dry mouth": {
@@ -212,6 +214,20 @@ IMPROVEMENT_PATTERN = (
     r"(?:\s+(?:my|the|all|of|her|his|me|with))*"
     rf"(?:\s+(?!(?:{NEGATION_BREAKS})\b)[^\s.!?;]+){{1,2}}"
 )
+# The same idea with the symptom BEFORE the verb: "my acne cleared up",
+# "the headaches went away", "anxiety is gone" (hides up to 2 words before the verb).
+#  * it runs BEFORE IMPROVEMENT_PATTERN, and skips verbs that are followed by an
+#    object ("it cleared my acne"), which IMPROVEMENT_PATTERN handles
+#  * "sex drive / libido / hair / energy ... is gone" is a complaint, so those
+#    words are never hidden
+LOSS_WORDS = r"sex|drive|libido|appetite|energy|desire|interest|motivation|emotions?|hair|memory"
+IMPROVEMENT_AFTER_PATTERN = (
+    rf"(?:\b(?!(?:{NEGATION_BREAKS}|{LOSS_WORDS})\b)[^\s.!?;]+\s+){{1,2}}"
+    r"(?:cleared(?: up)?|clearing up|went away|go(?:es)? away|disappeared|"
+    r"(?:is|are|was|were|has|have|had|got) (?:all |completely )?(?:gone|better|improved|cleared(?: up)?)|"
+    r"improved|got better|subsided)\b"
+    r"(?!\s+(?:my|the|her|his|all|up|me|them|it)\b)"
+)
 IMPROVEMENT_MASK = " IMP "
 
 
@@ -239,6 +255,7 @@ def is_excluded(category: str, condition) -> bool:
 def mask_negations(text: str) -> str:
     """Hide negated and 'improvement' phrases (same order as in step 04)."""
     text = re.sub(NEGATION_PATTERN, NEGATION_MASK, text.lower())
+    text = re.sub(IMPROVEMENT_AFTER_PATTERN, IMPROVEMENT_MASK, text)
     return re.sub(IMPROVEMENT_PATTERN, IMPROVEMENT_MASK, text)
 
 

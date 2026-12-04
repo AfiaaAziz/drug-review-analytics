@@ -69,7 +69,9 @@ def main():
     rows = []
     for cond in top_conditions:
         t0 = time.time()
-        docs = reviews.filter(F.col("condition") == cond).dropDuplicates(["review_clean"])
+        docs = config.stable_order(
+            reviews.filter(F.col("condition") == cond).dropDuplicates(["review_clean"]),
+            "review_clean")
         train_docs, held_docs = docs.randomSplit([1 - HOLDOUT_FRACTION, HOLDOUT_FRACTION],
                                                  seed=config.RANDOM_SEED)
 

@@ -1,15 +1,23 @@
 model,params,val_macro_f1
-Logistic Regression,"regParam=0.01, elasticNetParam=0.0",0.5606869606799675
-Logistic Regression,"regParam=0.01, elasticNetParam=0.5",0.5785911657387629
-Logistic Regression,"regParam=0.03, elasticNetParam=0.0",0.5654240224929042
-Logistic Regression,"regParam=0.03, elasticNetParam=0.5",0.5187997136382992
-Logistic Regression,"regParam=0.1, elasticNetParam=0.0",0.5697238771606269
-Logistic Regression,"regParam=0.1, elasticNetParam=0.5",0.3619046995076561
-Logistic Regression,"regParam=0.3, elasticNetParam=0.0",0.5764066972714889
+Logistic Regression,"regParam=0.03, elasticNetParam=0.0",0.56387081816141
+Logistic Regression,"regParam=0.03, elasticNetParam=0.5",0.5190701674688266
+Logistic Regression,"regParam=0.1, elasticNetParam=0.0",0.5688127153987469
+Logistic Regression,"regParam=0.1, elasticNetParam=0.5",0.3618725210672304
+Logistic Regression,"regParam=0.3, elasticNetParam=0.0",0.5751956453627923
 Logistic Regression,"regParam=0.3, elasticNetParam=0.5",0.26453081712702636
-Linear SVM (OneVsRest),regParam=0.01,0.5586182867890325
-Linear SVM (OneVsRest),regParam=0.1,0.5615582902990878
-Linear SVM (OneVsRest),regParam=0.3,0.5620148829424202
-Naive Bayes,smoothing=0.3,0.5551931809546762
-Naive Bayes,smoothing=1.0,0.5632506912714675
-Naive Bayes,smoothing=3.0,0.5720515949965437
+Logistic Regression,"regParam=1.0, elasticNetParam=0.0",0.5841590751369296
+Logistic Regression,"regParam=1.0, elasticNetParam=0.5",0.26453081712702636
+Logistic Regression,"regParam=3.0, elasticNetParam=0.0",0.5870334897189321
+Logistic Regression,"regParam=3.0, elasticNetParam=0.5",0.26453081712702636
+Logistic Regression,"regParam=10.0, elasticNetParam=0.0",0.589711855492795
+Logistic Regression,"regParam=10.0, elasticNetParam=0.5",0.26453081712702636
+Linear SVM (OneVsRest),regParam=0.01,0.5574934215850416
+Linear SVM (OneVsRest),regParam=0.1,0.5578409686196012
+Linear SVM (OneVsRest),regParam=0.3,0.5605720294927223
+Linear SVM (OneVsRest),regParam=1.0,0.5697266889391194
+Linear SVM (OneVsRest),regParam=3.0,0.5866383656452618
+Naive Bayes,smoothing=1.0,0.5626093030795938
+Naive Bayes,smoothing=3.0,0.5715566402426348
+Naive Bayes,smoothing=10.0,0.5769426483763055
+Naive Bayes,smoothing=30.0,0.5792055834009302
+Naive Bayes,smoothing=100.0,0.5749009524539396

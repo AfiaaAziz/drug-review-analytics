@@ -80,8 +80,8 @@ Without `DRUG_RAW_DIR` the pipeline reads `data/raw/` from local disk.
 
 ```bash
 python run_all.py --list        # show all steps
-python run_all.py               # run everything in order (about 1 hour: 02b ~30 min, 03b ~15 min)
-python run_all.py --skip-slow   # skip the 30-minute tuning step
+python run_all.py               # run everything in order (about 90 min on 4 cores: 02b ~50 min, 03b ~20 min)
+python run_all.py --skip-slow   # skip the 45-minute tuning step
 python run_all.py --from 03     # continue from a step
 python run_all.py --only 04     # run one step
 ```
@@ -105,8 +105,31 @@ python run_all.py --only 04     # run one step
 ### Dashboard
 
 ```bash
-streamlit run app/dashboard.py   # work in progress
+streamlit run app/dashboard.py
 ```
+
+The dashboard reads only `outputs/` (result CSVs and the exported live model), so it
+starts without Spark or Java. It has eight tabs: Overview, Models, Topics, Side
+effects, Drug comparison, Trends, Live analyzer, and About & ethics.
+
+### Manual validation of the side-effect extraction
+
+```bash
+python src/07_make_validation_files.py   # once: creates validation/*.csv to label by hand
+# label the files, following validation/LABELLING_GUIDE.md
+python src/08_score_validation.py        # precision, recall, F1, labeller agreement (kappa)
+```
+
+`run_all.py` never runs step 07, so a pipeline run cannot overwrite the labels.
+
+### Tests
+
+```bash
+python tests/test_side_effects.py   # side-effect rules: negation, improvement, condition exclusion
+```
+
+Step 06 also checks that the dashboard's plain-Python scorer gives the same
+predictions as the Spark models on 500 test reviews.
 
 ---
 

@@ -4,14 +4,18 @@
 Builds the model behind the dashboard's LIVE REVIEW ANALYZER and exports it so
 the dashboard can score a typed review instantly, without starting Spark.
 
-Why a binary model? The tuned 3-class model (02b) reaches only 0.68 accuracy,
-because ratings 5-6 ("Neutral") are mixed reviews that are hard to separate.
-Positive-vs-Negative is far more reliable (ROC-AUC ~0.91 in 02b). Here we:
+Why a binary model? The tuned 3-class model (02b) reaches a macro F1 of only
+~0.59, because ratings 5-6 ("Neutral") are mixed reviews that are hard to
+separate. Positive-vs-Negative is far more reliable (ROC-AUC ~0.91). Here we:
 
   1. reuse the TF-IDF feature pipeline saved with the rating model in 02b
      (same vocabulary, same IDF, fitted on the training data only)
   2. split TRAIN 90/10 (fixed seed); train Logistic Regression on the 90%
-     Positive/Negative reviews with the hyper-parameters chosen in 02b
+     Positive/Negative reviews. Its regParam is tuned HERE, for the binary
+     task, by ROC-AUC on the 10% validation part. (The 3-class regParam from
+     02b is not reused: a run showed it does not transfer - 02b picked a
+     strong regParam=10 for 3-class macro F1, which squeezed the binary
+     probabilities towards 0.5 and lowered the binary ROC-AUC.)
   3. choose the "Mixed / neutral" probability band on the 10% VALIDATION part
      (all 3 classes): P(positive) inside [low, high] is shown as Mixed / neutral.
      The band with the best macro F1 wins; the test set is not used for this.
@@ -22,15 +26,14 @@ Positive-vs-Negative is far more reliable (ROC-AUC ~0.91 in 02b). Here we:
      rating regression model, and CHECK on 500 test reviews that the plain-Python
      scorer (src/live_scorer.py) gives the same numbers as Spark
 
-Input : data/processed/reviews_clean.parquet, models/rating_regression_model (02b),
-        outputs/tuning_grid_results.csv (02b, chosen LR hyper-parameters)
+Input : data/processed/reviews_clean.parquet, models/rating_regression_model (02b)
 Output: outputs/live_model_weights.csv, outputs/live_model_meta.json,
-        outputs/live_model_band_selection.csv, outputs/live_model_metrics.csv,
+        outputs/live_model_tuning.csv, outputs/live_model_band_selection.csv,
+        outputs/live_model_metrics.csv,
         models/live_sentiment_model/  (the Spark PipelineModel, for completeness)
 """
 
 import json
-import re
 import time
 
 import pandas as pd
@@ -46,23 +49,11 @@ from live_scorer import LiveModel
 from ml_common import (BINARY_LABEL_NAMES, LABEL_NAMES, add_class_weights,
                        classification_report, get_vocabulary, load_split)
 
-BANDS = [(0.5, 0.5), (0.45, 0.55), (0.4, 0.6), (0.35, 0.65), (0.3, 0.7)]
+REG_PARAMS = [0.003, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0]   # L2; tuned by validation ROC-AUC
+HALF_WIDTHS = [0.0, 0.025, 0.05, 0.075, 0.10, 0.15, 0.20]
+BANDS = [(round(0.5 - w, 3), round(0.5 + w, 3)) for w in HALF_WIDTHS]
 VALIDATION_FRACTION = 0.10
 CHECK_REVIEWS = 500
-DEFAULT_PARAMS = {"regParam": 0.01, "elasticNetParam": 0.5}   # 02b result, used if CSV missing
-
-
-def chosen_lr_params():
-    """Best Logistic Regression hyper-parameters from the 02b grid search."""
-    path = config.OUTPUTS_DIR / "tuning_grid_results.csv"
-    if not path.exists():
-        print(f"WARNING: {path.name} not found, using {DEFAULT_PARAMS}")
-        return DEFAULT_PARAMS
-    grid = pd.read_csv(path)
-    best = grid[grid["model"].str.contains("Logistic")].sort_values("val_macro_f1").iloc[-1]
-    params = {k: float(v) for k, v in re.findall(r"(\w+)=([\d.eE+-]+)", best["params"])}
-    print(f"LR hyper-parameters from 02b: {params} (val macro F1 {best['val_macro_f1']:.4f})")
-    return {k: params[k] for k in ("regParam", "elasticNetParam")}
 
 
 def band_predictions(pred_df, low, high):
@@ -106,12 +97,29 @@ def main():
     print(f"Binary training rows: {bin_fit.count():,}  class counts {counts}  "
           f"weights { {k: round(v, 3) for k, v in weights.items()} }")
 
-    params = chosen_lr_params()
-    t0 = time.time()
-    lr_model = LogisticRegression(featuresCol="features", labelCol="label",
-                                  weightCol="class_weight", maxIter=50, **params).fit(bin_fit)
+    # Tune regParam for the BINARY task on the validation part (Pos/Neg reviews only)
+    bin_val = binary(val).cache()
+    auc_eval = BinaryClassificationEvaluator(labelCol="label", rawPredictionCol="rawPrediction",
+                                             metricName="areaUnderROC")
+    tune_rows, models = [], {}
+    print("\n=== Binary LR: regParam tuned on validation (ROC-AUC) ===")
+    for reg in REG_PARAMS:
+        t0 = time.time()
+        m = LogisticRegression(featuresCol="features", labelCol="label", weightCol="class_weight",
+                               maxIter=50, regParam=reg, elasticNetParam=0.0).fit(bin_fit)
+        auc = auc_eval.evaluate(m.transform(bin_val))
+        models[reg] = m
+        tune_rows.append({"regParam": reg, "val_roc_auc": auc})
+        print(f"  regParam={reg:<6} val_roc_auc={auc:.4f}  ({time.time() - t0:.0f}s)")
+    tuning = pd.DataFrame(tune_rows)
+    tuning.to_csv(config.OUTPUTS_DIR / "live_model_tuning.csv", index=False)
+    best_reg = float(tuning.sort_values("val_roc_auc").iloc[-1]["regParam"])
+    params = {"regParam": best_reg, "elasticNetParam": 0.0}
+    lr_model = models[best_reg]
+    if best_reg in (REG_PARAMS[0], REG_PARAMS[-1]):
+        print("  NOTE: best regParam is on the edge of the grid.")
     nonzero = int((lr_model.coefficients.toArray() != 0).sum())
-    print(f"Trained binary LR in {time.time() - t0:.0f}s; non-zero weights: {nonzero:,} of {len(vocab):,}")
+    print(f"Chosen regParam={best_reg}; non-zero weights: {nonzero:,} of {len(vocab):,}")
 
     # 3) Choose the mixed band on VALIDATION ------------------------------------
     val_pred = lr_model.transform(val).cache()

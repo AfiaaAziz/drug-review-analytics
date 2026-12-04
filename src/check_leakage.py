@@ -36,4 +36,13 @@ print("\nExample of one repeated text and the drug names it appears under:")
    .select("copies", "drug_names", F.substring("review_clean", 1, 80).alias("review_start"))
    .show(5, truncate=False))
 
+# saved for the report and the dashboard (no numbers typed by hand)
+import pandas as pd  # noqa: E402
+pd.DataFrame([{"total_reviews": total, "distinct_texts": distinct_texts,
+               "rows_with_repeated_text": total - distinct_texts,
+               "test_reviews": n_test, "test_texts_also_in_train": overlap,
+               "test_overlap_pct": round(100 * overlap / n_test, 1)}]) \
+  .to_csv(config.OUTPUTS_DIR / "leakage_check.csv", index=False)
+print("Saved outputs/leakage_check.csv")
+
 spark.stop()

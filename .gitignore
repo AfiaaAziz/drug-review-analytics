@@ -23,3 +23,5 @@ derby.log
 outputs/*
 !outputs/*.csv
 !outputs/*.json
+# hand-labelled validation files (evidence for the report)
+!validation/*.csv

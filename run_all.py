@@ -10,7 +10,7 @@ Usage (from the project root, virtual environment active):
     python run_all.py --list          # show the steps and exit
     python run_all.py --from 03       # start at step 03 (earlier outputs must exist)
     python run_all.py --only 04       # run a single step
-    python run_all.py --skip-slow     # skip the ~30 min tuning step (02b)
+    python run_all.py --skip-slow     # skip the ~45 min tuning step (02b)
 
 Timings are written to outputs/run_all_timings.csv and each step's console
 output to outputs/logs/<step>.log.
@@ -34,13 +34,16 @@ STEPS = [
     ("01b",  "check_leakage.py",     [], "Count duplicate review texts between train and test", False),
     ("02a",  "02_train_models.py",   ["--keep-duplicates"], "Baseline models on the ORIGINAL split (leaky, for comparison)", False),
     ("02",   "02_train_models.py",   [], "Baseline models on the de-duplicated split", False),
-    ("02b",  "02b_tune_models.py",   [], "Feature + hyper-parameter tuning, final models (~30 min)", True),
+    ("02b",  "02b_tune_models.py",   [], "Feature + hyper-parameter tuning, final models (~45 min)", True),
     # 03b must run before 03: it writes lda_k_choice.csv, which 03 reads
-    ("03b",  "03b_lda_k_selection.py", [], "Choose LDA k by held-out perplexity (~15 min)", False),
+    ("03b",  "03b_lda_k_selection.py", [], "Choose LDA k by held-out perplexity (~20 min)", False),
     ("03",   "03_lda_topics.py",     [], "LDA topics per condition (k from 03b)", False),
     ("04",   "04_side_effects.py",   [], "Dictionary-based side-effect extraction", False),
     ("05",   "05_drug_comparison.py", [], "Drug comparison per condition (95% CI) + yearly trends", False),
     ("06",   "06_export_live_model.py", [], "Binary model for the live analyzer, exported for the dashboard", False),
+    # 07 (making the files to label) is run once by hand, never here, so labels
+    # cannot be overwritten. 08 only reads the labels (no Spark).
+    ("08",   "08_score_validation.py", [], "Score the hand-labelled side-effect validation", False),
 ]
 
 

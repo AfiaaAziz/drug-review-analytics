@@ -115,8 +115,8 @@ def main():
 
     # one row per distinct text per drug (unit for drug statistics) and
     # per condition (unit for condition statistics)
-    drug_rev = df.dropDuplicates(["condition", "drugName", "review_clean"]).cache()
-    cond_rev = df.dropDuplicates(["condition", "review_clean"]).cache()
+    drug_rev = config.dedup(df, ["condition", "drugName", "review_clean"]).cache()
+    cond_rev = config.dedup(df, ["condition", "review_clean"]).cache()
     print(f"Distinct (condition, drug, review): {drug_rev.count():,}   "
           f"distinct (condition, review): {cond_rev.count():,}")
 

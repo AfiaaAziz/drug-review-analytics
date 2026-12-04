@@ -1,0 +1,2 @@
+total_reviews,distinct_texts,rows_with_repeated_text,test_reviews,test_texts_also_in_train,test_overlap_pct
+212698,127232,85466,53200,31802,59.8

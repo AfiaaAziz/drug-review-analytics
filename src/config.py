@@ -43,6 +43,35 @@ CLEAN_REVIEWS_PATH = str(PROCESSED_DIR / "reviews_clean.parquet")
 SIDE_EFFECTS_PATH = str(PROCESSED_DIR / "review_side_effects.parquet")
 
 RANDOM_SEED = 42
+STABLE_PARTITIONS = 16
+
+
+def stable_order(df, *cols):
+    """
+    Put every row in a fixed partition and a fixed position.
+
+    randomSplit, TrainValidationSplit and online LDA draw their random numbers
+    partition by partition, so a fixed seed only gives the same result if the
+    rows sit in the same partitions in the same order. That is not guaranteed:
+    re-running step 01 rewrites the Parquet and changes the row order (our first
+    two full runs chose different LDA k / tuning settings for close cases).
+    Hash-partitioning on the review text and sorting makes every run identical.
+    """
+    return df.repartition(STABLE_PARTITIONS, cols[0]).sortWithinPartitions(*cols)
+
+
+def dedup(df, keys):
+    """
+    Keep one row per value of `keys`: the row with the smallest uniqueID.
+
+    df.dropDuplicates(keys) keeps an arbitrary row, which can differ between runs.
+    That matters because a few identical texts carry different ratings (the same
+    text posted twice), so the kept row's label/rating could change from run to run.
+    """
+    from pyspark.sql import Window
+    from pyspark.sql import functions as F
+    w = Window.partitionBy(*keys).orderBy("uniqueID")
+    return df.withColumn("_rn", F.row_number().over(w)).filter("_rn = 1").drop("_rn")
 
 
 # ---------------------------------------------------------------------------

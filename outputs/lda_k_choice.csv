@@ -1,9 +1,9 @@
 condition,best_k_by_perplexity,chosen_k,heldout_log_perplexity_k5
-Birth Control,3,3,7.3986
-Depression,5,3,7.7088
-Pain,3,3,8.076
-Anxiety,3,3,7.8783
-Acne,3,3,7.5288
-Insomnia,3,3,7.5274
-Bipolar Disorder,3,3,7.7813
-Weight Loss,3,3,7.4958
+Birth Control,3,3,7.3999
+Depression,5,3,7.721
+Pain,3,3,8.0651
+Anxiety,3,3,7.7967
+Acne,3,3,7.5513
+Insomnia,3,3,7.4674
+Bipolar Disorder,3,3,7.65
+Weight Loss,3,3,7.5117

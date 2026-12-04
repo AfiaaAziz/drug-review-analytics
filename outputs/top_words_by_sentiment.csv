@@ -1,91 +1,91 @@
 sentiment,rank,term,weight
-Negative,1,not recommend,0.2537309365475199
-Negative,2,waste,0.18073269727502295
-Negative,3,wouldn't recommend,0.17483850685326824
-Negative,4,never recommend,0.1673469233928407
-Negative,5,no improvement,0.14643413864743943
-Negative,6,worst,0.1434260943576211
-Negative,7,not work,0.1428563887319641
-Negative,8,worse,0.14195640845962937
-Negative,9,don't recommend,0.14157936312319327
-Negative,10,glad works,0.1355025760380166
-Negative,11,stay away,0.1326145068995586
-Negative,12,useless,0.1312119298210551
-Negative,13,disappointed,0.12823977245514545
-Negative,14,never,0.12084251943525257
-Negative,15,absolutely nothing,0.11890384850346095
-Negative,16,no relief,0.11680906595566774
-Negative,17,didn't help,0.11441521045912283
-Negative,18,never take,0.11037616601847683
-Negative,19,horrible,0.10827254419770302
-Negative,20,not use,0.10550610063597217
-Negative,21,didn't work,0.10440964091721036
-Negative,22,garbage,0.10256015787475524
-Negative,23,worthless,0.09992893847213657
-Negative,24,no better,0.09758744959776089
-Negative,25,not worked,0.0965238034899322
-Negative,26,not worth,0.0940546786065556
-Negative,27,poison,0.09106670812779492
-Negative,28,ruined,0.08506195372137734
-Negative,29,reaction,0.08466763911888785
-Negative,30,no thank,0.08445204192859207
-Neutral,1,however,0.16498373355832277
-Neutral,2,away alcohol,0.11085137662886765
-Neutral,3,not sure,0.10905776189191774
-Neutral,4,dose tomorrow,0.09502918806287654
-Neutral,5,belviq since,0.09411615614105288
-Neutral,6,gutted,0.09293698524199778
-Neutral,7,not regularly,0.09258356315101059
-Neutral,8,cause serious,0.09031440030305918
-Neutral,9,works sometimes,0.08752753981603756
-Neutral,10,month thinking,0.08722249656638388
-Neutral,11,transported,0.0867653680350647
-Neutral,12,depressed self,0.0864289928117888
-Neutral,13,pounds stopped,0.0819660531971369
-Neutral,14,hope,0.08184171678709085
-Neutral,15,hopefully,0.08104199585728605
-Neutral,16,going give,0.0795132242895735
-Neutral,17,hate relationship,0.07644711942579893
-Neutral,18,calm didn't,0.07602764672248087
-Neutral,19,mixed feelings,0.0759633422291102
-Neutral,20,makes face,0.07551559188882305
-Neutral,21,yet,0.07483831757064101
-Neutral,22,hoping,0.07382782591237902
-Neutral,23,thought food,0.07201988598234711
-Neutral,24,use prep,0.07093937705520131
-Neutral,25,commenter,0.069974099785049
-Neutral,26,suggestions,0.06979137414339517
-Neutral,27,without sex,0.06928521022653907
-Neutral,28,still lasted,0.0692120476068822
-Neutral,29,old second,0.0691766258740362
-Neutral,30,freezing cold,0.0680807699426385
-Positive,1,changed life,0.3549091569575468
-Positive,2,saved,0.3340539854822061
-Positive,3,love,0.3027503660643655
-Positive,4,miracle,0.3021838524620108
-Positive,5,lifesaver,0.2229929413369389
-Positive,6,amazing,0.22223019365970545
-Positive,7,no side,0.21915480756379105
-Positive,8,recommend,0.20641367585003628
-Positive,9,best,0.2043423400166489
-Positive,10,saver,0.1943154918514601
-Positive,11,god send,0.17821187968382998
-Positive,12,changer,0.1774796115107626
-Positive,13,pleased,0.17644384011972855
-Positive,14,blessing,0.174862721225715
-Positive,15,definitely recommend,0.17154895857575095
-Positive,16,highly recommend,0.16909624288255282
-Positive,17,definitely worth,0.16406840423076835
-Positive,18,happier,0.15598546763399934
-Positive,19,works,0.15266009757637897
-Positive,20,allows,0.1515109990637538
-Positive,21,wonderful,0.15124767485019283
-Positive,22,wonders,0.14944914141391438
-Positive,23,feel great,0.14113694852700256
-Positive,24,great,0.14067128696006898
-Positive,25,life,0.14065823996921037
-Positive,26,well worth,0.1391105856617563
-Positive,27,grateful,0.1374893603377519
-Positive,28,happy,0.13521324572028026
-Positive,29,hope continues,0.134715620723942
-Positive,30,condom,0.13374288325303657
+Negative,1,not recommend,0.008349805346047396
+Negative,2,never recommend,0.007057859777709447
+Negative,3,waste money,0.006540339277012054
+Negative,4,no thank,0.0064927473653390915
+Negative,5,worst pill,0.006474555081842062
+Negative,6,waste,0.00635372827507265
+Negative,7,very ineffective,0.0063493524611164505
+Negative,8,improvement fact,0.006326518301861757
+Negative,9,worst birth,0.006295512243686763
+Negative,10,waste time,0.00628642499503635
+Negative,11,nothing cough,0.006267837312704404
+Negative,12,worst drug,0.006217870396997703
+Negative,13,total waste,0.006216350663777084
+Negative,14,doubled dosage,0.006191693157614632
+Negative,15,horrible drug,0.006180057126648567
+Negative,16,cost relationship,0.006165620799736615
+Negative,17,medication worst,0.00616297720588389
+Negative,18,nothing problems,0.0061554659831136735
+Negative,19,worst experience,0.006105246040811233
+Negative,20,avoid drug,0.006095597869061755
+Negative,21,awful drug,0.006073215492129142
+Negative,22,done bc,0.006063715076521976
+Negative,23,weight horrible,0.006048964861197705
+Negative,24,overall horrible,0.006031523771131056
+Negative,25,iud taken,0.005992339041500356
+Negative,26,rejecting,0.005991663549294556
+Negative,27,wish give,0.005984335257011131
+Negative,28,mg worst,0.005980948330371021
+Negative,29,horrible product,0.005974966072408143
+Negative,30,uncoordinated,0.005968780723760669
+Neutral,1,hope temporary,0.00558221844789243
+Neutral,2,not regularly,0.005549970763639723
+Neutral,3,depressed self,0.0055011535181166615
+Neutral,4,see little,0.005475230273496798
+Neutral,5,yesterday hope,0.005463049129871732
+Neutral,6,transported,0.005425373010140034
+Neutral,7,sleep may,0.005412959858536867
+Neutral,8,dose tomorrow,0.005370691285100624
+Neutral,9,improved however,0.005325484410058092
+Neutral,10,month thinking,0.005303295340199805
+Neutral,11,hopefully tomorrow,0.005274859140420954
+Neutral,12,woke cramping,0.00526759152742718
+Neutral,13,commenter,0.0052428809699531
+Neutral,14,appetite medication,0.005239664703444245
+Neutral,15,old second,0.005206669879247527
+Neutral,16,noticed energy,0.005194269928245418
+Neutral,17,moderately effective,0.005166053903058637
+Neutral,18,others experiencing,0.00514497663300985
+Neutral,19,occasional hot,0.005128880052952881
+Neutral,20,heavy normal,0.005123454417010005
+Neutral,21,pregnant plus,0.005117949771812343
+Neutral,22,asleep doesn't,0.0051080770553293955
+Neutral,23,awesome however,0.005105418677795336
+Neutral,24,effective severe,0.005092229057228942
+Neutral,25,dreams seem,0.005088864640439502
+Neutral,26,good problem,0.005088678896461995
+Neutral,27,find getting,0.0050874789403679245
+Neutral,28,experience tingling,0.005078485760569133
+Neutral,29,try watch,0.005076217977971109
+Neutral,30,currently prescribed,0.005072657232543028
+Positive,1,changed life,0.010299783530813402
+Positive,2,saved,0.009631306867353483
+Positive,3,highly recommend,0.009499167190050773
+Positive,4,saved life,0.00942918069412915
+Positive,5,saver,0.008884954963499682
+Positive,6,life saver,0.008854216797583426
+Positive,7,definitely recommend,0.008768074321852068
+Positive,8,miracle,0.008602495757453815
+Positive,9,absolutely love,0.00848301329482438
+Positive,10,love,0.00840390755662251
+Positive,11,no side,0.00784677854310019
+Positive,12,lifesaver,0.007836897291420848
+Positive,13,gave life,0.00772644969115632
+Positive,14,very satisfied,0.007716435835877092
+Positive,15,definitely worth,0.007711367821731541
+Positive,16,given life,0.007676033973195901
+Positive,17,far best,0.007668095751547125
+Positive,18,life changer,0.007645562973518874
+Positive,19,feel great,0.007621496606020883
+Positive,20,well worth,0.007528895681868834
+Positive,21,best medicine,0.0074913851692288745
+Positive,22,changer,0.0074312889233710015
+Positive,23,medicine amazing,0.00741328514534306
+Positive,24,totally recommend,0.007372025275289668
+Positive,25,medication saved,0.007363701266475232
+Positive,26,improved quality,0.007350197729861481
+Positive,27,love nuvaring,0.007300794577776247
+Positive,28,medicine saved,0.0072946589072876945
+Positive,29,amazing,0.007290206980928071
+Positive,30,drug saved,0.007287791124956195

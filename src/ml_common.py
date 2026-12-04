@@ -42,18 +42,21 @@ def load_split(spark, dedup: bool = True):
     (Drugs.com lists the same review under the brand AND the generic name.)
     """
     df = (spark.read.parquet(config.CLEAN_REVIEWS_PATH)
-          .select("review_clean", "rating", "sentiment_label", "is_positive", "source")
+          .select("uniqueID", "review_clean", "rating", "sentiment_label", "is_positive", "source")
           .withColumnRenamed("sentiment_label", "label"))
     train_df = df.filter("source = 'train'")
     test_df = df.filter("source = 'test'")
     n_train0, n_test0 = train_df.count(), test_df.count()
 
     if dedup:
-        train_df = train_df.dropDuplicates(["review_clean"])
-        test_df = test_df.dropDuplicates(["review_clean"])
+        train_df = config.dedup(train_df, ["review_clean"])
+        test_df = config.dedup(test_df, ["review_clean"])
         test_df = test_df.join(train_df.select("review_clean"), on="review_clean", how="left_anti")
 
-    train_df, test_df = train_df.cache(), test_df.cache()
+    # fixed partitions + order, so seeded splits / tuning give the same result every run
+    order = ("review_clean", "rating", "source")
+    train_df = config.stable_order(train_df, *order).cache()
+    test_df = config.stable_order(test_df, *order).cache()
     sizes = {"mode": "dedup" if dedup else "with_duplicates",
              "train_before": n_train0, "train_after": train_df.count(),
              "test_before": n_test0, "test_after": test_df.count()}

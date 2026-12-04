@@ -1,0 +1,10 @@
+metric,value,ci_low,ci_high,n
+"precision (sample average, 12 per category)",0.6884057971014492,0.6314931704361714,0.7401456423779348,276
+precision (weighted by category frequency),0.6977938421056611,0.636835397278519,0.7587522869328032,276
+labeller agreement (precision rows),0.9333333333333333,,,30
+Cohen's kappa (precision rows),0.8642533936651584,,,30
+recall (side effects found / reported),0.7027027027027027,0.612051056601211,0.7797930138401623,111
+precision on random reviews,0.7289719626168224,0.6379066413678491,0.8041656491801039,107
+F1 on random reviews,0.7155963302752293,,,100
+reviews correctly marked as with / without side effects,0.76,,,100
+share of reviews with >= 1 reported side effect (labeller),0.55,,,100

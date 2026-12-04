@@ -124,7 +124,7 @@ def main():
     base_stop = StopWordsRemover.loadDefaultStopWords("english") + MEDICAL_FILLER
 
     reviews = spark.read.parquet(config.CLEAN_REVIEWS_PATH) \
-                   .select("condition", "drugName", "review_clean", "rating")
+                   .select("uniqueID", "condition", "drugName", "review_clean", "rating")
 
     top_conditions = [r["condition"] for r in
                       reviews.dropDuplicates(["condition", "review_clean"])
@@ -138,9 +138,10 @@ def main():
         t0 = time.time()
         k = int(k_map.get(cond, default_k))
         # one row per distinct review text within this condition
-        docs = (reviews.filter(F.col("condition") == cond)
-                       .dropDuplicates(["review_clean"])
-                       .cache())
+        # fixed partitions + order, so the seeded online LDA is identical every run
+        docs = config.stable_order(config.dedup(reviews.filter(F.col("condition") == cond),
+                                                ["review_clean"]),
+                                   "review_clean").cache()
         n_docs = docs.count()
 
         pipeline = Pipeline(stages=[

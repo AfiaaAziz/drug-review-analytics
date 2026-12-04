@@ -1,6 +1,6 @@
 model,metric,value
-Linear Regression (TF-IDF),rmse,2.697890802851186
-Linear Regression (TF-IDF),mae,2.0453224950383824
-Linear Regression (TF-IDF),r2,0.33223619624201517
-Baseline (mean rating),rmse,3.3015241645985958
-Baseline (mean rating),mae,2.8419933400950237
+Linear Regression (TF-IDF),rmse,2.698912312292251
+Linear Regression (TF-IDF),mae,2.046377846357144
+Linear Regression (TF-IDF),r2,0.33171126398412265
+Baseline (mean rating),rmse,3.301476925758206
+Baseline (mean rating),mae,2.8419399406244277
