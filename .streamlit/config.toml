@@ -1,0 +1,16 @@
+# Streamlit settings for the dashboard (read when `streamlit run app/dashboard.py`
+# is started from the project root). The finer styling (cards, dark sidebar,
+# Inter font, icons) is CSS in app/ui_components.py.
+
+[theme]
+base = "light"
+primaryColor = "#2563EB"
+backgroundColor = "#F1F5F9"
+secondaryBackgroundColor = "#EEF2F7"   # inputs: slightly darker than the white cards
+textColor = "#0F172A"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
