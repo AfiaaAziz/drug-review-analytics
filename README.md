@@ -12,6 +12,9 @@ A PySpark pipeline over ~215,000 patient drug reviews from Drugs.com that:
 
 The report also covers the privacy and ethical limits of using patient text.
 
+**Live demo:** <https://medpulse-drug-reviews.streamlit.app/> (Streamlit Community Cloud; if the
+app has been idle it may take about a minute to wake up).
+
 ---
 
 ## Dataset
@@ -117,6 +120,12 @@ ML Model Benchmarks, Condition Topics (LDA), Side-Effect Intelligence, Drug Comp
 `app/ui_components.py` holds the styling (cards, KPI tiles, sidebar). Icons are Google
 Material Symbols, which ship with Streamlit, so they work offline; the Inter font is
 loaded from Google Fonts and falls back to the system font without internet.
+
+**Hosted version:** the same dashboard runs on Streamlit Community Cloud at
+<https://medpulse-drug-reviews.streamlit.app/> (repository `main` branch, main file
+`app/dashboard.py`). It installs only `app/requirements.txt` (streamlit, pandas, numpy,
+plotly), not PySpark: the hosted app shows the committed result tables in `outputs/`, and the
+Spark pipeline itself runs on the Ubuntu VM.
 
 Screenshots of every page and a black-box test report (94 checks, all passed) are in
 [`dashboard_screenshots/`](dashboard_screenshots/README.md).
