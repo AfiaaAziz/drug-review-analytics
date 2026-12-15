@@ -1,0 +1,7 @@
+# Packages for the hosted dashboard only (Streamlit Community Cloud reads this file
+# because it sits next to app/dashboard.py). No PySpark / Java: the dashboard only
+# reads the result tables in outputs/. The full pipeline uses ../requirements.txt.
+streamlit
+pandas
+numpy
+plotly
