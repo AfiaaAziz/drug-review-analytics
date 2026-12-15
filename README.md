@@ -153,24 +153,33 @@ predictions as the Spark models on 500 test reviews.
 
 ## Method notes (important for interpreting the results)
 
-- **Data leakage found and fixed.** Drugs.com lists the same review under the brand
-  name and the generic name, so 59.8% of test review texts also appear in train.
-  With duplicates, accuracy is 88%; after de-duplication and an anti-join of test
-  against train, it is about 73%. All reported results use the de-duplicated split.
-- **No test information in the features.** The CountVectorizer and IDF are fitted on the
-  training data only, inside a Spark ML Pipeline.
-- **Model selection uses validation data**, never the test set. Classes are imbalanced
-  (66% positive), so we select by macro F1 and always report the majority-class baseline.
-- **LDA** uses one model per condition, domain stop words, and the condition's own
-  name removed. The number of topics is checked on held-out data (step 03b).
-- **Side effects** are found with a dictionary of lay terms
-  ([`src/side_effect_dictionary.py`](src/side_effect_dictionary.py)) and two rules:
-  - a negation rule, so "no nausea" is not counted;
-  - an improvement rule, so "cleared my acne" is not counted.
-
-  A category is also not counted when it is the condition being treated (for
-  example "anxiety" in Anxiety reviews). Precision is checked by hand on random
-  samples (`outputs/side_effect_samples.csv`).
+- **Data leakage found and fixed.** Drugs.com lists the same review under both the brand
+  name and the generic name, so **59.8%** of test review texts also appeared in the
+  training set. With duplicates, Logistic Regression accuracy was 88%; after
+  de-duplication and an anti-join of test against train, the same model reaches about
+  73%, and the tuned models 71–74% (exact scores in `outputs/final_model_metrics.csv`).
+  All reported results use the de-duplicated split.
+- **No test information in the features.** `CountVectorizer` and `IDF` are fitted on the
+  training data only, inside a Spark ML `Pipeline`.
+- **Model selection uses validation data, never the test set.** Classes are imbalanced
+  (about 66% positive), so models are selected by **macro F1** on a validation split of
+  the training data (`TrainValidationSplit`), and the majority-class baseline is always
+  reported.
+- **Condition-specific topic modelling (LDA).** One LDA model per condition, with domain
+  stop words and the condition's own name removed. The number of topics (k) is chosen on
+  held-out data (step 03b).
+- **Rule-based side-effect extraction.** Side effects are found with a 23-category
+  lay-term dictionary ([`src/side_effect_dictionary.py`](src/side_effect_dictionary.py))
+  and three filtering rules:
+  - a **negation rule**, so phrases like "no nausea" are not counted;
+  - an **improvement rule**, so phrases like "cleared my acne" are not counted;
+  - a **condition-exclusion rule**, so a symptom is not counted when it is the condition
+    being treated (for example "anxiety" in Anxiety reviews).
+- **Manual validation.** Extraction quality was checked by hand-labelling samples
+  (`validation/precision_sample.csv`, `validation/recall_sample.csv`): **69.8%**
+  precision weighted by category frequency (72.9% on random reviews), **70.3%** recall
+  (**F1 = 0.716**). Both team members labelled the same 30 rows: 93.3% agreement,
+  Cohen's kappa = 0.86.
 
 ## Repository layout
 
