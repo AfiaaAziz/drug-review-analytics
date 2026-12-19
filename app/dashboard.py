@@ -3,7 +3,7 @@ dashboard.py - Streamlit dashboard for the Patient Drug Review Analytics project
 
 Reads only the small result files in outputs/ (written by the Spark pipeline,
 see run_all.py) and the exported live model, so it starts in seconds and does
-not need Spark or Java. Layout components (cards, KPI tiles, icons, CSS) live in
+not need Spark or Java. Layout components (cards, KPI tiles, CSS) live in
 app/ui_components.py; this file holds the data logic and the charts.
 
 Run from the project root (so .streamlit/config.toml is used):
@@ -27,70 +27,124 @@ from live_scorer import LiveModel  # noqa: E402
 from side_effect_dictionary import SIDE_EFFECTS, find_side_effects  # noqa: E402
 import ui_components as ui  # noqa: E402
 
-st.set_page_config(page_title="MedPulse Analytics · Drug Reviews", page_icon=":material/ecg_heart:",
-                   layout="wide", initial_sidebar_state="auto")
+st.set_page_config(page_title="MedPulse — Drug Review Analytics",
+                   page_icon=str(ROOT / "app" / "favicon.png"), layout="wide",
+                   initial_sidebar_state=248)          # width in pixels, collapsed on phones
 ui.inject_css()
 
 # ---------------------------------------------------------------------------
-# Chart style: one validated categorical order, one sequential hue (blue),
-# one diverging pair (blue <-> red, grey midpoint), quiet grid and axes.
+# Chart style: steel blue for the main series, navy and light steel only when a
+# chart has more series; red / green only for a negative / positive side.
 # ---------------------------------------------------------------------------
-CAT = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
-BLUE, ORANGE, RED = "#257de0", "#f47230", "#ec4647"
-NEUTRAL = "#9c9c9c"
-INK, INK2, GRID, AXIS = "#0F172A", "#64748B", "#E8EDF3", "#CBD5E1"
-SEQ = [[0.0, "#f3f8fe"], [0.15, "#cce3fd"], [0.35, "#9dc8f7"], [0.55, "#519ced"],
-       [0.75, "#2370cd"], [1.0, "#0e3d7e"]]
-DIV = [[0.0, "#1757ac"], [0.25, "#6aabf1"], [0.5, "#efefef"], [0.75, "#f08a8b"], [1.0, "#b3282a"]]
-VS_COLORS = {"higher": BLUE, "no clear difference": NEUTRAL, "lower": ORANGE}
-SENT_COLORS = {"Negative": RED, "Neutral": NEUTRAL, "Positive": BLUE}
-FONT = dict(family=ui.FONT_STACK, color=INK, size=13)
+ACCENT, RED, GREEN = ui.ACCENT, ui.NEGATIVE, ui.POSITIVE
+NAVY, NEUTRAL = ui.SECONDARY, ui.NEUTRAL
+INK, INK2, MUTED = ui.INK, ui.INK2, ui.MUTED
+GRID, AXIS = "#EEF2F7", "#E2E8F0"
+BARS = [ACCENT, NAVY, "#A9BDD3"]                      # grouped bars, always with value labels
+FOCUS = [ACCENT, "#A9BDD3", "#D3DEE9"]                # one chosen series against the others
+LINES = [(ACCENT, "solid"), (NAVY, "dash"), ("#9DB4CC", "solid"), (NEUTRAL, "dot")]
+SEQ = [[0.0, "#F4F7FA"], [0.25, "#D3DFEB"], [0.5, "#9DB8D2"], [0.75, ACCENT], [1.0, NAVY]]
+DIV = [[0.0, RED], [0.25, "#E6A3A3"], [0.5, "#F4F6F8"], [0.75, "#8FAFCE"], [1.0, NAVY]]
+VS_COLORS = {"higher": GREEN, "no clear difference": NEUTRAL, "lower": RED}
+SENT_COLORS = {"Negative": RED, "Neutral": NEUTRAL, "Positive": GREEN}
+FONT = dict(family=ui.FONT_STACK, color=INK, size=12)
+PAIR = 320                                          # height of any two charts side by side
 
-_axis = dict(gridcolor=GRID, linecolor=AXIS, zerolinecolor=AXIS, showline=True,
-             tickfont=dict(color=INK2), title_font=dict(color=INK2))
+_axis = dict(automargin=True, zeroline=False, linecolor=AXIS, gridcolor=GRID, ticks="",
+             tickfont=dict(color=MUTED, size=12), title_font=dict(color=MUTED, size=12))
 pio.templates["viz"] = go.layout.Template(layout=dict(
-    font=FONT, xaxis=dict(automargin=True, **_axis), yaxis=dict(automargin=True, **_axis),
-    paper_bgcolor="#ffffff", plot_bgcolor="#ffffff", colorway=CAT,
-    legend=dict(font=dict(color=INK2), orientation="h", yanchor="bottom", y=1.02, x=0,
-                title_text=""),
+    font=FONT, paper_bgcolor="#ffffff", plot_bgcolor="#ffffff", colorway=BARS,
     hoverlabel=dict(bgcolor="#ffffff", font_color=INK, bordercolor=AXIS, font_family=ui.FONT_STACK),
-    margin=dict(l=10, r=20, t=36, b=10), bargap=0.3, barcornerradius=4,
+    bargap=0.35, barcornerradius=3,
 ))
 pio.templates.default = "viz"
 
 
 def style(fig):
     """
-    Set the look directly on the figure. Streamlit's chart frontend does not
-    apply every template setting (black-box test: grey plot background, and
-    axis labels cut off because plotly.js turns `automargin` off by default).
+    Set the look directly on the figure: Streamlit's chart frontend does not
+    apply every template setting (background, automargin). Only horizontal
+    gridlines are drawn; horizontal bars carry value labels instead.
     """
+    hbar = any(getattr(t, "orientation", None) == "h" for t in fig.data)
+    heat = any(t.type == "heatmap" for t in fig.data)
     fig.update_layout(paper_bgcolor="#ffffff", plot_bgcolor="#ffffff", font=FONT)
-    fig.update_xaxes(automargin=True, **_axis)
-    fig.update_yaxes(automargin=True, **_axis)
+    fig.update_xaxes(showgrid=False, showline=not (hbar or heat), **_axis)
+    fig.update_yaxes(showgrid=not (hbar or heat), showline=False, ticklabelstandoff=8, **_axis)
+    if heat:
+        fig.update_traces(colorbar=dict(thickness=8, outlinewidth=0, len=0.6,
+                                        tickfont=dict(color=MUTED, size=11),
+                                        title=dict(font=dict(color=MUTED, size=11))),
+                          selector=dict(type="heatmap"))
     return fig
 
 
-def show(fig, data=None, height=None, key=None, icon=None, subtitle=None, card=True):
+def hbars(values, names, color, fmt, label_space=0.2, **kw):
+    """Horizontal bars, first row on top, with the value printed at the end of each bar.
+    label_space: room kept for those values, as a share of the value range."""
+    values = pd.Series(values)
+    fig = go.Figure(go.Bar(
+        x=values, y=names, orientation="h", marker_color=color, cliponaxis=False,
+        width=0.65 if len(values) > 6 else 0.35,
+        text=[format(v, fmt) for v in values], textposition="outside",
+        textfont=dict(color=INK2, size=12), **kw))
+    low, high = min(0, values.min()), max(0, values.max())
+    pad = (high - low) * label_space or 1
+    fig.update_layout(yaxis=dict(autorange="reversed"),
+                      xaxis=dict(showticklabels=False,
+                                 range=[low - pad if low < 0 else 0, high + pad if high > 0 else 0]))
+    return fig
+
+
+def table(df):
+    """A result table with readable column names and at most 3 decimals."""
+    def label(c):
+        text = {"drugName": "drug", "n_reviews": "reviews", "pct_positive": "positive (%)"}.get(c, str(c))
+        text = text.replace("_pct", " (%)").replace("_", " ").strip()
+        text = text[:1].upper() + text[1:]
+        for old, new in ((" f1", " F1"), ("Roc auc", "ROC AUC"), ("Ci ", "CI "), (" ci ", " CI ")):
+            text = text.replace(old, new)
+        return text
+
+    d = df.round(3).rename(columns=label)
+    formats = {c: st.column_config.NumberColumn(format="localized")
+               for c in d.select_dtypes("integer") if c not in ("Year", "Rating")}
+    for c in d.select_dtypes("float"):          # same number of decimals in a whole column
+        places = next(k for k in range(4) if k == 3 or d[c].dropna().round(k).eq(d[c].dropna()).all())
+        formats[c] = st.column_config.NumberColumn(format=f"%.{places}f")
+    st.dataframe(d, hide_index=True, width="stretch", column_config=formats)
+
+
+def legend_item(trace):
+    """(name, colour, line style) of a trace for the legend in the card header."""
+    if getattr(trace, "line", None) is not None and trace.line.color:
+        css = {"dash": "dashed", "dot": "dotted"}.get(trace.line.dash, "solid")
+        return trace.name, trace.line.color, css
+    return trace.name, trace.marker.color, None
+
+
+def show(fig, data=None, height=PAIR, key=None, subtitle=None, card=True, stretch=False,
+         legend_space=False):
     """
-    A chart in a white card: the figure title becomes the card header, then the
-    plot, then an expandable table with the same numbers (never hover-only).
+    A chart in a card: the figure title becomes the card header, then the plot,
+    then an expandable table with the same numbers (never hover-only). The legend
+    is drawn in the header, so it always starts at the left edge of the card.
     """
     title = fig.layout.title.text
-    fig.update_layout(title=None, margin=dict(t=36))
-    if height:
-        fig.update_layout(height=height)
+    legend = [legend_item(t) for t in fig.data if t.name]
+    fig.update_layout(title=None, height=height, showlegend=False, margin=dict(l=0, r=8, t=12, b=0))
 
     def body():
         if title:
-            ui.card_header(title, icon, subtitle)
-        st.plotly_chart(style(fig), theme=None, width="stretch", key=key)
+            ui.card_header(title, subtitle, legend if len(legend) > 1 else (), legend_space)
+        st.plotly_chart(style(fig), theme=None, width="stretch", key=key,
+                        config={"displayModeBar": False})
         if data is not None:
-            with st.expander("Show data", icon=":material/table_view:"):
-                st.dataframe(data, hide_index=True, width="stretch")
+            with st.expander("Show data"):
+                table(data)
 
     if card:
-        with ui.card(f"chart_{key}"):
+        with ui.card(f"chart_{key}", height="stretch" if stretch else "content"):
             body()
     else:
         body()
@@ -107,8 +161,7 @@ def need(*names):
     frames = [load(n) for n in names]
     missing = [n for n, f in zip(names, frames) if f is None]
     if missing:
-        st.warning(f"Missing {', '.join(missing)} - run the pipeline first (`python run_all.py`).",
-                   icon=":material/error:")
+        ui.note(f"Missing {', '.join(missing)}. Run the pipeline first: python run_all.py")
         return None
     return frames if len(frames) > 1 else frames[0]
 
@@ -119,17 +172,19 @@ def live_model():
     return LiveModel(w, m) if w.exists() and m.exists() else None
 
 
-def pct(x):
-    return f"{x:.1f}%"
+# ===========================================================================
+# 1. Overview
+# ===========================================================================
+CLEANING_STEPS = {
+    "after_drop_unparsed_rows": "Unparsed rows",
+    "after_drop_null_condition": "Missing condition",
+    "after_drop_corrupt_condition": "Corrupt condition",
+    "after_drop_duplicate_ids": "Duplicate IDs",
+}
 
 
-# ===========================================================================
-# 1. Executive overview
-# ===========================================================================
 def page_overview():
-    ui.hero("Executive overview", "215k patient reviews at a glance",
-            "Dataset size, cleaning, ratings and the most-reviewed conditions, as processed by Spark.",
-            "dashboard")
+    ui.page_header("Overview", "Size, ratings and coverage of the Drugs.com patient review dataset.")
     res = need("data_quality.csv", "split_sizes.csv", "eda_rating_distribution.csv",
                "eda_reviews_per_year.csv", "eda_top_conditions.csv")
     if not res:
@@ -137,31 +192,17 @@ def page_overview():
     dq, split, ratings, years, conds = res
     q = dict(zip(dq["step"], dq["rows"]))
     removed = q["raw_total_rows"] - q["after_drop_duplicate_ids"]
+    first, last = int(years["year"].min()), int(years["year"].max())
     ui.kpi_row([
-        ui.kpi_card("Raw reviews", f"{q['raw_total_rows']:,}", "blue", "database"),
-        ui.kpi_card("After cleaning", f"{q['after_drop_duplicate_ids']:,}", "emerald", "cleaning_services",
-                    badge=f"-{removed:,} rows removed"),
-        ui.kpi_card("Train set", f"{split['train_after'][0]:,}", "sky", "model_training",
-                    badge="de-duplicated"),
-        ui.kpi_card("Test set", f"{split['test_after'][0]:,}", "amber", "fact_check",
-                    badge="de-duplicated"),
-        ui.kpi_card("Years covered", f"{int(years['year'].max()) - int(years['year'].min()) + 1}",
-                    "red", "calendar_month",
-                    badge=f"{int(years['year'].min())}–{int(years['year'].max())}"),
-    ])
+        ("Raw reviews", f"{q['raw_total_rows']:,}"),
+        ("Cleaned reviews", f"{q['after_drop_duplicate_ids']:,}", f"−{removed:,}"),
+        ("Training reviews", f"{split['train_after'][0]:,}"),
+        ("Test reviews", f"{split['test_after'][0]:,}"),
+        ("Years covered", last - first + 1, f"{first}–{last}"),
+    ], lead=True)
 
     left, right = st.columns(2)
     with left:
-        steps = dq[~dq["step"].isin(["rows_with_unparsed_date", "raw_train_rows",
-                                     "raw_test_rows"])].copy()
-        steps["step"] = steps["step"].str.replace("_", " ")
-        fig = go.Figure(go.Bar(x=steps["rows"], y=steps["step"], orientation="h",
-                               marker_color=BLUE, hovertemplate="%{y}: %{x:,} rows<extra></extra>"))
-        fig.update_layout(title="Rows after each cleaning step",
-                          yaxis=dict(autorange="reversed"),
-                          xaxis=dict(range=[steps["rows"].min() * 0.98, steps["rows"].max() * 1.005]))
-        show(fig, dq, height=300, key="dq", icon="filter_alt")
-    with right:
         r = ratings.copy()
         r["sentiment"] = np.select([r["rating"] <= 4, r["rating"] <= 6],
                                    ["Negative", "Neutral"], "Positive")
@@ -171,72 +212,61 @@ def page_overview():
             fig.add_bar(x=d["rating"], y=d["count"], name=f"{s} ({d['rating'].min()}–{d['rating'].max()})",
                         marker_color=SENT_COLORS[s],
                         hovertemplate="Rating %{x}: %{y:,} reviews<extra></extra>")
-        fig.update_layout(title="Rating distribution and the 3 sentiment classes",
-                          xaxis=dict(dtick=1, title="Rating"), yaxis_title="Reviews")
-        show(fig, r, height=300, key="ratings", icon="star_half")
+        fig.update_layout(title="Reviews by rating", xaxis=dict(dtick=1))
+        show(fig, r, key="ratings", stretch=True)
+    with right:
+        fig = go.Figure(go.Bar(x=years["year"], y=years["reviews"], marker_color=ACCENT,
+                               hovertemplate="%{x}: %{y:,} reviews<extra></extra>"))
+        fig.update_layout(title="Reviews by year", xaxis=dict(dtick=1))
+        show(fig, years, key="years", stretch=True, legend_space=True)
 
     left, right = st.columns(2)
     with left:
-        fig = go.Figure(go.Bar(x=years["year"], y=years["reviews"], marker_color=BLUE,
-                               hovertemplate="%{x}: %{y:,} reviews<extra></extra>"))
-        fig.update_layout(title="Reviews per year (all rows)", xaxis=dict(dtick=1))
-        show(fig, years, height=320, key="years", icon="calendar_month")
+        top = conds.head(10)
+        fig = hbars(top["reviews"], top["condition"], ACCENT, ",", customdata=top[["drugs", "avg_rating"]],
+                    hovertemplate="%{y}: %{x:,} reviews, %{customdata[0]} drugs, "
+                                  "average rating %{customdata[1]}<extra></extra>")
+        fig.update_layout(title="Most-reviewed conditions")
+        show(fig, conds, key="conds", stretch=True)
     with right:
-        top = conds.head(15)
-        fig = go.Figure(go.Bar(x=top["reviews"], y=top["condition"], orientation="h",
-                               marker_color=BLUE, customdata=top[["drugs", "avg_rating"]],
-                               hovertemplate="%{y}: %{x:,} reviews, %{customdata[0]} drugs, "
-                                             "avg rating %{customdata[1]}<extra></extra>"))
-        fig.update_layout(title="15 most-reviewed conditions", yaxis=dict(autorange="reversed"))
-        show(fig, conds, height=420, key="conds", icon="stethoscope")
+        rows = [q["raw_total_rows"]] + [q[s] for s in CLEANING_STEPS]
+        dropped = [before - after for before, after in zip(rows, rows[1:])]
+        fig = hbars(dropped, list(CLEANING_STEPS.values()), NEUTRAL, ",",
+                    hovertemplate="%{y}: %{x:,} rows removed<extra></extra>")
+        fig.update_layout(title="Rows removed in cleaning")
+        show(fig, dq, key="dq", stretch=True)
+
+    with st.expander("Notes"):
+        st.markdown(
+            "- Conditions, years and ratings count every cleaned row. Training and test reviews are "
+            "counted after removing repeated review texts.\n"
+            "- Sentiment classes come from the rating: 1–4 negative, 5–6 neutral, 7–10 positive.")
 
 
 # ===========================================================================
-# 2. ML model benchmarks
+# 2. Models
 # ===========================================================================
+def grouped_bars(x, series, title, colors=BARS):
+    """Grouped bars on a 0-1 scale with value labels. series: list of (name, values)."""
+    fig = go.Figure()
+    for color, (name, y) in zip(colors, series):
+        fig.add_bar(x=x, y=y, name=name, marker_color=color, texttemplate="%{y:.2f}",
+                    textposition="outside", textfont=dict(color=INK2, size=11), cliponaxis=False,
+                    hovertemplate="%{x}: %{y:.3f}<extra>" + name + "</extra>")
+    fig.update_layout(title=title, yaxis=dict(range=[0, 1], dtick=0.25), bargroupgap=0.08)
+    return fig
+
+
+def short_model(name):
+    return name.replace(" (tuned)", "").replace(" (OneVsRest)", "")
+
+
 def page_models():
-    ui.hero("ML model benchmarks", "Predicting the rating from the review text",
-            "Spark MLlib classifiers on TF-IDF features: leakage check, tuned models, the live "
-            "binary model and the words that drive each class.", "psychology")
-    t1, t2, t3, t4 = st.tabs([":material/policy: 1. Data leakage impact",
-                              ":material/model_training: 2. Tuned 3-class models",
-                              ":material/tune: 3. Binary & regression",
-                              ":material/text_fields: 4. Top predictive words"])
+    ui.page_header("Models", "Spark MLlib classifiers that predict a review's rating class from its text.")
+    t1, t2, t3, t4 = st.tabs(["Three-class models", "Data leakage", "Binary and regression",
+                              "Predictive words"])
 
     with t1:
-        res = need("model_metrics.csv", "model_metrics_with_duplicates.csv", "split_sizes.csv",
-                   "split_sizes_with_duplicates.csv")
-        if res:
-            clean_m, dup_m, s_clean, s_dup = res
-            leak = load("leakage_check.csv")
-            overlap = (f"**{leak['test_overlap_pct'][0]:.1f}%** of test reviews "
-                       f"({leak['test_texts_also_in_train'][0]:,} of {leak['test_reviews'][0]:,})"
-                       if leak is not None else "many test reviews")
-            st.info(
-                "**Data leakage found and fixed.** Drugs.com lists the same review under the brand "
-                f"and the generic name, so {overlap} had a text that also appeared in the "
-                "training data. The first results were inflated; after de-duplicating and removing "
-                "test texts seen in training, the honest scores are much lower.", icon=":material/policy:")
-            both = pd.concat([dup_m.assign(split="With duplicates (leaky)"),
-                              clean_m.assign(split="De-duplicated (honest)")])
-            both = both[both["model"] != "Baseline (majority class)"]
-            with ui.card("leak"):
-                metric = st.radio("Metric", ["accuracy", "macro_f1"], horizontal=True,
-                                  key="leak_metric",
-                                  format_func=lambda m: {"accuracy": "Accuracy", "macro_f1": "Macro F1"}[m])
-                fig = go.Figure()
-                for i, sp in enumerate(["With duplicates (leaky)", "De-duplicated (honest)"]):
-                    d = both[both["split"] == sp]
-                    fig.add_bar(x=d["model"], y=d[metric], name=sp, marker_color=CAT[i],
-                                hovertemplate="%{x}: %{y:.3f}<extra>" + sp + "</extra>")
-                fig.update_layout(title=f"{'Accuracy' if metric == 'accuracy' else 'Macro F1'} "
-                                        "before and after removing the leakage (baseline models)",
-                                  yaxis=dict(range=[0, 1]), bargap=0.35, bargroupgap=0.08)
-                show(fig, both, height=360, key="leak", icon="bar_chart", card=False)
-            with ui.card("sizes", "Split sizes with and without duplicates", "table_view"):
-                st.dataframe(pd.concat([s_dup, s_clean]), hide_index=True, width="stretch")
-
-    with t2:
         res = need("final_model_metrics.csv", "final_per_class_metrics.csv",
                    "final_confusion_matrices.csv")
         if res:
@@ -244,53 +274,93 @@ def page_models():
             base = fm.loc[fm["model"] == "Baseline (majority class)", "accuracy"].iloc[0]
             models = fm[fm["model"] != "Baseline (majority class)"]
             best = models.sort_values("val_macro_f1").iloc[-1]
-            fig = go.Figure()
-            for i, (col, name) in enumerate([("accuracy", "Accuracy"), ("macro_f1", "Macro F1"),
-                                             ("weighted_f1", "Weighted F1")]):
-                fig.add_bar(x=models["model"], y=models[col], name=name, marker_color=CAT[i],
-                            hovertemplate="%{x}: %{y:.3f}<extra>" + name + "</extra>")
-            fig.add_hline(y=base, line=dict(color=INK2, width=1.5),
-                          annotation_text=f"majority baseline accuracy {base:.3f}",
-                          annotation_position="top left", annotation_font_color=INK2)
-            fig.update_layout(title="Tuned 3-class models on the test set", yaxis=dict(range=[0, 1]))
-            show(fig, fm, height=380, key="final", icon="leaderboard",
-                 subtitle="Features and hyper-parameters chosen on a validation split (macro F1); "
-                          "the test set was used once.")
-            st.caption(f"The saved 3-class model is {best['model'].replace(' (tuned)', '')}: it had the "
-                       f"best validation macro F1 ({best['val_macro_f1']:.3f}). A model with higher "
-                       "accuracy can still recognise Neutral reviews less often, because accuracy alone "
-                       f"rewards predicting 'Positive' (the baseline already reaches {base:.1%}). "
-                       "Ratings 5–6 (Neutral) are mixed reviews and are hard for every model.")
+            selected = fpc[(fpc["model"] == best["model"]) & (fpc["class"] == "Neutral")]
+            ui.note(f"Selected model: {short_model(best['model'])}. Scores on the test set.")
+            ui.kpi_row([
+                ("Accuracy", f"{best['accuracy']:.3f}", f"baseline {base:.3f}"),
+                ("Macro F1", f"{best['macro_f1']:.3f}"),
+                ("Weighted F1", f"{best['weighted_f1']:.3f}"),
+                ("Neutral-class F1", f"{selected['f1'].iloc[0]:.3f}"),
+            ])
+            fig = grouped_bars(models["model"].map(short_model),
+                               [("Accuracy", models["accuracy"]), ("Macro F1", models["macro_f1"]),
+                                ("Weighted F1", models["weighted_f1"])], "Test set scores")
+            fig.add_hline(y=base, line=dict(color=INK2, width=1, dash="dot"), layer="below")
+            show(fig, fm, key="final",
+                 subtitle=f"Dotted line: accuracy of always predicting Positive, {base:.3f}")
 
+            names = ["Negative", "Neutral", "Positive"]
+            pick, _ = st.columns([1, 2])
+            m = pick.selectbox("Model", fcm["model"].unique(), key="cm_model", format_func=short_model)
             left, right = st.columns(2)
             with left:
-                fig = go.Figure()
-                for i, m in enumerate(fpc["model"].unique()):
-                    d = fpc[fpc["model"] == m]
-                    fig.add_bar(x=d["class"], y=d["f1"], name=m, marker_color=CAT[i],
-                                hovertemplate="%{x}: F1 %{y:.3f}<extra>" + m + "</extra>")
-                fig.update_layout(title="F1 per class", yaxis=dict(range=[0, 1]))
-                show(fig, fpc, height=380, key="pc", icon="equalizer")
+                # the chosen model is dark, the others stay light grey for comparison
+                order = [m] + [x for x in fpc["model"].unique() if x != m]
+                series = [(short_model(x), fpc[fpc["model"] == x].set_index("class")["f1"].reindex(names))
+                          for x in order if x in set(fpc["model"])]
+                show(grouped_bars(names, series[:3], "F1 by class", FOCUS), fpc, key="pc", stretch=True)
             with right:
-                with ui.card("cm", "Confusion matrix", "grid_on",
-                             "Rows = true class, columns = prediction"):
-                    m = st.selectbox("Confusion matrix of", fcm["model"].unique(), key="cm_model")
-                    d = fcm[fcm["model"] == m].pivot(index="label", columns="prediction", values="count") \
-                        .reindex(index=[0, 1, 2], columns=[0, 1, 2]).fillna(0)
-                    share = d.div(d.sum(axis=1), axis=0)
-                    names = ["Negative", "Neutral", "Positive"]
-                    fig = go.Figure(go.Heatmap(
-                        z=share.values, x=names, y=names, colorscale=SEQ, zmin=0, zmax=1,
-                        text=[[f"{share.values[i][j]:.0%}<br>{int(d.values[i][j]):,}" for j in range(3)]
-                              for i in range(3)],
-                        texttemplate="%{text}", xgap=2, ygap=2, colorbar=dict(title="share of row"),
-                        hovertemplate="true %{y}, predicted %{x}: %{text}<extra></extra>"))
-                    fig.update_layout(yaxis=dict(autorange="reversed", title="True"),
-                                      xaxis=dict(title="Predicted", side="bottom"))
-                    table = d.astype(int).rename(index=dict(enumerate(names)),
-                                                 columns=dict(enumerate(names)))
-                    table = table.rename_axis(index="true \\ predicted", columns=None).reset_index()
-                    show(fig, table, height=300, key="cm", card=False)
+                d = fcm[fcm["model"] == m].pivot(index="label", columns="prediction", values="count") \
+                    .reindex(index=[0, 1, 2], columns=[0, 1, 2]).fillna(0)
+                share = d.div(d.sum(axis=1), axis=0)
+                fig = go.Figure(go.Heatmap(
+                    z=share.values, x=names, y=names, colorscale=SEQ, zmin=0, zmax=1, showscale=False,
+                    text=[[f"{share.values[i][j]:.0%}<br>{int(d.values[i][j]):,}" for j in range(3)]
+                          for i in range(3)],
+                    texttemplate="%{text}", xgap=2, ygap=2,
+                    hovertemplate="true %{y}, predicted %{x}: %{text}<extra></extra>"))
+                fig.update_layout(title="Confusion matrix", yaxis=dict(autorange="reversed", title="True"),
+                                  xaxis=dict(title=dict(text="Predicted", standoff=12), side="bottom"))
+                cm = d.astype(int).rename(index=dict(enumerate(names)), columns=dict(enumerate(names)))
+                cm = cm.rename_axis(index="true / predicted", columns=None).reset_index()
+                show(fig, cm, key="cm", stretch=True, legend_space=True)
+
+            with st.expander("Notes"):
+                st.markdown(
+                    "- Features and hyper-parameters were chosen on a validation split by macro F1. The "
+                    "test set was used once.\n"
+                    f"- The saved model is {short_model(best['model'])}, with the best validation macro "
+                    f"F1 ({best['val_macro_f1']:.3f}).\n"
+                    "- Accuracy alone rewards predicting Positive: always doing so already reaches "
+                    f"{base:.1%}. Macro F1 weighs the three classes equally.\n"
+                    "- Neutral reviews (ratings 5–6) are mixed and hard for every model.\n"
+                    "- Percentages in the confusion matrix are shares of the true class (row).")
+
+    with t2:
+        res = need("model_metrics.csv", "model_metrics_with_duplicates.csv", "split_sizes.csv",
+                   "split_sizes_with_duplicates.csv")
+        if res:
+            clean_m, dup_m, s_clean, s_dup = res
+            leak = load("leakage_check.csv")
+            if leak is not None:
+                ui.kpi_row([
+                    ("Test reviews", f"{leak['test_reviews'][0]:,}", "before de-duplication"),
+                    ("Also in training", f"{leak['test_texts_also_in_train'][0]:,}"),
+                    ("Test overlap", f"{leak['test_overlap_pct'][0]:.1f}%"),
+                ])
+            leaky, honest = "With duplicates", "De-duplicated"
+            both = pd.concat([dup_m.assign(split=leaky), clean_m.assign(split=honest)])
+            both = both[both["model"] != "Baseline (majority class)"]
+            metric_names = {"accuracy": "Accuracy", "macro_f1": "Macro F1"}
+            with ui.card("leak"):
+                metric = st.radio("Metric", list(metric_names), horizontal=True, key="leak_metric",
+                                  format_func=metric_names.get)
+                series = []
+                for sp in (honest, leaky):
+                    d = both[both["split"] == sp]
+                    series.append((sp, d[metric]))
+                show(grouped_bars(d["model"].map(short_model), series,
+                                  f"{metric_names[metric]} with and without repeated reviews"),
+                     both, key="leak", card=False)
+            with ui.card("sizes", "Split sizes"):
+                table(pd.concat([s_dup, s_clean]).replace({"mode": {"with_duplicates": leaky, "dedup": honest}}))
+            with st.expander("Notes"):
+                st.markdown(
+                    "- Drugs.com lists the same review under the brand and the generic name, so many test "
+                    "texts also appeared in the training data and the first scores were inflated.\n"
+                    "- Repeated texts, and test texts seen in training, were removed. The other model "
+                    "results on this page use the de-duplicated split.\n"
+                    "- This comparison uses the baseline models, before tuning.")
 
     with t3:
         res = need("live_model_metrics.csv", "live_model_band_selection.csv",
@@ -301,52 +371,51 @@ def page_models():
             rm = dict(zip(reg["model"] + "|" + reg["metric"], reg["value"]))
             lin = [k for k in rm if k.startswith("Linear") and k.endswith("|rmse")][0].split("|")[0]
             ui.kpi_row([
-                ui.kpi_card("Binary accuracy (test)", f"{b['accuracy']:.3f}", "blue", "target"),
-                ui.kpi_card("Binary ROC-AUC (test)", f"{b['roc_auc']:.3f}", "emerald", "monitoring"),
-                ui.kpi_card("Rating regression RMSE (1–10)", f"{rm[lin + '|rmse']:.2f}", "amber",
-                            "straighten", badge=f"baseline {rm['Baseline (mean rating)|rmse']:.2f}"),
-                ui.kpi_card("Rating regression R²", f"{rm[lin + '|r2']:.3f}", "sky", "show_chart"),
+                ("Binary accuracy", f"{b['accuracy']:.3f}"),
+                ("Binary ROC AUC", f"{b['roc_auc']:.3f}"),
+                ("Rating RMSE", f"{rm[lin + '|rmse']:.2f}", f"baseline {rm['Baseline (mean rating)|rmse']:.2f}"),
+                ("Rating R²", f"{rm[lin + '|r2']:.3f}"),
             ])
-            with ui.card("binary", "Binary model (used in the live analyzer)", "bolt"):
+            for key, title, d in [("bin_test", "Binary model, test set", lm),
+                                  ("bin_band", "Uncertain band, validation set", bands),
+                                  ("bin_reg", "Rating regression, test set", reg)]:
+                with ui.card(key, title):
+                    table(d)
+            with st.expander("Notes"):
                 st.markdown(
-                    "Positive (7–10) vs Negative (1–4) is far more reliable than 3 classes. A 'mixed' "
-                    "band of the predicted probability was tested as a way to find Neutral reviews; "
-                    "the band was chosen on validation data, but it does **not** beat the 3-class "
-                    "model, so the analyzer only shows it as 'uncertain'.")
-                for title, d in [("Test metrics", lm), ("Band selection (validation)", bands),
-                                 ("Rating regression (test)", reg)]:
-                    ui.section_label(title)
-                    st.dataframe(d, hide_index=True, width="stretch")
+                    "- The binary model separates positive (7–10) from negative (1–4) reviews. It is the "
+                    "model behind the review analyzer.\n"
+                    "- A band of middle probabilities was tested as a way to find Neutral reviews. It was "
+                    "chosen on validation data but does not beat the three-class model, so the analyzer "
+                    "only labels such reviews as uncertain.")
 
     with t4:
         words = load("top_words_by_sentiment.csv")
         if words is not None:
-            st.caption("Words and word pairs with the largest weight per class in the tuned "
-                       "Logistic Regression.")
-            cols = st.columns(3)
-            for col, s in zip(cols, ["Negative", "Neutral", "Positive"]):
+            for col, s in zip(st.columns(3), ["Negative", "Neutral", "Positive"]):
                 d = words[words["sentiment"] == s].head(12)
-                fig = go.Figure(go.Bar(x=d["weight"], y=d["term"], orientation="h",
-                                       marker_color=SENT_COLORS[s],
-                                       hovertemplate="%{y}: %{x:.3f}<extra></extra>"))
-                fig.update_layout(title=s, yaxis=dict(autorange="reversed"))
+                fig = hbars(d["weight"], d["term"], SENT_COLORS[s], ".4f", label_space=0.45,
+                            hovertemplate="%{y}: %{x:.4f}<extra></extra>")
+                fig.update_layout(title=s)
                 with col:
-                    show(fig, height=400, key=f"words_{s}", icon="text_fields")
-        with st.expander("Tuning details (validation results)", icon=":material/tune:"):
-            for name in ("tuning_feature_experiment.csv", "tuning_grid_results.csv"):
+                    show(fig, height=360, key=f"words_{s}", stretch=True)
+        with st.expander("Notes"):
+            st.markdown("Words and word pairs with the largest weight per class in the tuned logistic "
+                        "regression.")
+        with st.expander("Tuning results"):
+            for name, title in (("tuning_feature_experiment.csv", "Feature settings"),
+                                ("tuning_grid_results.csv", "Hyper-parameter grid")):
                 d = load(name)
                 if d is not None:
-                    st.caption(name)
-                    st.dataframe(d, hide_index=True, width="stretch")
+                    ui.section_label(title)
+                    table(d)
 
 
 # ===========================================================================
 # 3. Topics
 # ===========================================================================
 def page_topics():
-    ui.hero("Condition topics (LDA)", "What patients write about, per condition",
-            "Latent Dirichlet Allocation in Spark MLlib; the number of topics is chosen on held-out "
-            "reviews.", "topic")
+    ui.page_header("Topics", "Themes found by LDA in the reviews of each condition.")
     res = need("lda_topic_summary.csv", "lda_topics.csv", "lda_k_selection.csv")
     if not res:
         return
@@ -354,104 +423,92 @@ def page_topics():
     conds = summ.groupby("condition")["prevalence_pct"].size().index.tolist()
     order = ksel.drop_duplicates("condition")["condition"].tolist()
     conds = [c for c in order if c in conds] + [c for c in conds if c not in order]
-    with ui.card("topic_controls"):
-        c1, c2 = st.columns([2, 3])
-        cond = c1.selectbox("Condition", conds, key="topic_cond")
-        has_k5 = load("lda_topic_summary_k5.csv") is not None
-        version = c2.radio("Number of topics",
-                           ["k chosen on held-out data", "k = 5 (comparison)"] if has_k5
-                           else ["k chosen on held-out data"], horizontal=True, key="topic_k")
-    if version.startswith("k = 5"):
+    c1, c2, _ = st.columns(3)
+    cond = c1.selectbox("Condition", conds, key="topic_cond")
+    has_k5 = load("lda_topic_summary_k5.csv") is not None
+    version = c2.radio("Number of topics", ["Selected k", "k = 5"] if has_k5 else ["Selected k"],
+                       horizontal=True, key="topic_k")
+    if version == "k = 5":
         summ, terms = load("lda_topic_summary_k5.csv"), load("lda_topics_k5.csv")
     s = summ[summ["condition"] == cond].sort_values("prevalence_pct", ascending=False)
 
-    t1, t2 = st.tabs([":material/topic: Topics", ":material/query_stats: How k was chosen"])
+    t1, t2 = st.tabs(["Topics", "Choice of k"])
     with t1:
-        st.caption("Prevalence = average share of the topic over all reviews. Rating = average "
-                   "rating weighted by how much of each review is about the topic. Topic names "
-                   "are not produced by LDA; read the words and interpret them.")
-        cols = st.columns(len(s))
-        for col, (_, t) in zip(cols, s.iterrows()):
+        for col, (_, t) in zip(st.columns(len(s)), s.iterrows()):
             d = terms[(terms["condition"] == cond) & (terms["topic_id"] == t["topic_id"])].head(10)
-            fig = go.Figure(go.Bar(x=d["weight"], y=d["term"], orientation="h", marker_color=BLUE,
-                                   hovertemplate="%{y}: %{x:.4f}<extra></extra>"))
-            fig.update_layout(title=f"Topic {t['topic_id']} · {t['prevalence_pct']:.0f}% · "
-                                    f"rating {t['weighted_avg_rating']:.1f}",
-                              yaxis=dict(autorange="reversed"), xaxis=dict(showticklabels=False),
-                              margin=dict(l=10, r=10))
+            fig = hbars(d["weight"], d["term"], ACCENT, ".3f", label_space=0.3 if len(s) < 4 else 0.6,
+                        hovertemplate="%{y}: %{x:.4f}<extra></extra>")
+            fig.update_layout(title=f"Topic {t['topic_id']}")
             with col:
-                show(fig, height=360, key=f"topic_{version}_{cond}_{t['topic_id']}", icon="label")
-        with ui.card("topic_table", "Topic summary", "table_view"):
-            st.dataframe(s, hide_index=True, width="stretch")
+                show(fig, key=f"topic_{version}_{cond}_{t['topic_id']}", stretch=True,
+                     subtitle=f"{t['prevalence_pct']:.0f}% of text, rating {t['weighted_avg_rating']:.1f}")
+        with ui.card("topic_table", "Topic summary"):
+            table(s.drop(columns="condition"))
+        with st.expander("Notes"):
+            st.markdown(
+                "- The bars show each topic's ten most probable words. LDA does not name topics; the "
+                "words have to be interpreted.\n"
+                "- Share of text is the topic's average share over all reviews. The rating is weighted "
+                "by how much of each review belongs to the topic.")
     with t2:
         d = ksel[ksel["condition"] == cond]
         fig = go.Figure()
-        for i, (col, name) in enumerate([("heldout_log_perplexity", "Held-out (unseen 10%)"),
-                                         ("train_log_perplexity", "Training data")]):
+        for (color, dash), (col, name) in zip(LINES[::2], [("heldout_log_perplexity", "Held-out reviews"),
+                                                           ("train_log_perplexity", "Training reviews")]):
             fig.add_scatter(x=d["k"], y=d[col], mode="lines+markers", name=name,
-                            line=dict(color=CAT[i], width=2), marker=dict(size=9),
+                            line=dict(color=color, width=2, dash=dash), marker=dict(size=8),
                             hovertemplate="k=%{x}: %{y:.3f}<extra>" + name + "</extra>")
-        fig.update_layout(title=f"{cond}: log-perplexity by number of topics",
-                          xaxis=dict(tickvals=[3, 5, 7, 10], title="k"),
-                          yaxis_title="log-perplexity (lower is better)")
-        show(fig, ksel, height=360, key="ksel", icon="query_stats",
-             subtitle="Each condition's reviews were split 90/10; LDA was trained on 90% for "
-                      "k = 3, 5, 7, 10 and scored on the unseen 10%. Lower = better fit to new reviews.")
+        fig.update_layout(title="Log-perplexity by number of topics",
+                          xaxis=dict(tickvals=[3, 5, 7, 10], title=dict(text="Number of topics (k)", standoff=12)))
+        show(fig, ksel, key="ksel", subtitle="Lower is better")
+        with st.expander("Notes"):
+            st.markdown("Each condition's reviews were split 90/10. LDA was trained on 90% with k = 3, 5, 7 "
+                        "and 10, then scored on the unseen 10%.")
 
 
 # ===========================================================================
 # 4. Side effects
 # ===========================================================================
 def page_side_effects():
-    ui.hero("Side-effect intelligence", "Side-effect mentions in 128k distinct reviews",
-            "Dictionary of 23 categories with negation and improvement rules, validated by hand.",
-            "warning")
+    ui.page_header("Side effects", f"How often reviews mention each of {len(SIDE_EFFECTS)} side-effect categories.")
     res = need("side_effect_overall.csv", "side_effect_by_condition.csv", "side_effect_cooccurrence.csv")
     if not res:
         return
     overall, by_cond, cooc = res
-    st.caption("A mention means the review uses words from the category, e.g. 'gained 20 lbs'. "
-               "Negated phrases ('no nausea') and improvements ('cleared my acne') are not "
-               "counted, nor words that name the condition being treated ('anxiety' in an "
-               "Anxiety review). Mentions are not confirmed side effects.")
     cats = overall.sort_values("pct_of_reviews", ascending=False)["category"].tolist()
-    t1, t2, t3, t4 = st.tabs([":material/bar_chart: Frequency & rating impact",
-                              ":material/grid_on: By condition",
-                              ":material/hub: Co-occurrence",
-                              ":material/menu_book: Dictionary & validation"])
+    t1, t2, t3, t4 = st.tabs(["Frequency and rating", "By condition", "Co-occurrence",
+                              "Dictionary and validation"])
     with t1:
         left, right = st.columns(2)
-        o = overall.sort_values("pct_of_reviews")
         with left:
-            fig = go.Figure(go.Bar(x=o["pct_of_reviews"], y=o["category"], orientation="h",
-                                   marker_color=BLUE, customdata=o[["mentions", "removed_by_rules_pct"]],
-                                   hovertemplate="%{y}: %{x:.1f}% of reviews (%{customdata[0]:,})<br>"
-                                                 "negation/improvement rules removed "
-                                                 "%{customdata[1]}% of raw matches<extra></extra>"))
-            fig.update_layout(title="% of reviews mentioning each category", xaxis_ticksuffix="%")
-            show(fig, overall, height=640, key="se_overall", icon="percent")
+            o = overall.sort_values("pct_of_reviews", ascending=False)
+            fig = hbars(o["pct_of_reviews"], o["category"], ACCENT, ".1f",
+                        customdata=o[["mentions", "removed_by_rules_pct"]],
+                        hovertemplate="%{y}: %{x:.1f}% of reviews (%{customdata[0]:,})<br>"
+                                      "rules removed %{customdata[1]}% of raw matches<extra></extra>")
+            fig.update_layout(title="Share of reviews with a mention (%)")
+            show(fig, overall, height=600, key="se_overall", stretch=True)
         with right:
             g = overall.sort_values("rating_gap")
-            fig = go.Figure(go.Bar(
-                x=g["rating_gap"], y=g["category"], orientation="h",
-                marker_color=[RED if v < 0 else BLUE for v in g["rating_gap"]],
-                customdata=g[["avg_rating_with", "avg_rating_without"]],
-                hovertemplate="%{y}: %{x:+.2f}<br>with %{customdata[0]}, without %{customdata[1]}"
-                              "<extra></extra>"))
-            fig.update_layout(title="Rating difference: reviews with vs without the mention",
-                              xaxis_title="average rating difference")
-            show(fig, height=640, key="se_gap", icon="trending_down")
+            # bar direction already shows the sign, so one quiet colour is enough
+            fig = hbars(g["rating_gap"], g["category"], NEUTRAL, "+.2f", label_space=0.28,
+                        customdata=g[["avg_rating_with", "avg_rating_without"]],
+                        hovertemplate="%{y}: %{x:+.2f}<br>with %{customdata[0]}, without "
+                                      "%{customdata[1]}<extra></extra>")
+            fig.update_layout(title="Rating difference, with vs without the mention")
+            show(fig, g[["category", "avg_rating_with", "avg_rating_without", "rating_gap"]],
+                 height=600, key="se_gap", stretch=True)
     with t2:
         hm = by_cond.pivot(index="condition", columns="category", values="rate_pct").reindex(columns=cats)
         hm = hm.loc[by_cond.groupby("condition")["n_reviews"].first().sort_values(ascending=False).index]
         fig = go.Figure(go.Heatmap(
             z=hm.values, x=hm.columns, y=hm.index, colorscale=SEQ, xgap=2, ygap=2,
-            colorbar=dict(title="% of reviews"),
-            hovertemplate="%{y} · %{x}: %{z:.1f}% of reviews<extra></extra>"))
-        fig.update_layout(title="Mention rate by condition",
+            colorbar=dict(title="%"),
+            hovertemplate="%{y}, %{x}: %{z:.1f}% of reviews<extra></extra>"))
+        fig.update_layout(title="Share of reviews with a mention, by condition",
                           yaxis=dict(autorange="reversed"), xaxis=dict(tickangle=-40))
-        show(fig, by_cond, height=640, key="se_heat", icon="grid_on",
-             subtitle="Blank = the category is the condition itself, not counted.")
+        show(fig, by_cond, height=600, key="se_heat",
+             subtitle="Blank: the category is the condition itself and is not counted")
     with t3:
         c = cooc.copy()
         c["log2_lift"] = np.where((c["category_a"] != c["category_b"]) & (c["reviews"] >= 30),
@@ -464,53 +521,53 @@ def page_side_effects():
         fig = go.Figure(go.Heatmap(
             z=lift.values, x=cats, y=cats, colorscale=DIV, zmid=0, zmin=-lim, zmax=lim,
             customdata=np.dstack([raw.values, n.values]), xgap=2, ygap=2,
-            colorbar=dict(title="lift", tickvals=[-2, -1, 0, 1, 2],
+            colorbar=dict(title="Lift", tickvals=[-2, -1, 0, 1, 2],
                           ticktext=["0.25", "0.5", "1", "2", "4"]),
             hovertemplate="%{y} + %{x}<br>lift %{customdata[0]:.2f}, %{customdata[1]:,} reviews"
                           "<extra></extra>"))
-        fig.update_layout(title="Which side effects are mentioned together?",
+        fig.update_layout(title="Categories mentioned together",
                           yaxis=dict(autorange="reversed"), xaxis=dict(tickangle=-40))
         top_pairs = cooc[(cooc["category_a"] < cooc["category_b"]) & (cooc["reviews"] >= 100)] \
             .sort_values("lift", ascending=False)
-        show(fig, top_pairs, height=720, key="se_cooc", icon="hub",
-             subtitle="Lift = how much more often two categories appear in the same review than if "
-                      "they were independent (1 = independent; red = together more often). Only "
-                      "pairs with at least 30 reviews are coloured.")
+        show(fig, top_pairs, height=680, key="se_cooc",
+             subtitle="Blue: together more often than if independent. Red: less often")
     with t4:
-        with ui.card("se_dict", "The dictionary", "menu_book"):
-            d = load("side_effect_dictionary.csv")
-            if d is not None:
-                st.dataframe(d, hide_index=True, width="stretch")
-        with ui.card("se_samples", "Manual precision check", "fact_check",
-                     "Random matched sentences per category, labelled by hand to measure precision "
-                     "(NEG / IMP mark text hidden by the negation / improvement rules)."):
-            s = load("side_effect_samples.csv")
-            if s is not None:
-                st.dataframe(s, hide_index=True, width="stretch")
+        d = load("side_effect_dictionary.csv")
+        if d is not None:
+            with ui.card("se_dict", "Dictionary"):
+                table(d)
+        s = load("side_effect_samples.csv")
+        if s is not None:
+            with ui.card("se_samples", "Samples for the manual check",
+                         "NEG and IMP mark text hidden by the negation and improvement rules"):
+                table(s)
+    with st.expander("Notes"):
+        st.markdown(
+            "- A mention means the review uses words from the category, such as \"gained 20 lbs\". It is "
+            "not a confirmed side effect.\n"
+            "- Negated phrases (\"no nausea\") and improvements (\"cleared my acne\") are not counted, nor "
+            "are words that name the condition being treated.\n"
+            "- Lift is how much more often two categories appear in one review than if they were "
+            "independent (1 = independent). Pairs with fewer than 30 reviews are blank.\n"
+            "- Precision was checked by hand on random matched sentences from every category.")
 
 
 # ===========================================================================
 # 5. Drug comparison
 # ===========================================================================
 def page_drugs():
-    ui.hero("Drug comparison & risk", "Comparing drugs for the same condition",
-            "Average rating with 95% confidence intervals, side-effect mentions and brand/generic "
-            "grouping.", "medication")
+    ui.page_header("Drug comparison", "Ratings and side-effect mentions for drugs that treat the same condition.")
     res = need("drug_comparison.csv", "condition_summary.csv", "drug_product_groups.csv")
     if not res:
         return
     dc, cs, groups = res
-    with ui.card("dc_controls"):
-        c1, c2, c3 = st.columns([3, 2, 2])
-        cond = c1.selectbox("Condition", cs["condition"].tolist(), key="dc_cond")
-        n_max = int(dc.loc[dc["condition"] == cond, "n_reviews"].max())
-        min_n = c3.slider("Minimum reviews per drug", 30, max(30, min(n_max, 500)), 30, step=10,
-                          key="dc_min")
-        with c2:
-            st.write("")
-            all_listings = st.toggle("Brand & generic separately", value=False,
-                                     help="Drugs.com lists one review under both the brand and the "
-                                          "generic name; by default each product is shown once.")
+    c1, c2, c3 = st.columns(3, vertical_alignment="bottom")
+    cond = c1.selectbox("Condition", cs["condition"].tolist(), key="dc_cond")
+    n_max = int(dc.loc[dc["condition"] == cond, "n_reviews"].max())
+    min_n = c2.slider("Minimum reviews per drug", 30, max(30, min(n_max, 500)), 30, step=10, key="dc_min")
+    all_listings = c3.toggle("List brand and generic separately", value=False,
+                             help="Drugs.com lists one review under both the brand and the "
+                                  "generic name; by default each product is shown once.")
     d = dc[(dc["condition"] == cond) & (dc["n_reviews"] >= min_n)]
     if not all_listings:
         d = d[d["is_representative"]]
@@ -518,17 +575,15 @@ def page_drugs():
     row = cs[cs["condition"] == cond].iloc[0]
     avg = row["condition_avg_rating"]
     ui.kpi_row([
-        ui.kpi_card("Drugs compared", len(d), "blue", "medication"),
-        ui.kpi_card("Reviews (condition)", f"{int(row['condition_reviews']):,}", "sky", "forum"),
-        ui.kpi_card("Average rating (condition)", f"{avg:.2f}", "emerald", "star"),
-        ui.kpi_card("Reviews mentioning a side effect", pct(row["condition_side_effect_pct"]), "red",
-                    "warning"),
+        ("Drugs compared", len(d)),
+        ("Condition reviews", f"{int(row['condition_reviews']):,}"),
+        ("Average rating", f"{avg:.2f}", "of 10"),
+        ("Side-effect mentions", f"{row['condition_side_effect_pct']:.1f}%", "of reviews"),
     ])
 
-    t1, t2, t3, t4 = st.tabs([":material/linear_scale: 95% CI forest plot",
-                              ":material/scatter_plot: Effectiveness vs risk",
-                              ":material/grid_on: Side-effect profile",
-                              ":material/table_view: Data table"])
+    t1, t2, t3, t4 = st.tabs(["Ratings", "Rating vs side effects", "Side-effect profile", "Table"])
+    names = {"higher": "Above average", "no clear difference": "No clear difference",
+             "lower": "Below average"}
     with t1:
         fig = go.Figure()
         for label, color in VS_COLORS.items():
@@ -536,23 +591,20 @@ def page_drugs():
             if x.empty:
                 continue
             fig.add_scatter(
-                x=x["avg_rating"], y=x["drugName"], mode="markers", name=f"{label} than average"
-                if label != "no clear difference" else label,
-                marker=dict(size=10, color=color, line=dict(color="#ffffff", width=2)),
+                x=x["avg_rating"], y=x["drugName"], mode="markers", name=names[label],
+                marker=dict(size=9, color=color),
                 error_x=dict(type="data", symmetric=False, array=x["ci_high"] - x["avg_rating"],
-                             arrayminus=x["avg_rating"] - x["ci_low"], color=color, thickness=2, width=0),
+                             arrayminus=x["avg_rating"] - x["ci_low"], color=color, thickness=1.5, width=0),
                 customdata=x[["ci_low", "ci_high", "n_reviews", "pct_positive"]],
-                hovertemplate="%{y}<br>avg %{x:.2f} (95% CI %{customdata[0]:.2f}–%{customdata[1]:.2f})"
+                hovertemplate="%{y}<br>average %{x:.2f} (95% CI %{customdata[0]:.2f}–%{customdata[1]:.2f})"
                               "<br>%{customdata[2]:,} reviews, %{customdata[3]:.0f}% positive"
                               "<extra></extra>")
-        fig.add_vline(x=avg, line=dict(color=INK2, width=1.5),
-                      annotation_text=f"condition average {avg:.2f}", annotation_font_color=INK2)
-        fig.update_layout(title=f"{cond}: average rating with 95% confidence interval",
-                          xaxis=dict(range=[1, 10.2], title="Average rating (1–10)"),
+        fig.add_vline(x=avg, line=dict(color=INK2, width=1, dash="dot"), layer="below")
+        fig.update_layout(title="Average rating with 95% confidence interval",
+                          xaxis=dict(range=[1, 10.2], dtick=1),
                           yaxis=dict(categoryorder="array", categoryarray=d["drugName"].tolist()))
-        show(fig, height=max(320, 32 * len(d) + 160), key="ci", icon="linear_scale",
-             subtitle="A drug is 'higher' or 'lower' only if its whole interval is above or below the "
-                      "condition average. With many drugs, a few such differences appear by chance.")
+        show(fig, height=max(PAIR, 28 * len(d) + 80), key="ci",
+             subtitle=f"Dotted line: {cond} average, {avg:.2f}")
     with t2:
         se_avg = row["condition_side_effect_pct"]
         fig = go.Figure()
@@ -561,27 +613,21 @@ def page_drugs():
             if x.empty:
                 continue
             fig.add_scatter(
-                x=x["side_effect_pct"], y=x["avg_rating"], mode="markers", name=label,
-                marker=dict(size=np.clip(np.sqrt(x["n_reviews"]) * 1.2, 9, 60), color=color,
-                            opacity=0.85, line=dict(color="#ffffff", width=2)),
+                x=x["side_effect_pct"], y=x["avg_rating"], mode="markers", name=names[label],
+                marker=dict(size=np.clip(np.sqrt(x["n_reviews"]) * 0.9, 8, 44), color=color,
+                            opacity=0.75, line=dict(color="#ffffff", width=1.5)),
                 text=x["drugName"], customdata=x[["n_reviews", "top_side_effect"]],
                 hovertemplate="%{text}<br>rating %{y:.2f}, side-effect mentions %{x:.0f}%"
-                              "<br>%{customdata[0]:,} reviews · most mentioned: %{customdata[1]}"
+                              "<br>%{customdata[0]:,} reviews, most mentioned: %{customdata[1]}"
                               "<extra></extra>")
-        fig.add_hline(y=avg, line=dict(color=AXIS, width=1))
-        fig.add_vline(x=se_avg, line=dict(color=AXIS, width=1))
-        for xa, ya, txt in [(0.01, 0.99, "higher rating · fewer mentions"),
-                            (0.99, 0.99, "higher rating · more mentions"),
-                            (0.01, 0.01, "lower rating · fewer mentions"),
-                            (0.99, 0.01, "lower rating · more mentions")]:
-            fig.add_annotation(x=xa, y=ya, xref="paper", yref="paper", text=txt, showarrow=False,
-                               xanchor="left" if xa < 0.5 else "right",
-                               yanchor="top" if ya > 0.5 else "bottom", font=dict(color=INK2, size=11))
-        fig.update_layout(title="Rating vs side-effect mentions",
-                          xaxis=dict(title="% of reviews mentioning a side effect", ticksuffix="%"),
+        fig.add_hline(y=avg, line=dict(color=INK2, width=1, dash="dot"), layer="below")
+        fig.add_vline(x=se_avg, line=dict(color=INK2, width=1, dash="dot"), layer="below")
+        fig.update_layout(title="Average rating vs side-effect mentions",
+                          xaxis=dict(title=dict(text="Reviews mentioning a side effect", standoff=12),
+                                     ticksuffix="%"),
                           yaxis=dict(title="Average rating"))
-        show(fig, height=540, key="quad", icon="scatter_plot",
-             subtitle="Bubble size = number of reviews. Lines = condition averages.")
+        show(fig, height=480, key="quad",
+             subtitle="Bubble size: number of reviews. Dotted lines: condition averages")
     with t3:
         se = load("side_effect_by_drug.csv")
         if se is not None:
@@ -592,60 +638,69 @@ def page_drugs():
             p = p[p.mean().sort_values(ascending=False).index]
             fig = go.Figure(go.Heatmap(
                 z=p.values, x=p.columns, y=p.index, colorscale=SEQ, xgap=2, ygap=2,
-                colorbar=dict(title="% of reviews"),
-                hovertemplate="%{y} · %{x}: %{z:.1f}%<extra></extra>"))
-            fig.update_layout(title=f"{cond}: side-effect profile per drug (% of the drug's reviews)",
-                              xaxis=dict(tickangle=-40))
-            show(fig, height=max(360, 28 * len(p) + 220), key="profile", icon="grid_on")
+                colorbar=dict(title="%"),
+                hovertemplate="%{y}, %{x}: %{z:.1f}%<extra></extra>"))
+            fig.update_layout(title="Share of each drug's reviews with a mention",
+                              xaxis=dict(tickangle=-40), yaxis=dict(autorange="reversed"))
+            show(fig, height=max(360, 26 * len(p) + 180), key="profile",
+                 subtitle="Drugs ordered by average rating, highest first")
     with t4:
-        table = d.sort_values("avg_rating", ascending=False)
-        with ui.card("dc_table", f"{cond}: all compared drugs", "table_view"):
-            st.dataframe(table, hide_index=True, width="stretch")
-            st.download_button("Download this table (CSV)", table.to_csv(index=False).encode("utf-8"),
+        ranked = d.sort_values("avg_rating", ascending=False)
+        with ui.card("dc_table", "Compared drugs"):
+            table(ranked.drop(columns=["condition", "product_group", "is_representative"]))
+            st.download_button("Download CSV", ranked.to_csv(index=False).encode("utf-8"),
                                file_name=f"drug_comparison_{cond.replace(' ', '_')}.csv",
-                               mime="text/csv", type="primary", icon=":material/download:")
+                               mime="text/csv", type="primary")
         g = groups[groups["condition"] == cond]
         if not g.empty:
-            with st.expander(f"Brand / generic listings merged for {cond} ({len(g)} pairs)",
-                             icon=":material/merge:"):
-                st.dataframe(g, hide_index=True, width="stretch")
+            with st.expander(f"Merged brand and generic listings ({len(g)} pairs)"):
+                table(g)
+    with st.expander("Notes"):
+        st.markdown(
+            "- A drug is above or below average only if its whole confidence interval lies on that side "
+            "of the condition average. With many drugs, a few such differences appear by chance.\n"
+            "- Ratings are patient opinions. They do not show that one drug works better than another.\n"
+            "- Condition averages use all reviews of the condition, including drugs filtered out here.")
 
 
 # ===========================================================================
 # 6. Trends
 # ===========================================================================
+def trend_lines(data, column, chosen, measure, title):
+    """One line per chosen item: steel blue, navy, light steel and slate, told apart by dashes too."""
+    fig = go.Figure()
+    for (color, dash), name in zip(LINES, chosen):
+        x = data[data[column] == name]
+        fig.add_scatter(x=x["year"], y=x[measure], mode="lines+markers", name=name,
+                        line=dict(color=color, width=2, dash=dash), marker=dict(size=6),
+                        customdata=x["n_reviews"],
+                        hovertemplate="%{x}: %{y}<br>%{customdata:,} reviews<extra>" + name + "</extra>")
+    fig.update_layout(title=title, xaxis=dict(dtick=1))
+    return fig
+
+
 def page_trends():
-    ui.hero("Temporal trends (2008–17)", "How reviews changed over ten years",
-            "Ratings, side-effect mentions and review length by year, overall and per condition "
-            "or drug.", "trending_up")
+    ui.page_header("Trends", "Ratings, side-effect mentions and review length by year.")
     res = need("trends_overall_year.csv", "trends_condition_year.csv", "trends_drug_year.csv")
     if not res:
         return
     ty, tc, td = res
-    st.caption("Each review text counted once per condition. Years with fewer than 10 reviews "
-               "are left out. Reviews got longer over time, and longer reviews mention more side "
-               "effects, so a rising side-effect share is not proof that drugs got worse.")
-    cols = st.columns(3)
-    for col, (m, title, color, ic) in zip(cols, [
-            ("avg_rating", "Average rating", BLUE, "star"),
-            ("side_effect_pct", "% mentioning a side effect", ORANGE, "warning"),
-            ("avg_words_per_review", "Words per review", CAT[2], "notes")]):
+    for col, (m, title) in zip(st.columns(3), [("avg_rating", "Average rating"),
+                                               ("side_effect_pct", "Side-effect mentions (%)"),
+                                               ("avg_words_per_review", "Words per review")]):
         fig = go.Figure(go.Scatter(x=ty["year"], y=ty[m], mode="lines+markers",
-                                   line=dict(color=color, width=2), marker=dict(size=8),
+                                   line=dict(color=ACCENT, width=2), marker=dict(size=6),
                                    customdata=ty["n_reviews"],
                                    hovertemplate="%{x}: %{y}<br>%{customdata:,} reviews<extra></extra>"))
-        fig.update_layout(title=title, xaxis=dict(dtick=2))
+        fig.update_layout(title=title, xaxis=dict(dtick=3))
         with col:
-            show(fig, height=260, key=f"trend_{m}", icon=ic)
-    with st.expander("Show data", icon=":material/table_view:"):
-        st.dataframe(ty, hide_index=True, width="stretch")
+            show(fig, ty[["year", "n_reviews", m]], height=220, key=f"trend_{m}", stretch=True)
 
-    metrics = {"avg_rating": "Average rating", "pct_positive": "% positive",
-               "side_effect_pct": "% mentioning a side effect",
+    metrics = {"avg_rating": "Average rating", "pct_positive": "Positive reviews (%)",
+               "side_effect_pct": "Side-effect mentions (%)",
                "avg_words_per_review": "Words per review", "n_reviews": "Reviews"}
     top8 = tc.groupby("condition")["n_reviews"].sum().sort_values(ascending=False).head(8).index.tolist()
-    color_of = {c: CAT[i] for i, c in enumerate(top8)}   # colour follows the condition
-    t1, t2 = st.tabs([":material/stethoscope: By condition", ":material/medication: By drug"])
+    t1, t2 = st.tabs(["By condition", "By drug"])
     with t1:
         with ui.card("trend_cond_card"):
             c1, c2 = st.columns([3, 2])
@@ -653,186 +708,175 @@ def page_trends():
                                     key="trend_conds")
             m = c2.selectbox("Measure", list(metrics), format_func=metrics.get, key="trend_metric")
             if not chosen:
-                st.info("Choose at least one condition to draw the trend.", icon=":material/info:")
+                ui.note("Choose at least one condition.")
             else:
-                fig = go.Figure()
-                for cnd in chosen:
-                    x = tc[tc["condition"] == cnd]
-                    fig.add_scatter(x=x["year"], y=x[m], mode="lines+markers", name=cnd,
-                                    line=dict(color=color_of[cnd], width=2), marker=dict(size=8),
-                                    customdata=x["n_reviews"],
-                                    hovertemplate="%{x}: %{y}<br>%{customdata:,} reviews<extra>"
-                                                  + cnd + "</extra>")
-                fig.update_layout(title=f"{metrics[m]} by year", xaxis=dict(dtick=1))
-                show(fig, tc[tc["condition"].isin(chosen)], height=380, key="trend_cond",
-                     icon="show_chart", card=False)
+                show(trend_lines(tc, "condition", chosen, m, f"{metrics[m]} by year"),
+                     tc[tc["condition"].isin(chosen)], key="trend_cond", card=False)
     with t2:
         dcmp = load("drug_comparison.csv")
         with ui.card("trend_drug_card"):
             c1, c2, c3 = st.columns([2, 3, 2])
-            cnd = c1.selectbox("Drugs of condition", top8, key="trend_drug_cond")
+            cnd = c1.selectbox("Condition", top8, key="trend_drug_cond")
             reps = dcmp[(dcmp["condition"] == cnd) & dcmp["is_representative"]] \
                 .sort_values("n_reviews", ascending=False)["drugName"].head(8).tolist() \
                 if dcmp is not None else []
-            drug_color = {dname: CAT[i] for i, dname in enumerate(reps)}
-            drugs = c2.multiselect("Drugs (8 most-reviewed products, up to 4)", reps, default=reps[:3],
+            drugs = c2.multiselect("Drugs (up to 4)", reps, default=reps[:3],
                                    max_selections=4, key=f"trend_drugs_{cnd}")
             md = c3.selectbox("Measure", list(metrics), format_func=metrics.get,
                               key="trend_drug_metric")
             if not drugs:
-                st.info("Choose at least one drug to draw the trend.", icon=":material/info:")
+                ui.note("Choose at least one drug.")
             else:
-                fig = go.Figure()
-                for dname in drugs:
-                    x = td[(td["condition"] == cnd) & (td["drugName"] == dname)]
-                    fig.add_scatter(x=x["year"], y=x[md], mode="lines+markers", name=dname,
-                                    line=dict(color=drug_color[dname], width=2), marker=dict(size=8),
-                                    customdata=x["n_reviews"],
-                                    hovertemplate="%{x}: %{y}<br>%{customdata:,} reviews<extra>"
-                                                  + dname + "</extra>")
-                fig.update_layout(title=f"{cnd}: {metrics[md].lower()} by year", xaxis=dict(dtick=1))
-                show(fig, td[(td["condition"] == cnd) & td["drugName"].isin(drugs)], height=380,
-                     key="trend_drug", icon="show_chart", card=False)
+                x = td[(td["condition"] == cnd) & td["drugName"].isin(drugs)]
+                show(trend_lines(x, "drugName", drugs, md, f"{metrics[md]} by year"), x,
+                     key="trend_drug", card=False)
+    with st.expander("Notes"):
+        st.markdown(
+            "- Each review text is counted once per condition. Years with fewer than 10 reviews are left "
+            "out. The drug list holds the eight most-reviewed products of the condition.\n"
+            "- Reviews got longer over time, and longer reviews mention more side effects. A rising share "
+            "of mentions does not show that drugs got worse.\n"
+            "- Vertical axes do not start at zero.")
 
 
 # ===========================================================================
-# 7. Live analyzer
+# 7. Review analyzer
 # ===========================================================================
 EXAMPLES = {
-    "Write your own": "",
-    "Mixed example": "I have been on this pill for 3 months. My acne cleared up but I gained "
-                     "15 pounds and my mood swings are terrible. Not sure I will stay on it.",
-    "Positive example": "This medicine changed my life. No side effects at all, I finally sleep "
-                        "through the night and feel like myself again.",
-    "Negative example": "Worst experience ever. Severe nausea and headaches from the first day, "
-                        "and it did nothing for my pain. Would not recommend.",
+    "Blank": "",
+    "Mixed": "I have been on this pill for 3 months. My acne cleared up but I gained "
+             "15 pounds and my mood swings are terrible. Not sure I will stay on it.",
+    "Positive": "This medicine changed my life. No side effects at all, I finally sleep "
+                "through the night and feel like myself again.",
+    "Negative": "Worst experience ever. Severe nausea and headaches from the first day, "
+                "and it did nothing for my pain. Would not recommend.",
 }
 
 
 def page_live():
-    ui.hero("Live review analyzer", "Score a review in real time",
-            "The exported Spark model scores any text instantly in plain Python: sentiment, rating, "
-            "the words behind it and side-effect mentions.", "bolt")
-    st.warning("For demonstration only. The model learnt patterns from past reviews; it does not "
-               "know anything about the drug or the patient and must not be used for medical "
-               "decisions. Text you type is processed in memory and not stored.",
-               icon=":material/health_and_safety:")
+    ui.page_header("Review analyzer",
+                   "Scores one review with the binary model. For demonstration only, not for medical decisions.")
     model = live_model()
     if model is None:
-        st.info("Live model files not found - run step 06 (`python run_all.py --only 06`).")
+        ui.note("Live model files not found. Run step 06: python run_all.py --only 06")
         return
     conds_list = load("eda_top_conditions.csv")
-    left, right = st.columns([5, 6], gap="medium")
-    with left:
-        with ui.card("live_input", "Review input", "edit_note",
-                     "Pick a preset or write your own review."):
-            ex = st.pills("Start from", list(EXAMPLES), selection_mode="single",
-                          default="Write your own", key="live_example") or "Write your own"
-            cond = st.selectbox("Condition (optional, used for side-effect rules)",
-                                ["(not specified)"] + (conds_list["condition"].head(50).tolist()
-                                                       if conds_list is not None else []),
-                                key="live_cond")
-            text = st.text_area("Review text", value=EXAMPLES[ex], height=220,
-                                key=f"live_text_{ex}",
-                                placeholder="e.g. It helped my pain but I get headaches every morning…",
-                                help="Press Ctrl+Enter (or click outside the box) to analyse.")
-    with right:
-        with ui.card("live_output", "Live sentiment diagnosis", "monitor_heart"):
-            if not text.strip():
-                ui.empty_state("Type or pick a review on the left to see the diagnosis.")
-            else:
-                r = model.predict(text)
-                se_found = find_side_effects(text, None if cond == "(not specified)" else cond)
-                meta = model.meta
-                ui.diagnosis_card(r["label"], r["p_positive"], r["rating"], meta["mixed_band"])
-                if r["known_terms"] < 3:
-                    st.warning(f"Only {r['known_terms']} word(s) of this text carry weight in the "
-                               "model, so the prediction is mostly the model's default and not "
-                               "reliable.", icon=":material/error:")
-                ui.section_label("Side-effect mentions found")
-                if se_found:
-                    ui.side_effect_pills(se_found)
-                else:
-                    st.caption("None found (negated phrases like 'no nausea' are ignored).")
-                top = r["contributions"][:12]
-                if top:
-                    ui.section_label("Words that moved the prediction")
-                    st.caption("Blue = towards positive, red = towards negative.")
-                    t = pd.DataFrame(top, columns=["term", "effect"]).iloc[::-1]
-                    fig = go.Figure(go.Bar(
-                        x=t["effect"], y=t["term"], orientation="h",
-                        marker_color=[BLUE if v > 0 else RED for v in t["effect"]],
-                        hovertemplate="%{y}: %{x:+.3f}<extra></extra>"))
-                    fig.update_layout(xaxis_title="effect on log-odds")
-                    show(fig, height=max(260, 28 * len(t) + 100), key="live_words", card=False)
-                low, high = meta["mixed_band"]
-                st.caption(f"Binary model test accuracy {meta['test_binary_accuracy']:.3f}, ROC-AUC "
-                           f"{meta['test_binary_roc_auc']:.3f}. P(positive) between {low} and {high} "
-                           "is shown as UNCERTAIN (Mixed / neutral): the model is unsure.")
-
-
-# ===========================================================================
-# 8. Methodology & ethics
-# ===========================================================================
-def page_about():
-    ui.hero("Methodology & ethics", "How the results were made, and their limits",
-            "Pipeline, privacy and the ethical and validity limits of patient-review analytics.",
-            "shield")
+    meta = model.meta
+    result = None
     left, right = st.columns(2)
     with left:
-        with ui.card("about_pipeline", "Pipeline (Apache Spark 3.5)", "account_tree"):
-            st.markdown(
-                "Raw CSVs (HDFS) → cleaning and Parquet → leakage check → TF-IDF features and "
-                "MLlib classifiers (tuned on validation data) → LDA topics per condition (k chosen "
-                "on held-out data) → dictionary side-effect extraction → drug comparison with 95% "
-                "confidence intervals → this dashboard.")
-        with ui.card("about_privacy", "Privacy", "lock"):
-            st.markdown(
-                "- The reviews are public and contain no names, but they describe health, sex, "
-                "mental health and drug use, which is sensitive information. Free text can still "
-                "identify a person (rare conditions, places, dates, family details).\n"
-                "- We use the data only in aggregate, show only short excerpts, and do not try to "
-                "link reviews to people.\n"
-                "- Text typed in the live analyzer is not saved.")
-        with ui.card("about_advice", "Not medical advice", "medical_information"):
-            st.markdown("Choosing or changing a medicine is a decision for a patient and a clinician.")
+        with ui.card("live_input", "Review", height="stretch"):
+            ex = st.segmented_control("Example", list(EXAMPLES), selection_mode="single",
+                                      default="Blank", key="live_example") or "Blank"
+            cond = st.selectbox("Condition (optional)",
+                                ["Not specified"] + (conds_list["condition"].head(50).tolist()
+                                                     if conds_list is not None else []),
+                                key="live_cond")
+            text = st.text_area("Text", value=EXAMPLES[ex], height=150, key=f"live_text_{ex}",
+                                placeholder="It helped my pain but I get headaches every morning.")
     with right:
-        with ui.card("about_limits", "Ethical and validity limits", "balance"):
-            st.markdown(
-                "- *Self-selection:* people with very good or very bad experiences are more likely "
-                "to write a review. Ratings measure satisfaction, not how well a drug works. For "
-                "example, opioids and sedatives get some of the highest ratings.\n"
-                "- *No clinical context:* dose, other medicines, diagnosis and duration are unknown "
-                "or unverified.\n"
-                "- *Duplicates:* the same review is listed under brand and generic names. We "
-                "de-duplicated it for modelling and grouped the listings for drug comparison.\n"
-                "- *Dictionary limits:* the side-effect extraction misses unusual wording and cannot "
-                "always tell a past symptom from a new side effect. Precision was checked by hand "
-                "on random samples.\n"
-                "- *Model limits:* the model can be wrong, especially for mixed (5–6) reviews, "
-                "sarcasm and very short texts.\n"
-                "- *Many comparisons:* with hundreds of drugs, some \"higher than average\" results "
-                "will appear by chance.")
+        with ui.card("live_output", "Result", height="stretch"):
+            if not text.strip():
+                ui.note("Enter a review or choose an example. The result appears here.")
+            else:
+                result = model.predict(text)
+                se_found = find_side_effects(text, None if cond == "Not specified" else cond)
+                ui.result_summary(result["label"], result["p_positive"], result["rating"], meta["mixed_band"])
+                if result["known_terms"] < 3:
+                    ui.note(f"Only {result['known_terms']} word(s) of this text carry weight in the model, "
+                            "so this result is not reliable.")
+                ui.section_label("Side-effect mentions")
+                if se_found:
+                    ui.side_effect_tags(se_found)
+                else:
+                    ui.note("None found")
+    top = result["contributions"][:12] if result else []
+    if top:
+        t = pd.DataFrame(top, columns=["term", "effect"])
+        fig = hbars(t["effect"], t["term"], [GREEN if v > 0 else RED for v in t["effect"]], "+.3f",
+                    hovertemplate="%{y}: %{x:+.3f}<extra></extra>")
+        fig.update_layout(title="Words with the largest effect")
+        show(fig, t, height=max(160, 26 * len(t) + 24), key="live_words",
+             subtitle="Effect on the log-odds. Green: towards positive. Red: towards negative")
+    low, high = meta["mixed_band"]
+    with st.expander("Notes"):
+        st.markdown(
+            f"- The model has a test accuracy of {meta['test_binary_accuracy']:.3f} and a ROC AUC of "
+            f"{meta['test_binary_roc_auc']:.3f}. A positive probability between {low} and {high} is shown "
+            "as uncertain.\n"
+            "- It learnt patterns from past reviews and knows nothing about the drug or the patient.\n"
+            "- Negated phrases such as \"no nausea\" are not counted as side-effect mentions. The "
+            "condition is used only by these rules.\n"
+            "- Text typed here is processed in memory and not stored.")
+
+
+# ===========================================================================
+# 8. Methodology
+# ===========================================================================
+METHODOLOGY = """
+### Pipeline
+
+The pipeline runs on Apache Spark 3.5.
+
+1. Load the raw CSV files from HDFS, clean them and write Parquet.
+2. Check for review texts that appear in both the training and the test data, and remove them.
+3. Train MLlib classifiers on TF-IDF features, tuned on validation data.
+4. Fit LDA topics per condition, with k chosen on held-out data.
+5. Extract side-effect mentions with a dictionary.
+6. Compare drugs within a condition using 95% confidence intervals.
+
+### Limits
+
+- **Self-selection.** People with very good or very bad experiences are more likely to write a review.
+  Ratings measure satisfaction, not how well a drug works. Opioids and sedatives, for example, get some
+  of the highest ratings.
+- **No clinical context.** Dose, other medicines, diagnosis and duration are unknown or unverified.
+- **Duplicates.** The same review is listed under brand and generic names. It was de-duplicated for
+  modelling, and the listings were grouped for drug comparison.
+- **Dictionary.** The extraction misses unusual wording and cannot always tell a past symptom from a new
+  side effect. Precision was checked by hand on random samples.
+- **Models.** Predictions can be wrong, especially for mixed reviews (5–6), sarcasm and very short texts.
+- **Many comparisons.** With hundreds of drugs, some above-average results will appear by chance.
+
+### Privacy
+
+- The reviews are public and contain no names, but they describe health, sex, mental health and drug use.
+  Free text can still identify a person through rare conditions, places, dates or family details.
+- The data is used in aggregate, only short excerpts are shown, and no attempt is made to link reviews to
+  people.
+- Text typed in the review analyzer is not saved.
+
+### Not medical advice
+
+Choosing or changing a medicine is a decision for a patient and a clinician.
+"""
+
+
+def page_about():
+    ui.page_header("Methodology", "How the results were produced and what they cannot show.")
+    with st.container(key="prose"):
+        st.markdown(METHODOLOGY)
 
 
 # ===========================================================================
 # Sidebar navigation
 # ===========================================================================
 PAGES = {
-    "Executive Overview": ("dashboard", page_overview),
-    "ML Model Benchmarks": ("psychology", page_models),
-    "Condition Topics (LDA)": ("topic", page_topics),
-    "Side-Effect Intelligence": ("warning", page_side_effects),
-    "Drug Comparison & Risk": ("medication", page_drugs),
-    "Temporal Trends (2008–17)": ("trending_up", page_trends),
-    "Live Review Analyzer": ("bolt", page_live),
-    "Methodology & Ethics": ("shield", page_about),
+    "Overview": page_overview,
+    "Models": page_models,
+    "Topics": page_topics,
+    "Side effects": page_side_effects,
+    "Drug comparison": page_drugs,
+    "Trends": page_trends,
+    "Review analyzer": page_live,
+    "Methodology": page_about,
 }
 
 with st.sidebar:
     ui.sidebar_brand()
-    page = st.radio("Navigation", list(PAGES), key="nav", label_visibility="collapsed",
-                    format_func=lambda p: f":material/{PAGES[p][0]}: {p}")
+    page = st.radio("Navigation", list(PAGES), key="nav", label_visibility="collapsed")
     ui.sidebar_footer()
 
-PAGES[page][1]()
+# One keyed container per page: a new key is a new element, so its fade-in plays on a page change.
+with st.container(key="page_" + page.lower().replace(" ", "_")):
+    PAGES[page]()

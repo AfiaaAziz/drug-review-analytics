@@ -114,11 +114,9 @@ streamlit run app/dashboard.py   # run from the project root, so .streamlit/conf
 ```
 
 The dashboard reads only `outputs/` (result CSVs and the exported live model), so it
-starts without Spark or Java. It has eight pages in the sidebar: Executive Overview,
-ML Model Benchmarks, Condition Topics (LDA), Side-Effect Intelligence, Drug Comparison
-& Risk, Temporal Trends (2008–17), Live Review Analyzer, and Methodology & Ethics.
-`app/ui_components.py` holds the styling (cards, KPI tiles, sidebar). Icons are Google
-Material Symbols, which ship with Streamlit, so they work offline; the Inter font is
+starts without Spark or Java. It has eight pages in the sidebar: Overview, Models, Topics,
+Side effects, Drug comparison, Trends, Review analyzer and Methodology.
+`app/ui_components.py` holds the styling (cards, KPI tiles, sidebar). The Inter font is
 loaded from Google Fonts and falls back to the system font without internet.
 
 **Hosted version:** the same dashboard runs on Streamlit Community Cloud at
@@ -127,8 +125,7 @@ loaded from Google Fonts and falls back to the system font without internet.
 plotly), not PySpark: the hosted app shows the committed result tables in `outputs/`, and the
 Spark pipeline itself runs on the Ubuntu VM.
 
-Screenshots of every page and a black-box test report (94 checks, all passed) are in
-[`dashboard_screenshots/`](dashboard_screenshots/README.md).
+Screenshots of every page are in [`dashboard_screenshots_new/`](dashboard_screenshots_new/).
 
 ### Manual validation of the side-effect extraction
 
@@ -189,6 +186,6 @@ src/                     pipeline steps and shared modules (config.py, ml_common
 app/                     Streamlit dashboard (dashboard.py) and its UI components
 .streamlit/config.toml   dashboard theme
 outputs/                 result tables (CSV) used by the report and the dashboard
-dashboard_screenshots/   screenshots of every page + black-box test report
+dashboard_screenshots_new/  screenshots of every dashboard page
 data/, models/           created by the pipeline (not in git)
 ```
