@@ -59,7 +59,7 @@ CSS = f"""
 /* the element that carries this stylesheet must not take up a row */
 [data-testid="stElementContainer"]:has(style) {{ display: none; }}
 /* Streamlit pulls markdown up by 1rem; our own blocks must keep their spacing */
-[data-testid="stMarkdownContainer"]:has(> .page-title, > .kpi-grid, > .result, > .gauge, > .tags, > .note) {{
+[data-testid="stMarkdownContainer"]:has(> .page-title, > .kpi-grid, > .result, > .gauge, > .tags, > .note, > .verdict, > .versus) {{
   margin-bottom: 0;
 }}
 [data-testid="stMarkdownContainer"]:has(> .card-title, > .section-label) {{ margin-bottom: -8px; }}
@@ -188,6 +188,17 @@ section[data-testid="stSidebar"] [data-testid="stRadioOption"][data-selected="tr
 .pill-positive {{ background: #F0FAF5; color: {POSITIVE}; }}
 .pill-negative {{ background: #FDF2F2; color: {NEGATIVE}; }}
 .pill-uncertain {{ background: #F1F5F9; color: {NEUTRAL}; }}
+.pill-flag {{ background: {SECONDARY}; color: #FFFFFF; }}
+.verdict {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }}
+.verdict .pill {{ margin-top: 0; white-space: nowrap; }}
+.verdict .note {{ flex: 1 1 260px; }}
+/* ---------- two drugs side by side ---------- */
+.versus {{ width: 100%; border-collapse: collapse; font-size: 13px; color: {INK}; font-variant-numeric: tabular-nums; }}
+.versus th, .versus td {{ border: none; border-bottom: 1px solid {BORDER}; padding: 10px 8px; text-align: right; vertical-align: top; }}
+.versus th:first-child, .versus td:first-child {{ text-align: left; padding-left: 0; color: {MUTED}; font-weight: 500; }}
+.versus thead th {{ font-weight: 600; color: {INK}; }}
+.versus tbody tr:last-child td {{ border-bottom: none; }}
+.versus small {{ display: block; font-size: 12px; color: {MUTED}; }}
 .gauge {{ position: relative; height: 6px; border-radius: 3px; background: {BORDER}; margin-top: 8px; }}
 .gauge-band {{ position: absolute; top: 0; bottom: 0; background: {NEUTRAL}; }}
 .gauge-marker {{
@@ -306,6 +317,34 @@ def result_summary(label, p_positive, rating, band):
         f'<div class="gauge-marker" style="left:{p_positive * 100:.1f}%"></div></div>'
         f'<div class="gauge-scale"><span>Negative</span><span>Uncertain {low:.2f}–{high:.2f}</span>'
         '<span>Positive</span></div>')
+
+
+def verdict(label, text, flag=False):
+    """A short conclusion as a pill, then one sentence. flag=True makes the pill stand out."""
+    _html(f'<div class="verdict"><span class="pill pill-{"flag" if flag else "uncertain"}">{html.escape(label)}</span>'
+          f'<div class="note">{html.escape(text)}</div></div>')
+
+
+def rating_scale(given, predicted, error):
+    """1-10 scale: the band is the predicted rating +/- the typical error, the mark is the given rating."""
+    def pos(r):
+        return (min(10.0, max(1.0, r)) - 1) / 9 * 100
+    low, high = pos(predicted - error), pos(predicted + error)
+    _html(
+        '<div class="gauge">'
+        f'<div class="gauge-band" style="left:{low:.1f}%;width:{high - low:.1f}%"></div>'
+        f'<div class="gauge-marker" style="left:{pos(given):.1f}%"></div></div>'
+        '<div class="gauge-scale"><span>1</span><span>Band: what the text suggests. Mark: your rating</span>'
+        '<span>10</span></div>')
+
+
+def versus_table(name_a, name_b, rows):
+    """rows: list of (measure, (value, note) for drug a, (value, note) for drug b)."""
+    def cell(v):
+        return f'<td>{html.escape(v[0])}<small>{html.escape(v[1])}</small></td>'
+    body = "".join(f"<tr><td>{html.escape(m)}</td>{cell(a)}{cell(b)}</tr>" for m, a, b in rows)
+    _html(f'<table class="versus"><thead><tr><th></th><th>{html.escape(name_a)}</th>'
+          f'<th>{html.escape(name_b)}</th></tr></thead><tbody>{body}</tbody></table>')
 
 
 def side_effect_tags(found):

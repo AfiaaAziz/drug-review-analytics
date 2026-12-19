@@ -555,6 +555,104 @@ def page_side_effects():
 # ===========================================================================
 # 5. Drug comparison
 # ===========================================================================
+def wilson(p, n, z=1.96):
+    """95% Wilson interval of a share, as in src/05_drug_comparison.py."""
+    centre, denom = p + z * z / (2 * n), 1 + z * z / n
+    half = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return (centre - half) / denom, (centre + half) / denom
+
+
+def share_difference(p1, n1, p2, n2):
+    """p1 - p2 with a 95% interval (Newcombe, built from the two Wilson intervals)."""
+    (l1, u1), (l2, u2) = wilson(p1, n1), wilson(p2, n2)
+    d = p1 - p2
+    return d, d - np.sqrt((p1 - l1) ** 2 + (u2 - p2) ** 2), d + np.sqrt((u1 - p1) ** 2 + (p2 - l2) ** 2)
+
+
+def compare_two(listings, cond):
+    """Two drugs of one condition next to each other. listings: every brand and generic name."""
+    listings = listings.sort_values("n_reviews", ascending=False).set_index("drugName")
+    if len(listings) < 2:
+        ui.note("Fewer than two drugs have this many reviews. Lower the minimum to compare.")
+        return
+    names = listings.index.tolist()
+    c1, c2 = st.columns(2)
+    name_a = c1.selectbox("First drug", names, key=f"cmp_a_{cond}")
+    others = [n for n in names if n != name_a]
+    a = listings.loc[name_a]
+    # start with a different product, not with the other name of the same one
+    start = next((i for i, n in enumerate(others)
+                  if listings.loc[n, "product_group"] != a["product_group"]), 0)
+    name_b = c2.selectbox("Second drug", others, index=start, key=f"cmp_b_{cond}_{name_a}")
+    b = listings.loc[name_b]
+    if a["product_group"] == b["product_group"]:
+        with ui.card("cmp_same"):
+            ui.verdict("Same product", f"{name_a} and {name_b} share most of their reviews, because Drugs.com "
+                       "lists one review under both the brand and the generic name. Comparing them would "
+                       "compare a drug with itself. Choose another drug.")
+        return
+
+    diff = a["avg_rating"] - b["avg_rating"]
+    half = 1.96 * np.sqrt(a["sd_rating"] ** 2 / a["n_reviews"] + b["sd_rating"] ** 2 / b["n_reviews"])
+    low, high = abs(diff) - half, abs(diff) + half
+    with ui.card("cmp_verdict", "Is the difference in rating clear?"):
+        first, second = (name_a, name_b) if diff >= 0 else (name_b, name_a)
+        if low > 0:
+            # with thousands of reviews even a tiny gap is statistically clear, so say when it is small
+            ui.verdict("Clear difference" if abs(diff) >= 0.5 else "Clear but small", f"Patients rate {first} {abs(diff):.2f} points higher than {second} "
+                       f"(95% interval {low:.2f} to {high:.2f}). This is about satisfaction. It does not "
+                       "show which drug works better or is safer.", flag=True)
+        else:
+            ui.verdict("No clear difference", f"The averages are {abs(diff):.2f} points apart, but the 95% interval "
+                       f"({low:.2f} to {high:.2f}) includes zero. The gap could be chance.")
+
+    left, right = st.columns([2, 3])
+    with left:
+        with ui.card("cmp_table", "Side by side", "Small print: 95% interval, years for the reviews", height="stretch"):
+            def share(r, c):
+                return f"{r[c]:.1f}%", f"{r[c + '_ci_low']:.1f}–{r[c + '_ci_high']:.1f}"
+
+            def both(f):
+                return f(a), f(b)
+            ui.versus_table(name_a, name_b, [
+                ("Average rating", *both(lambda r: (f"{r['avg_rating']:.2f}",
+                                                    f"{r['ci_low']:.2f}–{r['ci_high']:.2f}"))),
+                ("Positive reviews", *both(lambda r: share(r, "pct_positive"))),
+                ("Any side effect", *both(lambda r: share(r, "side_effect_pct"))),
+                ("Most mentioned", *both(lambda r: (r["top_side_effect"] if pd.notna(r["top_side_effect"])
+                                                    else "None", ""))),
+                ("Reviews", *both(lambda r: (f"{int(r['n_reviews']):,}",
+                                             f"{int(r['first_year'])}–{int(r['last_year'])}"))),
+            ])
+    se = load("side_effect_by_drug.csv")
+    if se is None:
+        return
+    se = se[se["condition"] == cond].set_index("drugName")
+    cats = [c for c in SIDE_EFFECTS if c in se.columns]
+    p = se.loc[[name_a, name_b], cats].T.astype(float).dropna()
+    p = p.loc[p.max(axis=1).sort_values(ascending=False).index].head(10)
+    p = p[p.max(axis=1) > 0]
+    with right:
+        fig = go.Figure()
+        for name, color in ((name_a, BARS[0]), (name_b, BARS[2])):
+            fig.add_bar(x=p[name], y=p.index, orientation="h", name=name, marker_color=color, cliponaxis=False,
+                        text=[f"{v:.1f}" for v in p[name]], textposition="outside",
+                        textfont=dict(color=INK2, size=11),
+                        hovertemplate="%{y}: %{x:.1f}%<extra>" + name + "</extra>")
+        fig.update_layout(title="Reviews mentioning each side effect (%)", barmode="group", bargap=0.3,
+                          yaxis=dict(autorange="reversed"),
+                          xaxis=dict(showticklabels=False, range=[0, p.max().max() * 1.15 if len(p) else 1]))
+        rows = []
+        for cat, r in p.iterrows():
+            d, lo, hi = share_difference(r[name_a] / 100, a["n_reviews"], r[name_b] / 100, b["n_reviews"])
+            rows.append({"side effect": cat, f"{name_a} (%)": r[name_a], f"{name_b} (%)": r[name_b],
+                         "difference": round(100 * d, 1),
+                         "95% interval": f"{100 * lo:.1f} to {100 * hi:.1f}",
+                         "clear": "Yes" if lo > 0 or hi < 0 else "No"})
+        show(fig, pd.DataFrame(rows), height=400, key="cmp_side_effects", stretch=True,
+             subtitle="The ten most mentioned. \"Show data\" tells which differences are clear")
+
+
 def page_drugs():
     ui.page_header("Drug comparison", "Ratings and side-effect mentions for drugs that treat the same condition.")
     res = need("drug_comparison.csv", "condition_summary.csv", "drug_product_groups.csv")
@@ -569,6 +667,7 @@ def page_drugs():
                              help="Drugs.com lists one review under both the brand and the "
                                   "generic name; by default each product is shown once.")
     d = dc[(dc["condition"] == cond) & (dc["n_reviews"] >= min_n)]
+    listings = d
     if not all_listings:
         d = d[d["is_representative"]]
     d = d.sort_values("avg_rating")
@@ -581,7 +680,8 @@ def page_drugs():
         ("Side-effect mentions", f"{row['condition_side_effect_pct']:.1f}%", "of reviews"),
     ])
 
-    t1, t2, t3, t4 = st.tabs(["Ratings", "Rating vs side effects", "Side-effect profile", "Table"])
+    t1, t5, t2, t3, t4 = st.tabs(["Ratings", "Compare two drugs", "Rating vs side effects",
+                                  "Side-effect profile", "Table"])
     names = {"higher": "Above average", "no clear difference": "No clear difference",
              "lower": "Below average"}
     with t1:
@@ -605,6 +705,8 @@ def page_drugs():
                           yaxis=dict(categoryorder="array", categoryarray=d["drugName"].tolist()))
         show(fig, height=max(PAIR, 28 * len(d) + 80), key="ci",
              subtitle=f"Dotted line: {cond} average, {avg:.2f}")
+    with t5:
+        compare_two(listings, cond)
     with t2:
         se_avg = row["condition_side_effect_pct"]
         fig = go.Figure()
@@ -659,6 +761,8 @@ def page_drugs():
         st.markdown(
             "- A drug is above or below average only if its whole confidence interval lies on that side "
             "of the condition average. With many drugs, a few such differences appear by chance.\n"
+            "- \"Compare two drugs\" tests the difference between the two averages directly, and offers brand and "
+            "generic names. With many pairs to choose from, a few clear differences are chance.\n"
             "- Ratings are patient opinions. They do not show that one drug works better than another.\n"
             "- Condition averages use all reviews of the condition, including drugs filtered out here.")
 
@@ -750,28 +854,56 @@ EXAMPLES = {
                 "through the night and feel like myself again.",
     "Negative": "Worst experience ever. Severe nausea and headaches from the first day, "
                 "and it did nothing for my pain. Would not recommend.",
+    "Mismatch": "Terrible side effects. I was dizzy and sick every day, it did not help at all "
+                "and I stopped taking it after two weeks.",
 }
+EXAMPLE_RATING = {"Mismatch": 9}                      # a rating that does not fit the text
+
+
+def rating_check(given, predicted, mae):
+    """
+    Does the rating fit the text? The model is off by `mae` points on average, so a gap
+    up to that size is a match and only a gap above twice that size is called a mismatch.
+    """
+    gap = abs(given - predicted)
+    start = f"You gave {given}, the text reads like {predicted:.1f}. "
+    if gap <= mae:
+        ui.verdict("Match", start + f"The gap is within the model's average error of {mae:.1f} points.")
+    elif gap <= 2 * mae:
+        ui.verdict("Not conclusive", start + f"The gap is {gap:.1f} points. The model is often off by this much, "
+                   "so this is not a mismatch.")
+    else:
+        ui.verdict("Clear mismatch", start + f"The gap of {gap:.1f} points is more than twice the model's "
+                   f"average error of {mae:.1f}.", flag=True)
+    ui.rating_scale(given, predicted, mae)
 
 
 def page_live():
     ui.page_header("Review analyzer",
-                   "Scores one review with the binary model. For demonstration only, not for medical decisions.")
+                   "Predicts sentiment and rating from the text of one review. "
+                   "For demonstration only, not for medical decisions.")
     model = live_model()
     if model is None:
         ui.note("Live model files not found. Run step 06: python run_all.py --only 06")
         return
     conds_list = load("eda_top_conditions.csv")
     meta = model.meta
+    reg = load("final_regression_metrics.csv")
+    mae = None if reg is None else float(
+        reg[reg["model"].str.startswith("Linear") & (reg["metric"] == "mae")]["value"].iloc[0])
     result = None
     left, right = st.columns(2)
     with left:
         with ui.card("live_input", "Review", height="stretch"):
             ex = st.segmented_control("Example", list(EXAMPLES), selection_mode="single",
                                       default="Blank", key="live_example") or "Blank"
-            cond = st.selectbox("Condition (optional)",
+            c1, c2 = st.columns(2)
+            cond = c1.selectbox("Condition (optional)",
                                 ["Not specified"] + (conds_list["condition"].head(50).tolist()
                                                      if conds_list is not None else []),
                                 key="live_cond")
+            given = c2.selectbox("Your rating (optional)", ["Not given"] + list(range(1, 11)),
+                                 index=EXAMPLE_RATING.get(ex, 0), key=f"live_rating_{ex}")
             text = st.text_area("Text", value=EXAMPLES[ex], height=150, key=f"live_text_{ex}",
                                 placeholder="It helped my pain but I get headaches every morning.")
     with right:
@@ -785,6 +917,9 @@ def page_live():
                 if result["known_terms"] < 3:
                     ui.note(f"Only {result['known_terms']} word(s) of this text carry weight in the model, "
                             "so this result is not reliable.")
+                elif given != "Not given" and mae:
+                    ui.section_label("Your rating against the text")
+                    rating_check(given, result["rating"], mae)
                 ui.section_label("Side-effect mentions")
                 if se_found:
                     ui.side_effect_tags(se_found)
@@ -804,6 +939,9 @@ def page_live():
             f"- The model has a test accuracy of {meta['test_binary_accuracy']:.3f} and a ROC AUC of "
             f"{meta['test_binary_roc_auc']:.3f}. A positive probability between {low} and {high} is shown "
             "as uncertain.\n"
+            "- The rating comes from a linear regression. It tends towards the middle of the scale and "
+            "rarely gives 1 or 10, so the rating check only reports large gaps. A mismatch does not mean "
+            "that the writer is wrong.\n"
             "- It learnt patterns from past reviews and knows nothing about the drug or the patient.\n"
             "- Negated phrases such as \"no nausea\" are not counted as side-effect mentions. The "
             "condition is used only by these rules.\n"

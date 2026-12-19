@@ -27,7 +27,8 @@ Cross-Data Learning*, Proc. Digital Health (DH '18).
 - We used the Kaggle copy "UCI ML Drug Review dataset"
   (<https://www.kaggle.com/datasets/jessicali9530/kuc-hackathon-winter-2018>, downloaded as
   `archive.zip`), which contains the same two files as CSV.
-  <!-- TODO (team): check the licence on the UCI page and state it here -->
+- Licence: the UCI page listed the dataset under CC BY 4.0. The donors also ask users to use it for
+  research only, not commercially, not to redistribute it, and to cite them.
 
 Put the two files here (this folder is not in git):
 
